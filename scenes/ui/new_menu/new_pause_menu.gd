@@ -31,6 +31,94 @@ func _ready() -> void:
 	room = gml.room_get_name()
 	end_adventure.hide()
 	exit_game.connect("pressed", _exit_game_pressed)
+	build_map_panel()
+	build_credits_screen()
+
+
+#--- the dungeon map (left side of the pause screen) ---------------------------------------------
+const MAP_PANEL_WIDTH: float = 190.0
+var map_window: Control #--- clips the map; the picture scrolls inside it to keep the marker in view
+var map_picture: TextureRect
+var map_marker: TextureRect
+var map_scale: float = 1.0
+var marker_target: Vector2 = Vector2.ZERO
+var marker_position: Vector2 = Vector2.ZERO
+var marker_placed: bool = false
+var map_credit: Label
+
+
+func build_map_panel() -> void:
+	map_window = Control.new()
+	map_window.clip_contents = true
+	map_window.position = Vector2(4, 4)
+	map_window.size = Vector2(MAP_PANEL_WIDTH, 232)
+	map_window.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(map_window)
+	move_child(map_window, background.get_index() + 1)
+	map_picture = TextureRect.new()
+	map_picture.texture = load(DungeonMap.MAP_TEXTURE)
+	map_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	map_scale = MAP_PANEL_WIDTH / map_picture.texture.get_width()
+	map_picture.size = Vector2(map_picture.texture.get_size()) * map_scale
+	map_picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	map_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map_window.add_child(map_picture)
+	map_marker = TextureRect.new()
+	map_marker.texture = load(DungeonMap.MARKER_TEXTURE)
+	map_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map_picture.add_child(map_marker)
+	#--- the pause menu itself moves over to make room
+	pause_screen.anchor_left = (MAP_PANEL_WIDTH + 8) / 426.0
+	pause_screen.offset_left = 0
+
+
+func update_map() -> void:
+	var room_name: String = gml.room_get_name()
+	var depth_in_level: float = 0.0
+	var hero = Party.leader()
+	if hero != null and InLevel.is_level(): depth_in_level = hero.position.y / max(float(gml.room_height), 1.0)
+	marker_target = DungeonMap.point_for(room_name, global.curr_level, depth_in_level) * map_picture.size
+	if !marker_placed:
+		marker_position = marker_target
+		marker_placed = true
+
+
+func _process(delta: float) -> void:
+	if !visible or map_picture == null: return
+	#--- the marker glides to where the party is now, with a small bob so it is easy to spot
+	marker_position = marker_position.lerp(marker_target, min(1.0, delta * 4.0))
+	var bob: float = sin(Time.get_ticks_msec() / 200.0) * 1.5
+	map_marker.position = marker_position - map_marker.texture.get_size() / 2 + Vector2(0, bob)
+	#--- scroll the picture so the marker stays inside the window
+	var wanted: float = map_window.size.y / 2 - marker_position.y
+	map_picture.position.y = clamp(wanted, map_window.size.y - map_picture.size.y, 0.0)
+	if credits_screen != null and credits_screen.visible: scroll_credits(delta)
+
+
+#--- credits ------------------------------------------------------------------------------------
+@onready var credits_screen: VBoxContainer = $Credits
+@onready var credits_window: Control = $Credits/Window
+@onready var credits_text: Label = $Credits/Window/Text
+@onready var credits_back: Button = $Credits/Back
+var credits_scroll: float = 0.0
+
+
+func build_credits_screen() -> void:
+	#--- (the screen and its button on the pause list are in the scene; the words come from CreditsData)
+	credits_text.text = CreditsData.as_text()
+	credits_back.pressed.connect(func(): _handle_menu_screen_change(credits_screen, pause_screen, false))
+
+
+func open_credits() -> void:
+	_handle_menu_screen_change(pause_screen, credits_screen)
+
+
+func scroll_credits(delta: float) -> void:
+	#--- rolls slowly and starts again from the top when it runs out
+	credits_scroll += delta * 14.0
+	var travel: float = credits_text.size.y + credits_window.size.y
+	if credits_scroll > travel: credits_scroll = 0.0
+	credits_text.position.y = credits_window.size.y * 0.6 - credits_scroll
 
 
 func _input(event: InputEvent) -> void:
@@ -55,6 +143,9 @@ func set_initial_pause_visibility() -> void:
 	self.show()
 	background.show()
 	pause_screen.show()
+	map_window.show()
+	credits_screen.hide()
+	update_map()
 	settings.hide()
 	graphics.hide()
 	audio.hide()
@@ -73,6 +164,8 @@ func _handle_menu_screen_change(requesting_screen, next_screen, set_prev_screen:
 	
 	arrow_left.hide()
 	arrow_right.hide()
+	map_window.visible = next_screen == pause_screen #--- the map belongs to the first pause screen only
+	if next_screen == credits_screen: credits_scroll = 0.0
 
 
 func update_game_status_text() -> void:
@@ -81,39 +174,15 @@ func update_game_status_text() -> void:
 	
 	var player1 = gml.get_instance("player1")
 	
-	var py: float = player1.position.y
+	var py: float = player1.position.y if player1 != null else 0.0
 	
+	#--- the strip is narrow now that the map shares the screen: where the party is, and its gold
+	for line in status_lines: line.text = ""
 	if (InLevel.is_level()):
-		var n = 128-24
-		if (global.curr_level < 1): level.text = "TUTORIAL CAVE"
-		elif (InLevel.is_room("load_level")): level.text = global.custom_level_name + " BY " + global.custom_level_author
-		else: level.text = "LEVEL " + str(global.curr_level)
-		depth.text = str(174.8*(global.curr_level-1)+(py+8)*0.34) + " FEET"
-		money.text = "$" + str(global.money)
-		kills.text = "KILLS: " + str(global.kills)
-		var s = global.xtime
-		s = floor(s / 1000)
-		var m = 0
-		while (s > 59):
-		
-			s -= 60
-			m += 1
-		
-		var str
-		if (s < 10): str = "0" + str(s)
-		else: str = str(s)
-		var s2 = global.time
-		s2 = floor(s2 / 1000)
-		var m2 = 0
-		while (s2 > 59):
-		
-			s2 -= 60
-			m2 += 1
-		
-		var str2
-		if (s2 < 10): str2 = "0" + str(s2)
-		else: str2 = str(s2)
-		time.text = str(m) + ":" + str + " / " + str(m2) + ":" + str2
-		saves.text = "SAVES: " + str(global.damsels)
+		level.text = DungeonMap.area_name(global.curr_level)
+		depth.text = "LEVEL " + str(global.curr_level)
+		time.text = "GOLD: " + str(global.money)
 	else:
-		for line in status_lines: line.text = ""
+		time.text = "GOLD: " + str(global.money)
+		if InLevel.is_room("town"): level.text = "THE VILLAGE"
+		elif InLevel.is_room("title"): level.text = "THE DUNGEON ENTRANCE"

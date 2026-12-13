@@ -291,8 +291,22 @@ func run_demo_input() -> void:
 	if demo_tick % 20 == 0: keys[&"attack"] = true
 
 
+func run_pause_aid() -> void:
+	for arg: String in OS.get_cmdline_user_args():
+		if !arg.begins_with("--pause-at="): continue
+		var parts: PackedStringArray = arg.trim_prefix("--pause-at=").split(",")
+		if demo_tick != int(parts[0]): continue
+		var hud = get_tree().get_first_node_in_group("hud")
+		if hud == null:
+			print("[demo] no hud to pause")
+			return
+		hud.pause_handling.pause_handling()
+		if parts.size() > 1 and parts[1] == "credits": hud.pause_handling.new_pause_menu.open_credits()
+
+
 func step() -> void: #--- once per tick, before any object steps
 	update_controllers()
+	if demo: run_pause_aid()
 	if demo: run_demo_input()
 	if InLevel.is_level(): trickle_mana()
 	var lead: GMObject = leader()

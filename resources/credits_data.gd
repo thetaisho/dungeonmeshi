@@ -1,0 +1,66 @@
+class_name CreditsData
+extends RefCounted
+#--- Everything on the credits screen, in order. Add a section or a name here and it shows up in the game.
+#--- Each section is a heading followed by its lines.
+
+const SECTIONS: Array = [
+	["DUNGEON MESHI FAN GAME", [
+		"A FREE, NON-COMMERCIAL FAN PROJECT",
+		"BY TAISHO GAMES",
+	]],
+	["BASED ON", [
+		"DUNGEON MESHI (DELICIOUS IN DUNGEON)",
+		"BY RYOKO KUI",
+		"PUBLISHED BY KADOKAWA",
+		"THIS IS AN UNOFFICIAL FAN WORK. IT IS NOT",
+		"AFFILIATED WITH OR ENDORSED BY THE AUTHOR",
+		"OR THE PUBLISHER.",
+	]],
+	["DUNGEON MAP ILLUSTRATION", [
+		"KAIO FORTE",
+		"AIK0.ARTSTATION.COM",
+	]],
+	["BUILT ON SPELUNKY CLASSIC", [
+		"A GAME BY DEREK YU",
+		"(C) 2008, 2009 DEREK YU AND MOSSMOUTH, LLC",
+		"CODE, ART AND SOUND USED UNDER THE",
+		"SPELUNKY USER LICENSE",
+		"SPELUNKYWORLD.COM",
+	]],
+	["SPELUNKY CLASSIC CREDITS", [
+		"PLATFORM ENGINE: MARTIN PIECYK",
+		"SOUND EFFECTS MADE USING DR PETTER'S SFXR",
+		"SCREEN SCALING CODE: CHEVYRAY",
+		"MUSIC BY GEORGE BUZINKAI",
+		"AND JONATHAN PERRY",
+	]],
+	["SPELUNKY CLASSIC BETA TESTING", [
+		"ANNABELLE K., BENZIDO, CHUTUP, CORPUS,",
+		"GENERALVALTER, GUERT, GRAHAM GORING,",
+		"HAOWAN, HIDEOUS, INANE, INCREPARE,",
+		"MARK JOHNS, MELLY, PAUL ERES, SUPER JOE,",
+		"TANTAN, TEAM QUIGGAN, TERRY, XION, ZAPHOS",
+	]],
+	["GODOT PORT", [
+		"GDSPELUNKY, THE GODOT PORT OF",
+		"SPELUNKY CLASSIC THIS GAME GREW FROM",
+	]],
+	["MADE WITH", [
+		"GODOT ENGINE",
+		"GODOTENGINE.ORG/LICENSE",
+	]],
+	["PLACEHOLDER ART", [
+		"HEROES, MONSTERS AND SCENERY STILL USE",
+		"SPELUNKY CLASSIC ART UNTIL ORIGINAL",
+		"ART REPLACES IT.",
+	]],
+]
+
+
+static func as_text() -> String:
+	var lines: Array[String] = []
+	for section in SECTIONS:
+		lines.append("- " + section[0] + " -")
+		for line in section[1]: lines.append(line)
+		lines.append("")
+	return "\n".join(lines)

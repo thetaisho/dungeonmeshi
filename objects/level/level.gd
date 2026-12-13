@@ -16,6 +16,10 @@ var darkness #---[FLAG] could declare this higher up as title object uses it as 
 func create():
 	Screen.enabled = true
 	global.draw_hud = true
+	if global.message_timer <= 0: #--- say where the party is, unless something more urgent is already on screen
+		global.message = DungeonMap.floor_title(global.curr_level)
+		global.message2 = ""
+		global.message_timer = 90
 	global.game_start = true
 	global.shake = 0
 	shake_switch = false

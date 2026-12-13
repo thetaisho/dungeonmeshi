@@ -159,6 +159,14 @@ text = "OPTIONS"
 next_menu_to_show = NodePath("../../../../Settings")
 menu_to_hide = NodePath("../../..")
 
+[node name="Credits" parent="PauseScreen/MarginContainer2/VBoxContainer" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = null
+text = "CREDITS"
+next_menu_to_show = NodePath("../../../../Credits")
+menu_to_hide = NodePath("../../..")
+
 [node name="ExitGame" parent="PauseScreen/MarginContainer2/VBoxContainer" instance=ExtResource("5_04n3j")]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -987,3 +995,37 @@ stretch_mode = 2
 unique_name_in_owner = true
 wait_time = 5.0
 one_shot = true
+
+[node name="Credits" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_urnj6")
+focus_to_grab = NodePath("Back")
+
+[node name="Heading" type="Label" parent="Credits"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_dnbp1")
+text = "CREDITS"
+
+[node name="Back" type="Button" parent="Credits"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "BACK"
+
+[node name="Window" type="Control" parent="Credits"]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Text" type="Label" parent="Credits/Window"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+horizontal_alignment = 1
