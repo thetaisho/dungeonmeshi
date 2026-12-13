@@ -1971,7 +1971,7 @@ func handle_hit_by_arrow() -> void:
 	if (gml.collision_rectangle(position.x-8, position.y-8, position.x+8,  position.y+8, "arrow", 0, 0)):
 
 		var obj = gml.instance_nearest(position.x, position.y, 'arrow')
-		if (obj and abs(obj.x_vel) > 3 and not obj.safe):
+		if (obj and abs(obj.x_vel) > 3 and not obj.safe and not is_instance_valid(obj.hero_owner)): #--- the party's own arrows pass harmlessly
 		
 			if (global.plife > 0):
 			

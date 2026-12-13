@@ -85,6 +85,7 @@ func scr_fire_bow():
 				obj.y_vel = 0
 				obj.direction = 180
 				obj.safe = true
+				obj.hero_owner = player1 #--- marks it as the party's own arrow
 				obj.alarm_2_countdown.start(10)
 				Audio.play_sound(global.snd_arrow_trap)
 				player1.firing = 10
@@ -98,6 +99,7 @@ func scr_fire_bow():
 				obj.y_vel = 0
 				obj.direction = 0
 				obj.safe = true
+				obj.hero_owner = player1 #--- marks it as the party's own arrow
 				obj.alarm_2_countdown.start(10)
 				Audio.play_sound(global.snd_arrow_trap)
 				player1.firing = 10

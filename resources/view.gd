@@ -24,12 +24,20 @@ static var internal_position: Vector2
 static var offset: int
 static var half_offset: int
 static var screen_centered: bool = true
+#--- zoom: 1 is the normal view; lower shows more of the level. Party sets the target, the view eases toward it.
+const ZOOM_SPEED: float = 0.5 #--- zoom change per second
+static var zoom: float = 1.0
+static var target_zoom: float = 1.0
 
 
 func _process(delta: float) -> void:
 	offset = viewport.get_visible_rect().size.x - 320
 	half_offset = (offset / 2)
 	
+	if zoom != target_zoom:
+		zoom = move_toward(zoom, target_zoom, ZOOM_SPEED * delta)
+		if !GameSettings.smooth_motion: apply_updated_view()
+
 	if GameSettings.smooth_motion:
 		if smooth_scroll_camera_vertically:
 			move_camera(Vector2(0, smooth_scroll_pixel_amount * 30 * delta))
@@ -48,6 +56,8 @@ func setup(passed_level_boundaries: Vector2, passed_border: Vector2, passed_obje
 	object_following = gml.get_instance(passed_object_following)
 	object_following_name = passed_object_following
 	screen_centered = centered
+	zoom = 1.0
+	target_zoom = 1.0
 
 func move_camera(passed_position: Vector2): #--- moves camera by a specific number of pixels. ex: Vector2(2, 2) would move the camera two pixels to the right and two pixels down
 	internal_position = passed_position + internal_position
@@ -95,9 +105,23 @@ static func apply_updated_view() -> void:
 	if screen_centered: new_pos = internal_position.clamp(Vector2(0, 0), Vector2(level_boundaries.x - 320 - half_offset, level_boundaries.y - 240))
 	else: new_pos = internal_position.clamp(Vector2(0, 0), Vector2(level_boundaries.x - 320 - offset, level_boundaries.y - 240))
 
-	var new_origin: Vector2 = -new_pos
-	var new_trans: Transform2D = Transform2D(0.0, new_origin)
-	viewport.set_canvas_transform(new_trans)
+	if zoom >= 0.999:
+		viewport.set_canvas_transform(Transform2D(0.0, -new_pos))
+		return
+
+	#--- zoomed out: scale about the middle of the screen, and keep the wider view inside the level where it fits
+	var screen: Vector2 = Vector2(320 + offset, 240)
+	var centre: Vector2 = new_pos + screen / 2
+	var seen: Vector2 = screen / zoom
+	var inside: Vector2 = centre
+	inside.x = clamp(centre.x, seen.x / 2, level_boundaries.x - seen.x / 2) if level_boundaries.x > seen.x else level_boundaries.x / 2
+	inside.y = clamp(centre.y, seen.y / 2, level_boundaries.y - seen.y / 2) if level_boundaries.y > seen.y else level_boundaries.y / 2
+	centre = centre.lerp(inside, clamp((1.0 - zoom) / 0.1, 0.0, 1.0)) #--- eased in, so there is no jump as the zoom starts
+	viewport.set_canvas_transform(Transform2D(0.0, Vector2(zoom, zoom), 0.0, screen / 2 - centre * zoom))
+
+
+static func world_to_screen(world_position: Vector2) -> Vector2:
+	return viewport.get_canvas_transform() * world_position
 
 
 static func set_camera_pos_and_apply(x_pos: int = -1, y_pos: int = -1) -> void: #--- -1 means to keep the passed value the same as that of internal_position

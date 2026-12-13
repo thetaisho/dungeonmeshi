@@ -250,8 +250,22 @@ var demo: bool = "--demo" in OS.get_cmdline_user_args()
 var demo_tick: int = 0
 
 
+var demo_second_player: HeroInput = null
+
+
 func run_demo_input() -> void:
 	demo_tick += 1
+	if "--demo-split" in OS.get_cmdline_user_args() and InLevel.is_level():
+		if demo_second_player == null:
+			demo_second_player = HeroInput.new()
+			demo_second_player.is_ai = true
+			set_human(2, demo_second_player)
+		demo_second_player.ai_held.clear()
+		demo_second_player.ai_held[&"left"] = true
+		if demo_tick % 30 < 8: demo_second_player.ai_held[&"jump"] = true
+		if demo_tick == 200 and is_instance_valid(heroes[2]) and is_instance_valid(heroes[0]):
+			heroes[2].position = heroes[0].position + Vector2(-120, 330 if heroes[0].position.y < 270 else -330) #--- put them well out of view to show the arrow
+			heroes[2].invincible = 600
 	if InLevel.is_room("town"):
 		#--- walk the street and try every door
 		keyboard_input.is_ai = true
@@ -310,9 +324,7 @@ func step() -> void: #--- once per tick, before any object steps
 	if demo: run_demo_input()
 	if InLevel.is_level(): trickle_mana()
 	var lead: GMObject = leader()
-	#--- the camera stays on the leader, whoever that currently is
-	if lead != null and View.object_following != lead and is_hero(View.object_following):
-		View.object_following = lead
+	update_camera()
 	var rank: int = 0
 	for member in members:
 		if !member["human"]:
@@ -322,6 +334,61 @@ func step() -> void: #--- once per tick, before any object steps
 				rank += 1
 		member["input"].poll()
 	update_revival_offer()
+	if InLevel.is_room("title") or InLevel.is_room("town"): update_hero_select()
+
+
+#--- camera ------------------------------------------------------------------------------------------
+const MIN_ZOOM: float = 0.7 #--- how far the view pulls back for spread-out players; beyond this they become edge arrows
+const ZOOM_MARGIN: Vector2 = Vector2(28, 28) #--- room kept around the furthest player
+
+
+func camera_hero() -> GMObject:
+	#--- the camera belongs to whoever is playing Laios; if nobody is (or he has fallen), to the leading player
+	var laios = heroes[0]
+	if members[0]["human"] and is_instance_valid(laios) and !laios.is_queued_for_deletion() and !laios.dead: return laios
+	return leader()
+
+
+func update_camera() -> void:
+	var focus: GMObject = camera_hero()
+	if focus == null:
+		View.target_zoom = 1.0
+		return
+	if View.object_following != focus and is_hero(View.object_following): View.object_following = focus
+	#--- pull back just enough to keep the other players in view, up to a limit
+	var half_screen: Vector2 = Vector2(160 + View.half_offset, 120)
+	var wanted: float = 1.0
+	for member in members:
+		if !member["human"]: continue
+		var hero = heroes[member["index"]]
+		if hero == focus or !is_instance_valid(hero) or hero.is_queued_for_deletion() or hero.dead: continue
+		var reach: Vector2 = (hero.position - focus.position).abs() + ZOOM_MARGIN
+		wanted = min(wanted, half_screen.x / reach.x, half_screen.y / reach.y)
+	View.target_zoom = clamp(wanted, MIN_ZOOM, 1.0)
+
+
+#--- hero select (in the hub and in town) ---------------------------------------------------------
+func update_hero_select() -> void:
+	#--- a player presses ITEM to step to the next hero nobody else is playing
+	for member in members.duplicate():
+		if !member["human"] or !member["input"].check_item_pressed(): continue
+		member["input"].consume(&"item")
+		for step in range(1, MEMBER_COUNT):
+			var other: Dictionary = members[(member["index"] + step) % MEMBER_COUNT]
+			if other["human"]: continue
+			move_control(member["index"], other["index"])
+			var hero = heroes[other["index"]]
+			if is_instance_valid(hero): gml.instance_create(hero.position.x, hero.position.y, Objects.poof, hero)
+			global.message = "NOW PLAYING " + HeroClasses.CLASSES[other["class_id"]]["name"]
+			global.message2 = ""
+			global.message_timer = 60
+			Audio.play_sound(global.snd_pickup)
+			break
+
+
+func hero_select_hint() -> String:
+	var button: String = str(MiscScripts.scr_get_joy(global.joy_item_val)) if global.gamepad_on else str(MiscScripts.scr_get_key(global.key_item_val))
+	return "CHANGE HERO: " + button
 
 
 func update_controllers() -> void:

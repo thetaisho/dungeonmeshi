@@ -107,6 +107,8 @@ func draw():
 	gml.draw_set_color(gml.c_white)
 	draw_text.draw_text(320+48, 148, "DUNGEON")
 	draw_text.draw_text(320+224, 20, "TOWN")
+	gml.draw_set_color(gml.c_yellow)
+	draw_text.draw_text(320+8, 228, Party.hero_select_hint(), "hero_select_hint")
 
 
 func alarm_0():

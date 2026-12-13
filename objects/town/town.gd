@@ -124,7 +124,7 @@ func door_near(hero: GMObject) -> Dictionary:
 func step():
 	gold_label.text = "GOLD " + str(global.money)
 	info_title.text = "WALK TO A DOOR. THE DUNGEON IS TO THE RIGHT."
-	info_detail.text = ""
+	info_detail.text = Party.hero_select_hint()
 	for member in Party.members:
 		if !member["human"]: continue
 		var hero = Party.heroes[member["index"]]

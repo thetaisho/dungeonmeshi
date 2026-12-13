@@ -54,6 +54,9 @@ func _ready() -> void:
 	pause_handling.new_pause_menu = new_pause_menu
 	SignalBus.connect("game_unpaused", _game_unpaused)
 	SignalBus.connect("end_adventure", _end_adventure)
+	var party_arrows: Node2D = Node2D.new()
+	party_arrows.set_script(load("res://scenes/ui/party_arrows.gd"))
+	add_child(party_arrows)
 	if gml.room_get_name() == "title" and global.title_start == 0:
 		handle_title_hud()
 
