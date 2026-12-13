@@ -21,6 +21,8 @@ var ai_held: Dictionary = {} #--- action -> bool, written by the companion AI ea
 var held: Dictionary = {}
 var pressed: Dictionary = {}
 var released: Dictionary = {}
+var latched: Dictionary = {} #--- action -> true when a press event arrived since the last poll (so a tap shorter than a tick still counts)
+var press_usec: Dictionary = {} #--- action -> Time.get_ticks_usec() of its latest press, for timing-sensitive things like the cooking rhythm game
 
 
 func _init() -> void:
@@ -28,14 +30,50 @@ func _init() -> void:
 		held[action] = false
 		pressed[action] = false
 		released[action] = false
+		latched[action] = false
+		press_usec[action] = 0
 
 
 func poll() -> void: #--- once per game tick
 	for action in ACTIONS:
 		var now: bool = read(action)
-		pressed[action] = now and !held[action]
+		var tapped: bool = latched[action]
+		pressed[action] = tapped or (now and !held[action])
 		released[action] = !now and held[action]
 		held[action] = now
+		latched[action] = false
+		if pressed[action] and !tapped: press_usec[action] = Time.get_ticks_usec()
+
+
+#--- Party feeds every input event through here between ticks. Presses are latched so poll() still sees a tap
+#--- that was let go before the tick came round, and stamped with the moment they really happened.
+func feed_event(event: InputEvent) -> void:
+	if is_ai or event.is_echo(): return
+	if event is InputEventKey:
+		if !use_keyboard: return
+	elif event is InputEventJoypadButton or event is InputEventJoypadMotion:
+		if !pads.has(event.device): return
+	else: return
+	for action in ACTIONS:
+		if latched[action]: continue
+		if event_presses(event, action):
+			latched[action] = true
+			press_usec[action] = Time.get_ticks_usec()
+
+
+func event_presses(event: InputEvent, action: StringName) -> bool:
+	if InputMap.has_action(action) and event.is_action_pressed(action): return true
+	if STICK_ALIASES.has(action) and InputMap.has_action(STICK_ALIASES[action]) and event.is_action_pressed(STICK_ALIASES[action]): return true
+	if action == &"enter_door":
+		for alias in DOOR_ALIASES:
+			if event_presses(event, alias): return true
+	return false
+
+
+func any_pressed() -> bool:
+	for action in ACTIONS:
+		if pressed[action]: return true
+	return false
 
 
 func clear() -> void:
@@ -43,6 +81,7 @@ func clear() -> void:
 		held[action] = false
 		pressed[action] = false
 		released[action] = false
+		latched[action] = false
 	ai_held.clear()
 
 

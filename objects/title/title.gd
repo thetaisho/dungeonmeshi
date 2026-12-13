@@ -76,6 +76,12 @@ func create():
 			for monster in [&"bat", &"bat", &"snake", &"spider", &"frog"]: Pantry.add_from_monster(monster)
 			Party.members[0]["hp"] = 1
 			global.curr_level += 1
+			for arg in user_args: #--- "--cook-players=N" adds idle stand-in players, to see the rows for a full party
+				if arg.begins_with("--cook-players="):
+					for i in range(1, clampi(int(arg.trim_prefix("--cook-players=")), 1, Party.MEMBER_COUNT)):
+						var stand_in: HeroInput = HeroInput.new()
+						stand_in.is_ai = true
+						Party.set_human(i, stand_in)
 			gml.room_goto.call_deferred("cooking")
 			return
 		gml.room_goto.call_deferred("level2" if global.curr_level >= 9 and global.curr_level <= 12 else "level")

@@ -49,6 +49,12 @@ func _ready() -> void:
 	set_human(0, keyboard_input)
 
 
+func _input(event: InputEvent) -> void:
+	#--- inputs are read once per tick; this catches presses that come and go between ticks (see HeroInput.feed_event)
+	for member in members:
+		if member["human"]: member["input"].feed_event(event)
+
+
 #--- members and inputs ---------------------------------------------------------------------------
 func set_human(index: int, input: HeroInput) -> void:
 	members[index]["input"] = input
@@ -258,6 +264,12 @@ var demo_second_player: HeroInput = null
 
 func run_demo_input() -> void:
 	demo_tick += 1
+	for arg in OS.get_cmdline_user_args():
+		#--- "--shots=EVERY,DIR": save a screenshot every EVERY ticks into DIR, to look at an unattended run afterwards
+		if !arg.begins_with("--shots="): continue
+		var parts: PackedStringArray = arg.trim_prefix("--shots=").split(",", true, 1)
+		if parts.size() == 2 and demo_tick % max(1, int(parts[0])) == 0:
+			get_viewport().get_texture().get_image().save_png(parts[1].path_join("shot_%05d.png" % demo_tick))
 	if "--demo-split" in OS.get_cmdline_user_args() and InLevel.is_level():
 		if demo_second_player == null:
 			demo_second_player = HeroInput.new()
@@ -314,10 +326,10 @@ func run_demo_input() -> void:
 		if demo_tick % 50 == 0 and demo_tick > 500: print("[demo] tick=", demo_tick, " room=", gml.room_get_name(), " gold=", global.money)
 		return
 	if InLevel.is_room("cooking"):
-		#--- in the kitchen: tap roughly on the beat
+		#--- in the kitchen: the cooking room plays along with its own song
 		keyboard_input.is_ai = true
 		keyboard_input.ai_held.clear()
-		if demo_tick % 15 == 0: keyboard_input.ai_held[&"attack"] = true
+		if gml.instance_exists("cooking"): gml.get_instance("cooking").demo_play(keyboard_input.ai_held)
 		return
 	keyboard_input.is_ai = true
 	var keys: Dictionary = keyboard_input.ai_held
@@ -533,11 +545,20 @@ func nearest(from: Vector2, living_only: bool = true) -> GMObject:
 	return best
 
 
+func holder_of(obj) -> GMObject: #--- the hero carrying obj, if any
+	for hero in heroes:
+		if is_instance_valid(hero) and !hero.is_queued_for_deletion() and hero.hold_item == obj: return hero
+	return null
+
+
 func resolve() -> GMObject:
 	#--- "the player", for old code that only knew one. In order: the hero whose own code is running, the hero
 	#--- involved in the collision being handled, the hero nearest to whatever object is asking, the leader.
+	#--- A carried object always means the hero carrying it (not whoever made it, and not whoever walks closest).
 	if is_instance_valid(current):
 		if heroes.has(current): return current
+		var holder: GMObject = holder_of(current)
+		if holder != null: return holder
 		if is_instance_valid(current.hero_owner) and heroes.has(current.hero_owner): return current.hero_owner
 		if is_instance_valid(collider) and heroes.has(collider): return collider
 		if !LEADER_OBJECTS.has(current.object_name):

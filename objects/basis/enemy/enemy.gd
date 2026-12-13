@@ -216,7 +216,7 @@ func step():
 			depth = 1
 		
 			#if (player1.hold_item == 0 or status < 98):
-			if (player1.hold_item == null or status < 98):
+			if (player1.hold_item != self or status < 98):
 		
 				held = false
 		

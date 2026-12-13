@@ -145,7 +145,7 @@ func step():
 			
 			depth = 1
 			#if (player1.hold_item == 0): #--- 0 changed to null
-			if (player1.hold_item == null):
+			if (player1.hold_item != self): #--- (not "holds nothing": another hero walking past must not take it)
 			
 				held = false
 			

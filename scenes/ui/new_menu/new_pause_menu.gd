@@ -124,7 +124,7 @@ func scroll_credits(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if visible:
 		if Input.is_action_just_pressed("ui_back"):
-			if current_menu_screen.previous_menu_screen:
+			if current_menu_screen and current_menu_screen.previous_menu_screen:
 				_handle_menu_screen_change(current_menu_screen, current_menu_screen.previous_menu_screen, false)
 			else:
 				SignalBus.emit_signal("game_unpaused")
@@ -143,6 +143,9 @@ func set_initial_pause_visibility() -> void:
 	self.show()
 	background.show()
 	pause_screen.show()
+	#--- every pause opens on the first screen, so "back" from here unpauses
+	current_menu_screen = pause_screen
+	pause_screen.previous_menu_screen = null
 	map_window.show()
 	credits_screen.hide()
 	update_map()

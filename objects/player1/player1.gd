@@ -1642,7 +1642,7 @@ func bomb_rope_and_whipping_handling() -> void: #--- Also handles picking up ite
 			if (gml.collision_rectangle(position.x-8, position.y, position.x+8, position.y+8, 'item', 0, 0)):
 			
 				var obj = gml.instance_nearest(position.x, position.y, 'item') #---  [FLAG] might need to check this
-				if (obj.can_pick_up and not gml.collision_point(obj.position.x, obj.position.y, "solid", 0, 0)):
+				if (obj.can_pick_up and not obj.held and not gml.collision_point(obj.position.x, obj.position.y, "solid", 0, 0)):
 				
 					hold_item = obj
 					hold_item.held = true
@@ -1737,7 +1737,7 @@ func bomb_rope_and_whipping_handling() -> void: #--- Also handles picking up ite
 			elif (gml.collision_rectangle(position.x-8, position.y, position.x+8, position.y+8, 'enemy', 0, 0)):
 			
 				var obj = gml.instance_nearest(position.x, position.y, 'enemy')
-				if (obj.status >= 98 and obj.can_pick_up):
+				if (obj.status >= 98 and obj.can_pick_up and not obj.held): #--- not out of another hero's hands
 				
 					hold_item = obj
 					hold_item.held = true
