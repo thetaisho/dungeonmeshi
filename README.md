@@ -20,7 +20,8 @@ See the [Project Overview](/docs/overview.md).
 
 ## How a run works
 
-- The hub has a door down into the dungeon and a rope up to the town.
+- Runs start in town, beside the crypt. The crypt leads down to the dungeon entrance, whose door opens onto level 1; its rope climbs back up to town. Runs end back in town. Doors open with Up, the stick pushed up, or the enter-door button.
+- Townsfolk wander the street (placeholder sprites).
 - Four heroes always travel together: Laios (sword), Senshi (axe), Chilchuck (dagger and bow) and Marcille (fireballs, limited by mana). Player 1 uses the keyboard or the first controller. Press **Back/Select** on another controller to take over the next companion, and again to hand it back. Heroes nobody is playing follow the leader and fight for themselves.
 - In the hub or in town, press **Item** to switch to another hero nobody is playing.
 - The camera stays on whoever plays Laios (or the first player if nobody does). It zooms out a little when other players spread out; anyone further away shows as a coloured arrow at the edge of the screen.
@@ -47,5 +48,5 @@ See the [Project Overview](/docs/overview.md).
 Run the game with arguments after `--`:
 
 - `--autostart [--level=N]` skips the hub; `--town` and `--cook` jump to those rooms.
-- `--demo` makes player 1 play by itself and never touches the real save; `--demo-revive` runs a scripted check of the revival prices; `--demo-split` adds a second self-playing player who wanders off, to show the zoom and the arrows.
+- `--demo` makes player 1 play by itself and never touches the real save; `--demo-revive` runs a scripted check of the revival prices; `--demo-door` walks from town through the crypt and the hub into level 1; `--demo-split` adds a second self-playing player who wanders off, to show the zoom and the arrows.
 - `--shot=TICK,PATH` saves a screenshot, `--quit-at=TICK` exits, `--perf-log` prints tick timings, `--pause-at=TICK[,credits]` opens the pause screen.
