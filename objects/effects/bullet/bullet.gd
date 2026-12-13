@@ -12,7 +12,11 @@ func alarm_0():
 	safe = false
 
 
+var shot_damage: int = 4 #--- the mage's fireball uses this object with a lower value
+
+
 func collision_with_character():
+	if is_instance_valid(hero_owner): return #--- no friendly fire
 	if (other.sprite_index != "p_exit" and other.sprite_index != "damsel_exit" and other.sprite_index != "tunnel_exit"):
 
 		if (global.plife > 0):
@@ -72,7 +76,7 @@ func collision_with_enemy():
 			other.y_vel = -4
 	
 	
-		other.hp -= 4
+		other.hp -= shot_damage
 		if ((other.type == "caveman" or
 			other.type == "yeti" or
 			other.type == "hawkman" or

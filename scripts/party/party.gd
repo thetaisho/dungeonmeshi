@@ -43,6 +43,9 @@ func _ready() -> void:
 			"human": false,
 			"brain": CompanionAI.new(),
 		})
+		if hero_class.has("max_mana"):
+			members[i]["max_mana"] = hero_class["max_mana"]
+			members[i]["mana"] = hero_class["max_mana"]
 	set_human(0, keyboard_input)
 
 
@@ -60,8 +63,31 @@ func set_ai(index: int) -> void:
 
 func reset_run() -> void: #--- a new run starts: everyone back to full health
 	for member in members:
-		member["max_hp"] = HeroClasses.CLASSES[member["class_id"]]["max_hp"]
+		var hero_class: Dictionary = HeroClasses.CLASSES[member["class_id"]]
+		member["max_hp"] = hero_class["max_hp"]
 		member["hp"] = member["max_hp"]
+		if hero_class.has("max_mana"):
+			member["max_mana"] = hero_class["max_mana"]
+			member["mana"] = member["max_mana"]
+
+
+func refill_resources() -> void: #--- start of a run and after every meal
+	for member in members:
+		var hero_class: Dictionary = HeroClasses.CLASSES[member["class_id"]]
+		if member.has("max_mana"): member["mana"] = member["max_mana"]
+		if hero_class.has("quiver"): global.arrows = max(global.arrows, hero_class["quiver"])
+
+
+const MANA_TRICKLE_TICKS: int = 300 #--- one point of mana back every ten seconds
+var mana_tick: int = 0
+
+
+func trickle_mana() -> void:
+	mana_tick += 1
+	if mana_tick < MANA_TRICKLE_TICKS: return
+	mana_tick = 0
+	for member in members:
+		if member.has("mana") and member["mana"] < member["max_mana"] and hero_alive(member["index"]): member["mana"] += 1
 
 
 #--- Testing aid: "-- --demo" makes player 1 wander, jump and attack by itself so a headless/unattended run
@@ -85,6 +111,7 @@ func run_demo_input() -> void:
 func step() -> void: #--- once per tick, before any object steps
 	update_controllers()
 	if demo: run_demo_input()
+	if InLevel.is_level(): trickle_mana()
 	var lead: GMObject = leader()
 	#--- the camera stays on the leader, whoever that currently is
 	if lead != null and View.object_following != lead and is_hero(View.object_following):
@@ -244,6 +271,13 @@ func set_context_hp(value: int) -> void:
 		loose_hp = value
 		return
 	members[index]["hp"] = value
+
+
+func resource_text(member: Dictionary) -> String:
+	#--- the class resource shown on the HUD (arrows for the archer, mana for the mage); empty for the others
+	if member.has("mana"): return str(member["mana"])
+	if HeroClasses.CLASSES[member["class_id"]].has("quiver"): return str(global.arrows)
+	return ""
 
 
 func hp_of(hero: Object) -> int:

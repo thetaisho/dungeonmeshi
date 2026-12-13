@@ -97,6 +97,29 @@ func draw_hud_text(): #--- moving this from screen object as it's more appropria
 		gml.draw_set_color(gml.c_yellow)
 		hud_text.draw_text(money_x, 8+16, "+" + str(global.collect), "global_collect")
 
+	draw_party_strip()
+
+
+func draw_party_strip() -> void:
+	#--- one small entry per hero under the main counters: initial, health, and the class resource if it has one.
+	#--- the big heart counter above shows the leader.
+	gml.draw_set_font(global.my_font_small)
+	for member in Party.members:
+		var index: int = member["index"]
+		var hero_class: Dictionary = HeroClasses.CLASSES[member["class_id"]]
+		var hero = Party.heroes[index]
+		var text: String = hero_class["name"].left(1)
+		if !is_instance_valid(hero) or hero.dead:
+			gml.draw_set_color(Color(0.5, 0.5, 0.5))
+			text += " --"
+		else:
+			gml.draw_set_color(hero_class["tint"])
+			text += " " + str(max(member["hp"], 0))
+			var resource: String = Party.resource_text(member)
+			if resource != "": text += "/" + resource
+		if member["human"]: text = ">" + text
+		hud_text.draw_text(30 + index * 46, 26, text, "party_member_%d" % index)
+
 
 func draw_global_message_text(): #--- moved from screen object
 	if (global.message_timer > 0):

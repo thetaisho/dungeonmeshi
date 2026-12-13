@@ -12,14 +12,16 @@ const TELEPORT_DISTANCE: float = 220.0
 const LOST_TICKS: int = 75 #--- about 2.5 seconds off-screen or stuck before catching up
 
 #--- how close a monster must be (pixels, same row) before each attack style swings
-const ATTACK_REACH: Dictionary = {"sword": 28.0, "axe": 30.0, "dagger": 18.0, "fireball": 110.0}
-const ATTACK_COOLDOWN: Dictionary = {"sword": 14, "axe": 22, "dagger": 9, "fireball": 26}
+const ATTACK_REACH: Dictionary = {"sword": 28.0, "axe": 30.0, "dagger": 18.0, "fireball": 110.0, "bow": 110.0}
+const ATTACK_COOLDOWN: Dictionary = {"sword": 14, "axe": 22, "dagger": 9, "fireball": 26, "bow": 24}
+const BOW_DRAW_TICKS: int = 9 #--- how long a companion holds the bow drawn before loosing
 
 var lost_ticks: int = 0
 var jump_hold: int = 0
 var attack_cooldown: int = 0
 var last_x: float = 0.0
 var blocked_ticks: int = 0
+var bow_draw: int = 0
 
 
 func think(hero: GMObject, member: Dictionary, leader: GMObject, rank: int) -> void:
@@ -75,11 +77,21 @@ func fight(hero: GMObject, keys: Dictionary) -> bool:
 	var offset: Vector2 = (enemy.position + Vector2(8, 8)) - hero.position
 	var style: String = hero.hero_class["attack"]
 	if !hero.can_use_ranged_attack() and style == "fireball": style = "dagger" #--- out of mana: fall back to the staff poke
+	if is_instance_valid(hero.hold_item) and hero.hold_item.type == "bow" and global.arrows > 0: style = "bow"
 	if abs(offset.y) > 14 or abs(offset.x) > ATTACK_REACH[style]: return false
 
 	var wants_left: bool = offset.x < 0
 	if wants_left != (hero.facing == hero.LEFT):
 		keys[&"left" if wants_left else &"right"] = true #--- turn to face it
+		return true
+	if style == "bow":
+		#--- hold the button to draw, let go to loose
+		if attack_cooldown == 0:
+			bow_draw += 1
+			if bow_draw < BOW_DRAW_TICKS: keys[&"attack"] = true
+			else:
+				bow_draw = 0
+				attack_cooldown = ATTACK_COOLDOWN[style]
 		return true
 	if attack_cooldown == 0 and !hero.whipping:
 		keys[&"attack"] = true

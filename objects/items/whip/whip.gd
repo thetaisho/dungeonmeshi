@@ -7,6 +7,8 @@ func _ready():
 
 
 #--- Object functions
+var reach: float = 16.0 #--- how far from the hero this hitbox sits (set per class)
+var lift: float = 0.0 #--- vertical offset, used for the axe's overhead arc
 
 
 func create():
@@ -24,10 +26,10 @@ func step():
 			
 	elif (sprite_index == "whip_right"):
 
-		position.x = player1.position.x+16
-		position.y = player1.position.y
+		position.x = player1.position.x+reach
+		position.y = player1.position.y + lift
 
 	elif (sprite_index == "whip_left"):
 
-		position.x = player1.position.x-16
-		position.y = player1.position.y
+		position.x = player1.position.x-reach
+		position.y = player1.position.y + lift

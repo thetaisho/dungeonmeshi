@@ -13,26 +13,32 @@ const CLASSES: Dictionary = {
 		"tint": Color(0.80, 0.84, 0.95), #--- steel
 		"walk_speed": 3.0, "run_speed": 6.0,
 		"attack": "sword",
+		"swing_reach": 16.0, "swing_damage": 1, "swing_recover": 0,
 	},
 	&"senshi": {
 		"name": "SENSHI",
 		"max_hp": 6,
 		"tint": Color(0.95, 0.66, 0.38), #--- copper
 		"walk_speed": 2.5, "run_speed": 5.0,
-		"attack": "axe",
+		"attack": "axe", #--- a wide overhead arc: hits in front and above, harder but slower
+		"swing_reach": 16.0, "swing_damage": 2, "swing_recover": 12,
 	},
 	&"chilchuck": {
 		"name": "CHILCHUCK",
 		"max_hp": 3,
 		"tint": Color(0.62, 0.92, 0.60), #--- green
 		"walk_speed": 4.0, "run_speed": 7.5,
-		"attack": "dagger",
+		"attack": "dagger", #--- shortest reach in the party, quickest to swing again
+		"swing_reach": 8.0, "swing_damage": 1, "swing_recover": 0,
+		"starts_with": "bow", "quiver": 12,
 	},
 	&"marcille": {
 		"name": "MARCILLE",
 		"max_hp": 3,
 		"tint": Color(0.98, 0.90, 0.50), #--- gold
 		"walk_speed": 3.0, "run_speed": 6.0,
-		"attack": "fireball",
+		"attack": "fireball", #--- ranged, but each cast spends mana; with none left she pokes with the staff
+		"swing_reach": 8.0, "swing_damage": 1, "swing_recover": 6,
+		"max_mana": 6, "fireball_damage": 2, "fireball_speed": 7.0, "cast_recover": 14,
 	},
 }

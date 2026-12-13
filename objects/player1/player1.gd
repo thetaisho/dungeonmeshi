@@ -173,8 +173,52 @@ var collision: bool = false #--- in game_step_event. seems to be unused
 @onready var in_level: InLevel = InLevel.new()
 var test: bool = true
 	
-func can_use_ranged_attack() -> bool: #--- overridden in meaning per class once classes have their resources
+var swing_recover: int = 0 #--- ticks until this hero may attack again
+
+
+func can_use_ranged_attack() -> bool:
+	if hero_class["attack"] == "fireball": return member.get("mana", 0) > 0
 	return true
+
+
+func setup_class_swing(hitbox: GMObject, back_swing: bool = false) -> void:
+	#--- shape the plain whip hitbox into this hero's weapon
+	hitbox.reach = hero_class["swing_reach"]
+	hitbox.damage = hero_class["swing_damage"]
+	hitbox.animated_sprite_node.self_modulate = hero_class["tint"]
+	if hero_class["attack"] == "axe" and !back_swing:
+		#--- the axe comes over the top: two more hitboxes above and up-front make the arc
+		for arc in [Vector2(12, -12), Vector2(0, -16)]:
+			var extra: GMObject = gml.instance_create(position.x, position.y, Objects.whip, self)
+			extra.sprite_index = hitbox.sprite_index
+			extra.reach = arc.x
+			extra.lift = arc.y
+			extra.damage = hero_class["swing_damage"]
+			extra.animated_sprite_node.self_modulate = hero_class["tint"]
+
+
+func try_cast_fireball() -> bool:
+	if hero_class["attack"] != "fireball": return false
+	if member.get("mana", 0) <= 0: return false #--- out of mana: the caller falls through to the staff poke
+	member["mana"] -= 1
+	swing_recover = hero_class["cast_recover"]
+	var direction: int = -1 if facing == LEFT else 1
+	var fireball: GMObject = gml.instance_create(position.x + direction * 10, position.y - 2, Objects.bullet, self)
+	fireball.x_vel = direction * hero_class["fireball_speed"]
+	fireball.y_vel = 0
+	fireball.shot_damage = hero_class["fireball_damage"]
+	fireball.animated_sprite_node.self_modulate = Color(1.0, 0.45, 0.1)
+	fireball.animated_sprite_node.scale = Vector2(1.5, 1.5)
+	Audio.play_sound(global.snd_ignite)
+	return true
+
+
+func give_starting_gear() -> void:
+	if hero_class.get("starts_with", "") == "bow" and hold_item == null:
+		hold_item = gml.instance_create(position.x, position.y, Objects.bow, self)
+		hold_item.held = true
+		hold_item.cost = 0
+		pickup_item_type = "bow"
 
 
 #--- party membership: which of the four heroes this object is, and where its input comes from
@@ -199,6 +243,7 @@ func create():
 	input = member["input"]
 	animated_sprite_node.self_modulate = hero_class["tint"] #--- placeholder look until each hero has its own sprites
 	Party.spawn_companions(self)
+	give_starting_gear.call_deferred() #--- after the room has finished setting itself up
 	
 	
 	# for debugging
@@ -305,6 +350,7 @@ func create():
 func step() -> void: # one of seven scripts which uses 'other' outside of collision_with
 	if member_index == -1: return
 	input = member["input"] #--- can change mid-level when a controller joins or leaves
+	if swing_recover > 0: swing_recover -= 1
 	#print('node position: ' + str(position))
 	#print('sprite position: ' + str(animated_sprite.position))
 	#print("final x vel: " + str(final_x_vel), " final y vel: " + str(final_y_vel))
@@ -809,6 +855,7 @@ func start_weapon_animation() -> void:
 			
 				var obj = gml.instance_create(position.x-16, position.y, Objects.whip, self)
 				obj.sprite_index = "whip_left"
+				setup_class_swing(obj)
 				Audio.play_sound(global.snd_whip)
 			
 		
@@ -842,6 +889,7 @@ func start_weapon_animation() -> void:
 			
 				var obj = gml.instance_create(position.x+16, position.y, Objects.whip, self)
 				obj.sprite_index = "whip_right"
+				setup_class_swing(obj)
 				Audio.play_sound(global.snd_whip)
 	
 func start_weapon_pre_animation() -> void:
@@ -891,11 +939,13 @@ func start_weapon_pre_animation() -> void:
 
 		var obj = gml.instance_create(position.x+16, position.y, Objects.whip_pre, self)
 		obj.sprite_index = "whip_pre_l"
+		setup_class_swing(obj, true)
 
 	elif ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == RIGHT  and image_index < 2 and gml.instance_number_owned('whip_pre', self) == 0):
 
 		var obj = gml.instance_create(position.x-16, position.y, Objects.whip_pre, self)
 		obj.sprite_index = "whip_pre_r"
+		setup_class_swing(obj, true)
 	
 func delete_whip_instances_when_not_whipping() -> void:
 	if (not whipping):
@@ -1534,8 +1584,17 @@ func bomb_rope_and_whipping_handling() -> void: #--- Also handles picking up ite
 	elif (hold_item == null):
 		
 		if (k_attack_pressed and state != DUCKING and state != DUCKTOHANG and not whipping and
+			sprite_index != "p_exit" and sprite_index != "damsel_exit" and swing_recover > 0):
+			pass #--- still recovering from the last swing
+
+		elif (k_attack_pressed and state != DUCKING and state != DUCKTOHANG and not whipping and
+			sprite_index != "p_exit" and sprite_index != "damsel_exit" and try_cast_fireball()):
+			pass #--- the attack was a spell
+
+		elif (k_attack_pressed and state != DUCKING and state != DUCKTOHANG and not whipping and
 			sprite_index != "p_exit" and sprite_index != "damsel_exit"):
 		
+			swing_recover = hero_class["swing_recover"] + 10 #--- counted from the start of the swing (the swing itself lasts about 10 ticks)
 			image_speed = 0.6
 			if (global.is_tunnel_man):
 			
@@ -3386,13 +3445,13 @@ func calculate_friction() -> void:
 			if (k_left): # run
 			
 				x_vel -= 0.1
-				x_vel_limit = 6
+				x_vel_limit = hero_class["run_speed"]
 				x_fric = friction_running_fast_x
 			
 			elif (k_right):
 			
 				x_vel += 0.1
-				x_vel_limit = 6
+				x_vel_limit = hero_class["run_speed"]
 				x_fric = friction_running_fast_x
 			
 		
@@ -3401,19 +3460,19 @@ func calculate_friction() -> void:
 			if (x_vel<2 and x_vel>-2):
 			
 				x_fric = 0.2
-				x_vel_limit = 3
+				x_vel_limit = hero_class["walk_speed"]
 				image_speed = 0.8
 			
 			elif (k_left and global.down_to_run): # run
 			
 				x_vel -= 0.1
-				x_vel_limit = 6
+				x_vel_limit = hero_class["run_speed"]
 				x_fric = friction_running_fast_x
 			
 			elif (k_right and global.down_to_run):
 			
 				x_vel += 0.1
-				x_vel_limit = 6
+				x_vel_limit = hero_class["run_speed"]
 				x_fric = friction_running_fast_x
 			
 			else:
@@ -3421,7 +3480,7 @@ func calculate_friction() -> void:
 				x_vel *= 0.8
 				if (x_vel < 0.5): x_vel = 0
 				x_fric = 0.2
-				x_vel_limit = 3
+				x_vel_limit = hero_class["walk_speed"]
 				image_speed = 0.8
 			
 		
