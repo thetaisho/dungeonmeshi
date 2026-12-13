@@ -1112,9 +1112,10 @@ func scr_init_level():
 		var entrance = gml.get_instance("entrance")
 		var player1 = gml.get_instance("player1") #---[FLAG] may have to change this for multiplayer
 		if player1: #---[FLAG] seems necessary to add this or else end room doesn't work
-			player1.position.x = entrance.position.x+8
-			player1.position.y = entrance.position.y+8
-			player1.reset_interpolation(true) #--- adding this to fix camera delay issue at high frame rates when level starts
+			for hero in Party.all_heroes(): #--- the whole party starts at the entrance
+				hero.position.x = entrance.position.x+8
+				hero.position.y = entrance.position.y+8
+				hero.reset_interpolation(true) #--- adding this to fix camera delay issue at high frame rates when level starts
 
 
 	if (global.dark_level or

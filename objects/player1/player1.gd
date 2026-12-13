@@ -173,11 +173,32 @@ var collision: bool = false #--- in game_step_event. seems to be unused
 @onready var in_level: InLevel = InLevel.new()
 var test: bool = true
 	
+func can_use_ranged_attack() -> bool: #--- overridden in meaning per class once classes have their resources
+	return true
+
+
+#--- party membership: which of the four heroes this object is, and where its input comes from
+var member_index: int = -1
+var member: Dictionary = {}
+var hero_class: Dictionary = {}
+var input: HeroInput
+
+
 func create():
 	# ---[FLAG] setting these here
 	UP = 101
 	DOWN = 102
 	# ---
+
+	member_index = Party.register_hero(self)
+	if member_index == -1: #--- a fifth player object: there is no seat for it
+		gml.instance_destroy(self)
+		return
+	member = Party.members[member_index]
+	hero_class = HeroClasses.CLASSES[member["class_id"]]
+	input = member["input"]
+	animated_sprite_node.self_modulate = hero_class["tint"] #--- placeholder look until each hero has its own sprites
+	Party.spawn_companions(self)
 	
 	
 	# for debugging
@@ -282,6 +303,8 @@ func create():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func step() -> void: # one of seven scripts which uses 'other' outside of collision_with
+	if member_index == -1: return
+	input = member["input"] #--- can change mid-level when a controller joins or leaves
 	#print('node position: ' + str(position))
 	#print('sprite position: ' + str(animated_sprite.position))
 	#print("final x vel: " + str(final_x_vel), " final y vel: " + str(final_y_vel))
@@ -742,22 +765,22 @@ func step_function_2() -> void:
 
 func check_attack_button_on_death() -> void:
 	if (dead):
-		k_attack_pressed = ControlScripts.check_attack_pressed()
+		k_attack_pressed = input.check_attack_pressed()
 	
 func check_bomb_pressed() -> void:
-	if (global.plife > 0): k_bomb_pressed = ControlScripts.check_bomb_pressed()
+	if (global.plife > 0): k_bomb_pressed = input.check_bomb_pressed()
 	else: k_bomb_pressed = false
 	
 func check_rope_pressed() -> void:
-	if (global.plife > 0): k_rope_pressed = ControlScripts.check_rope_pressed()
+	if (global.plife > 0): k_rope_pressed = input.check_rope_pressed()
 	else: k_rope_pressed = false
 	
 func check_pay_pressed() -> void:
-	k_pay_pressed = ControlScripts.check_pay_pressed()
+	k_pay_pressed = input.check_pay_pressed()
 	# k_flare_pressed = check_flare_pressed()
 	
 func start_weapon_animation() -> void:
-	if ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == LEFT and image_index > 4 and gml.instance_number('whip') == 0):
+	if ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == LEFT and image_index > 4 and gml.instance_number_owned('whip', self) == 0):
 
 		if (hold_item):
 		
@@ -790,7 +813,7 @@ func start_weapon_animation() -> void:
 			
 		
 
-	elif ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == RIGHT and image_index > 4 and gml.instance_number('whip') == 0):
+	elif ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == RIGHT and image_index > 4 and gml.instance_number_owned('whip', self) == 0):
 
 		if (hold_item):
 		
@@ -826,12 +849,12 @@ func start_weapon_pre_animation() -> void:
 
 		if (hold_item.type == "machete"):
 		
-			if ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == LEFT and image_index < 2 and gml.instance_number('machete_pre') == 0):
+			if ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == LEFT and image_index < 2 and gml.instance_number_owned('machete_pre', self) == 0):
 			
 				var obj = gml.instance_create(position.x+16, position.y, Objects.machete_pre, self)
 				obj.sprite_index = "machete_pre_l"
 			
-			elif ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == RIGHT and image_index < 2 and gml.instance_number('machete_pre') == 0):
+			elif ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == RIGHT and image_index < 2 and gml.instance_number_owned('machete_pre', self) == 0):
 			
 				var obj = gml.instance_create(position.x-16, position.y, Objects.machete_pre, self)
 				obj.sprite_index = "machete_pre_r"
@@ -839,19 +862,19 @@ func start_weapon_pre_animation() -> void:
 		
 		elif (hold_item.type == "mattock"):
 		
-			if ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == LEFT and image_index < 2 and gml.instance_number('machete_pre') == 0):
+			if ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == LEFT and image_index < 2 and gml.instance_number_owned('machete_pre', self) == 0):
 			
 				var obj = gml.instance_create(position.x+16, position.y, Objects.mattock_pre, self)
 				obj.sprite_index = "mattock_pre_l"
 			
-			elif ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == RIGHT and image_index < 2 and gml.instance_number('machete_pre') == 0):
+			elif ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == RIGHT and image_index < 2 and gml.instance_number_owned('machete_pre', self) == 0):
 			
 				var obj = gml.instance_create(position.x-16, position.y, Objects.mattock_pre, self)
 				obj.sprite_index = "mattock_pre_r"
 			
 		
 
-	elif (sprite_index == "tunnel_attack_l" and image_index < 2 and gml.instance_number('mattock_pre') == 0):
+	elif (sprite_index == "tunnel_attack_l" and image_index < 2 and gml.instance_number_owned('mattock_pre', self) == 0):
 
 		if (facing == LEFT):
 		
@@ -864,12 +887,12 @@ func start_weapon_pre_animation() -> void:
 			obj.sprite_index = "mattock_pre_r"
 		
 
-	elif ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == LEFT and image_index < 2 and gml.instance_number('whip_pre') == 0):
+	elif ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == LEFT and image_index < 2 and gml.instance_number_owned('whip_pre', self) == 0):
 
 		var obj = gml.instance_create(position.x+16, position.y, Objects.whip_pre, self)
 		obj.sprite_index = "whip_pre_l"
 
-	elif ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == RIGHT  and image_index < 2 and gml.instance_number('whip_pre') == 0):
+	elif ((sprite_index == "attack_left" or sprite_index == "damsel_attack_l" or sprite_index == "tunnel_attack_l") and facing == RIGHT  and image_index < 2 and gml.instance_number_owned('whip_pre', self) == 0):
 
 		var obj = gml.instance_create(position.x-16, position.y, Objects.whip_pre, self)
 		obj.sprite_index = "whip_pre_r"
@@ -877,11 +900,14 @@ func start_weapon_pre_animation() -> void:
 func delete_whip_instances_when_not_whipping() -> void:
 	if (not whipping):
 
+		#--- only this hero's own swing: the others may be mid-attack
 		var all_whips = gml.get_all_instances("whip")
-		for whip_instance in all_whips: gml.instance_destroy(whip_instance)
+		for whip_instance in all_whips:
+			if whip_instance.hero_owner == self: gml.instance_destroy(whip_instance)
 		
 		var all_whip_pres = gml.get_all_instances("whip_pre")
-		for whip_pre_instance in all_whip_pres: gml.instance_destroy(whip_pre_instance)
+		for whip_pre_instance in all_whip_pres:
+			if whip_pre_instance.hero_owner == self: gml.instance_destroy(whip_pre_instance)
 	
 func handle_item_stealing() -> void:
 	#if (hold_item > 0): #--- adjusting this line
@@ -1247,7 +1273,7 @@ func exit_level() -> void:
 func game_over() -> void:
 	# Game Over
 	#
-	if ((ControlScripts.check_attack_pressed() or ControlScripts.check_start_pressed()) and dead):
+	if ((input.check_attack_pressed() or input.check_start_pressed()) and dead and Party.all_dead() and member["human"]):
 		var game = gml.get_instance("game")
 		if (game.money_count < global.money or game.draw_status < 3):
 		
@@ -1259,8 +1285,8 @@ func game_over() -> void:
 			# Stats!
 			if (InLevel.is_real_level()): global.level_deaths[global.curr_level-1] += 1
 		
-			if (Gamepad.attack_pressed): Gamepad.attack_pressed = false #--- [FLAG] Come back and check if these causes any issues
-			if (Gamepad.start_pressed): Gamepad.start_pressed = false #--- [FLAG] this line too
+			input.consume(&"attack")
+			input.consume(&"start")
 			global.prev_custom_level = ""
 			if (global.test_level != ""):
 			
@@ -2246,6 +2272,13 @@ func handle_ankh_revival() -> void:
 			else:
 			
 				global.plife = 0
+				dead = true #--- this hero is down; the run only ends when the whole party is
+				Audio.play_sound(global.snd_die)
+				if !Party.all_dead():
+					global.message = hero_class["name"] + " HAS FALLEN!"
+					global.message2 = ""
+					global.message_timer = 120
+					return
 				global.draw_hud = false
 				var sun_room = gml.get_instance('sun_room')
 				var moon_room = gml.get_instance('moon_room')
@@ -2265,13 +2298,11 @@ func handle_ankh_revival() -> void:
 				if (InLevel.is_room("sun") or InLevel.is_room("moon") or InLevel.is_room("stars")): MiscScripts.scr_update_highscores(2)
 				else: MiscScripts.scr_update_highscores(0)
 		
-				dead = true
 				#active = false
-				Audio.play_sound(global.snd_die)
 			
 		
 
-		if (dead):
+		if (dead and Party.all_dead()):
 		
 			Audio.stop_all_music()
 
@@ -2656,25 +2687,25 @@ func check_keys() -> void:
 	# KEYS
 	###################
 
-	k_left = ControlScripts.check_left()
+	k_left = input.check_left()
 
 	if (k_left): k_left_pushed_steps += 1
 	else: k_left_pushed_steps = 0
 	  
-	k_left_pressed = ControlScripts.check_left_pressed()
-	k_left_released = ControlScripts.check_left_released()
+	k_left_pressed = input.check_left_pressed()
+	k_left_released = input.check_left_released()
 	  
-	k_right = ControlScripts.check_right()
+	k_right = input.check_right()
 	  
 	if (k_right): k_right_pushed_steps += 1
 	else: k_right_pushed_steps = 0
 	  
-	k_right_pressed = ControlScripts.check_right_pressed()
-	k_right_released = ControlScripts.check_right_released()
+	k_right_pressed = input.check_right_pressed()
+	k_right_released = input.check_right_released()
 	  
-	k_up = ControlScripts.check_up()
-	k_enter_door = ControlScripts.check_enter_door() #--- adding this so entering a door doesn't have to be bound to up
-	k_down = ControlScripts.check_down()
+	k_up = input.check_up()
+	k_enter_door = input.check_enter_door() #--- adding this so entering a door doesn't have to be bound to up
+	k_down = input.check_down()
 	  
 	#key "run"
 	if can_run:
@@ -2683,12 +2714,12 @@ func check_keys() -> void:
 	else:
 		k_run=false
 	  
-	k_jump = ControlScripts.check_jump()
+	k_jump = input.check_jump()
 	if k_jump_pressed == true:
 		pass
 	else:
-		k_jump_pressed = ControlScripts.check_jump_pressed()
-	k_jump_released = ControlScripts.check_jump_released()
+		k_jump_pressed = input.check_jump_pressed()
+	k_jump_released = input.check_jump_released()
 	  
 	if (cant_jump > 0):
 
@@ -2710,11 +2741,11 @@ func check_keys() -> void:
 		
 
 
-	k_attack = ControlScripts.check_attack()
-	k_attack_pressed = ControlScripts.check_attack_pressed()
-	k_attack_released = ControlScripts.check_attack_released()
+	k_attack = input.check_attack()
+	k_attack_pressed = input.check_attack_pressed()
+	k_attack_released = input.check_attack_released()
 
-	k_item_pressed = ControlScripts.check_item_pressed()
+	k_item_pressed = input.check_item_pressed()
 
 	x_prev = position.x
 	y_prev = position.y
@@ -2768,13 +2799,13 @@ func check_collisions() -> void:
 	if (gml.collision_point(position.x, position.y+8, 'ice', 0, 0)): col_ice_bot = true
 	
 func check_run() -> void:
-	if (ControlScripts.check_run()):
+	if (input.check_run()):
 
 		run_held = 100
 		run_key = true
 
 
-	if (ControlScripts.check_attack() and not whipping):
+	if (input.check_attack() and not whipping):
 
 		run_held += 1
 		run_key = true
@@ -4305,7 +4336,7 @@ func character_draw_event() -> void:
 		if ((state == CLIMBING or (sprite_index == "p_exit" or sprite_index == "damsel_exit" or sprite_index == "tunnel_exit")) and global.has_jetpack and not whipping):
 		
 			#gml.draw_sprite_ext(sprite_index, -1, position.x, position.y, image_xscale, image_yscale, image_angle, image_blend, image_alpha, self)
-			DrawSprite.draw_sprite_ext(sprite_index, -1, position.x, position.y, image_xscale, image_yscale, image_angle, image_blend, image_alpha, animated_sprite_node)
+			DrawSprite.draw_sprite_ext(sprite_index, -1, position.x, position.y, image_xscale, image_yscale, image_angle, hero_class["tint"], image_alpha, animated_sprite_node)
 			#DY: draw_sprite(sprite_index,-1,position.x,position.y)
 			#gml.draw_sprite("jetpack_back",-1,position.x,position.y,self) #--- commenting out draw_sprite to use DrawSprite class
 			jetpack_draw.draw_sprite(Vector2(0, 0), "jetpack_back", 0, 1)
@@ -4324,7 +4355,7 @@ func character_draw_event() -> void:
 				DrawSprite.draw_sprite_ext(sprite_index, -1, position.x, position.y, image_xscale, image_yscale, image_angle, gml.make_color_rgb(200 + red_color,0,0), image_alpha, animated_sprite_node)
 			else:
 				#gml.draw_sprite_ext(sprite_index, -1, position.x, position.y, image_xscale, image_yscale, image_angle, image_blend, image_alpha, self)
-				DrawSprite.draw_sprite_ext(sprite_index, -1, position.x, position.y, image_xscale, image_yscale, image_angle, image_blend, image_alpha, animated_sprite_node)
+				DrawSprite.draw_sprite_ext(sprite_index, -1, position.x, position.y, image_xscale, image_yscale, image_angle, hero_class["tint"], image_alpha, animated_sprite_node)
 		
 		if (facing == RIGHT):
 		

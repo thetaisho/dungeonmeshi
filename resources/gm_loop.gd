@@ -77,19 +77,23 @@ func gm_loop(): #---[FLAG] consider running every event in the same order as ste
 			gml.in_step_event = true
 			autoloads_step_event()
 			all_objects_step_event()
+			Party.current = null
 			gml.in_step_event = false
 		if perf_log: perf_mark("step")
 		#get_tree().call_group("gm_object", "force_update_transform")
 		get_tree().call_group("collision_with_object", "run_collision_with")
+		Party.current = null
 		if perf_log: perf_mark("collide")
 		#get_tree().call_group("active_gm_object", "run_draw_event")
 		get_tree().call_group("animation_end_object", "run_animation_end")
+		Party.current = null
 		get_tree().call_group("enemy_sight", "run_speed_position_update")
 		if not GameSettings.smooth_motion: get_tree().call_group("view", "update_camera_pos")
 		get_tree().call_group("screen", "begin_step") #--- moving this here as all code in the script is relating to drawing.
 													  #---not doing so can cause issues like global.message passed into draw_text being outdated (since it's updated in run_collision_with)
 		if perf_log: perf_mark("misc")
 		get_tree().call_group("draw_object", "run_draw_event") #--- putting draw event after updating camera position fixes text jitter issues
+		Party.current = null
 		if perf_log: perf_mark("draw")
 		get_tree().call_group("smooth_motion", "update_sprite_during_tick")
 		if perf_log: perf_mark("smooth")
@@ -115,6 +119,7 @@ func run_alarms() -> void:
 			Alarm.running.erase(alarm.get_instance_id())
 	for alarm_owner in owners:
 		if is_instance_valid(alarm_owner): alarm_owner.run_alarm_events()
+	Party.current = null
 
 
 func all_objects_step_event():
@@ -123,6 +128,7 @@ func all_objects_step_event():
 	var step_objects: Array = members.values()
 	for object in step_objects:
 		if gml.changed_scene == false:
+			Party.current = object
 			object.step()
 			object.custom_collision.update_object_collision(object)
 
@@ -133,6 +139,7 @@ func all_objects_step_event():
 		var updated_step_objects: Array = members.values()
 		for i: int in range(step_objects_count, updated_step_objects.size()):
 			var object: GMObject = updated_step_objects[i]
+			Party.current = object
 			object.step()
 			object.custom_collision.update_object_collision(object)
 
@@ -140,6 +147,7 @@ func all_objects_step_event():
 func autoloads_step_event():
 	if gml.changed_scene == false:
 		get_tree().call_group("gamepad", "step")
+		Party.step()
 		get_tree().call_group("globals", "step")
 		get_tree().call_group("screen", "step")
 		get_tree().call_group("music", "step")

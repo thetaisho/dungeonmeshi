@@ -27,6 +27,7 @@ func scr_clear_globals():
 		#
 	#***********************************************************************************/
 
+	Party.reset_run()
 	global.title_start = 2 #--- always start at the rope; the old title cinematic is gone
 	global.ghost_exists = false
 

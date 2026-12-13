@@ -191,6 +191,10 @@ func instance_create(x,y,obj,calling_object: GMObject = null,run_create = true) 
 		obj = cached
 	var instance: GMObject = obj.instantiate()
 	instance.position = Vector2(x, y)
+	#--- remember which hero made this (weapon swings, shots, thrown things), directly or through something they made
+	if calling_object != null:
+		if Party.is_hero(calling_object): instance.hero_owner = calling_object
+		elif is_instance_valid(calling_object.hero_owner): instance.hero_owner = calling_object.hero_owner
 	#if calling_object: #--- for collision purposes, getting collision data of the calling object so that newly instantiated objects check for collisions the same frame they are created
 		#instance.objects_in_bb = calling_object.objects_in_bb.duplicate()
 		#instance.groups_in_bb = calling_object.groups_in_bb.duplicate()
@@ -407,6 +411,16 @@ func move_snap(hsnap,vsnap, obj) -> void:
 func sqr(number) -> float:
 	return number * number
 	
+func instance_number_owned(obj: String, hero: GMObject) -> int: #--- how many of these were made by this hero
+	var count: int = 0
+	var members = instances_by_group.get(obj)
+	if members == null: return 0
+	for id in members:
+		var instance: GMObject = members[id]
+		if instance.hero_owner == hero and !instance.is_queued_for_deletion(): count += 1
+	return count
+
+
 func instance_number(obj: String) -> int:
 	var members = instances_by_group.get(obj)
 	if members != null: return members.size()
@@ -633,6 +647,7 @@ func singleton_test() -> void:
 
 #-------Support functions
 func get_instance(obj: String) -> GMObject: #Support function for when GML handles this by itself. Only should be used for objects that exist once per level
+	if obj == "player1" or obj == "character": return Party.resolve() #--- there are several heroes now; pick the one this code means
 	var members = instances_by_group.get(obj)
 	if members != null:
 		for id in members:

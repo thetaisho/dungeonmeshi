@@ -20,6 +20,7 @@ var solid = false
 
 var parent
 var groups: PackedStringArray
+var hero_owner: GMObject = null #--- the hero that created this object, if any (set by gml.instance_create)
 var registered_groups: Array[StringName] #--- groups this object is listed under in gml.instances_by_group
 
 var dir #---[FLAG] not exactly sure what this does
@@ -630,6 +631,7 @@ func collision_shape_setup() -> void: #--- used to set up collision shape for ea
 	add_child(collision_shape)
 
 func run_alarm_events() -> void:
+	Party.current = self
 	var alarms: Array = [alarm_0_countdown, alarm_1_countdown, alarm_2_countdown, alarm_3_countdown, alarm_4_countdown, alarm_5_countdown,
 		alarm_6_countdown, alarm_7_countdown, alarm_8_countdown, alarm_9_countdown, alarm_10_countdown, alarm_11_countdown]
 	
@@ -653,6 +655,7 @@ func run_step_event(obj) -> void:
 func run_draw_event() -> void:
 	#--- draw event overrides the default sprite trying, so draw_object is set to false
 	if has_method("draw"):
+		Party.current = self
 		draw_object = false
 		var callable = Callable(self, "draw")
 		callable.call()
@@ -670,6 +673,7 @@ func run_draw_event() -> void:
 
 func run_collision_with() -> void:
 	if !collision_with.is_empty() and !is_queued_for_deletion():
+		Party.current = self
 		var origin = Vector2(0, 0)
 		if sprite_index_name != "":
 			origin = sprites.sprite_database[sprite_index_name]["origin"]
@@ -704,7 +708,7 @@ func run_collision_with() -> void:
 								
 								if check_pixel_collision(bitmap1, bitmap2, sprite1_offset, sprite2_offset, rows, columns):
 									if collider != self and !collider.is_queued_for_deletion():
-										other = collider
+										other = collider; Party.collider = collider
 										var callable = collision_with[object]
 										callable.call()
 
@@ -712,11 +716,12 @@ func run_collision_with() -> void:
 						#--- can simply call the collision_with function if both objects have rectangle masks
 						else:
 							if !collider.is_queued_for_deletion():
-								other = collider
+								other = collider; Party.collider = collider
 								var callable = collision_with[object]
 								callable.call()	
 
 	other = self #--- see "other" declaration for why this is done
+	Party.collider = null
 
 
 func check_pixel_collision(bitmap1: BitMap, bitmap2: BitMap, bitmap1_offset: Vector2, bitmap2_offset: Vector2, rows: int, columns: int):
@@ -737,6 +742,7 @@ func get_sprite_info_resource(sprite_name: StringName) -> SpriteInfo:
 
 func run_animation_end() -> void:
 	if has_method("animation_end"):
+		Party.current = self
 		var animated_sprite = get_animated_sprite_2d()
 		var animation = animated_sprite.animation
 		var sprite_frames = animated_sprite.sprite_frames

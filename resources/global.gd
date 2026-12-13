@@ -212,7 +212,10 @@ var no_dark_level
 var nuggets
 var pickup_item
 var piranhas
-var plife: int
+#--- health is per hero now: this reads/writes the hero that the running code is about (see Party.resolve())
+var plife: int:
+	get: return Party.get_context_hp()
+	set(value): Party.set_context_hp(value)
 var prev_custom_level
 var prob_alien
 var prob_cemetary
