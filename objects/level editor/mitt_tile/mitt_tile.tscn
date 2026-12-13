@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://cq7dx3fkvvree"]
+
+[ext_resource type="Script" uid="uid://5cwu3olkgqn0" path="res://objects/level editor/mitt_tile/mitt_tile.gd" id="1_bsf30"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_1crku"]
+[ext_resource type="Texture2D" uid="uid://cp5j1qa67sn2r" path="res://sprites/level editor/mitt_tile/mitt_tile_0.png" id="3_mqvah"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_46mnx"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_51666"]
+[ext_resource type="Resource" uid="uid://d0c46ex05n3x2" path="res://resources/sprite_info/mitt_tile.tres" id="6_mqvah"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mqvah"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_mqvah")
+}],
+"loop": true,
+"name": &"mitt_tile",
+"speed": 30.0
+}]
+
+[node name="MittTile" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -100
+script = ExtResource("1_bsf30")
+animated_sprite_node = NodePath("Sprite")
+object_name = "mitt_tile"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_1crku")]
+sprite_frames = SubResource("SpriteFrames_mqvah")
+autoplay = "mitt_tile"
+centered = false
+script = ExtResource("4_46mnx")
+sprite_info = Dictionary[StringName, ExtResource("5_51666")]({
+&"mitt_tile": ExtResource("6_mqvah")
+})
+default_animation = &"mitt_tile"

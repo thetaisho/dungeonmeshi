@@ -1,0 +1,25 @@
+extends DrawnSprite
+
+
+func _ready():
+	object_setup()
+
+
+#--- Object functions
+
+
+func animation_end():
+	# action_kill_object
+	gml.instance_destroy(self)
+	
+
+func step():
+	if (sprite_index == "spears_left" and not gml.collision_point(position.x+16, position.y, "spear_trap_top", 0, 0) and not gml.collision_point(position.x+16, position.y, "spear_trap_bottom", 0, 0)):
+
+		gml.instance_destroy(self)
+
+	if (sprite_index == "spears_right" and not gml.collision_point(position.x-16, position.y, "spear_trap_top", 0, 0) and not gml.collision_point(position.x-16, position.y, "spear_trap_bottom", 0, 0)):
+
+		gml.instance_destroy(self)
+
+	depth = 995

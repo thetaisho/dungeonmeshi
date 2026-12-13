@@ -1,0 +1,35 @@
+[gd_scene load_steps=8 format=3 uid="uid://ctonkbm667vhu"]
+
+[ext_resource type="Script" uid="uid://bhh83yta5j1gd" path="res://objects/init/key_config_button/key_config_button.gd" id="1_0agxr"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_vqqv8"]
+[ext_resource type="Texture2D" uid="uid://cixib60g451al" path="res://sprites/other/key_config_button/key_config_button_0.png" id="3_8c1ex"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_lcr3w"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_ow7id"]
+[ext_resource type="Resource" uid="uid://crg3ft2k7bql" path="res://resources/sprite_info/key_config_button.tres" id="6_8c1ex"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8c1ex"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_8c1ex")
+}],
+"loop": true,
+"name": &"key_config_button",
+"speed": 30.0
+}]
+
+[node name="KeyConfigButton" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+script = ExtResource("1_0agxr")
+animated_sprite_node = NodePath("Sprite")
+object_name = "key_config_button"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_vqqv8")]
+sprite_frames = SubResource("SpriteFrames_8c1ex")
+autoplay = "key_config_button"
+centered = false
+script = ExtResource("4_lcr3w")
+sprite_info = Dictionary[StringName, ExtResource("5_ow7id")]({
+&"key_config_button": ExtResource("6_8c1ex")
+})
+default_animation = &"key_config_button"

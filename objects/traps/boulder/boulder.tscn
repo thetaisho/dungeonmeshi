@@ -1,0 +1,86 @@
+[gd_scene load_steps=19 format=3 uid="uid://cv7qadn1s734b"]
+
+[ext_resource type="Script" uid="uid://mm8e8iiahpyp" path="res://objects/traps/boulder/boulder.gd" id="1_fhb0k"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_6n124"]
+[ext_resource type="Texture2D" uid="uid://dbxah7j3kl0aq" path="res://sprites/traps/boulder/boulder_0.png" id="3_hljgw"]
+[ext_resource type="Texture2D" uid="uid://cqnry33iyuabi" path="res://sprites/traps/boulder_rotate_l/boulder_rotate_l_0.png" id="4_2l6xu"]
+[ext_resource type="Texture2D" uid="uid://c48gml7tdpnmx" path="res://sprites/traps/boulder_rotate_l/boulder_rotate_l_1.png" id="5_alp2e"]
+[ext_resource type="Texture2D" uid="uid://bc4ohi2b286d4" path="res://sprites/traps/boulder_rotate_l/boulder_rotate_l_2.png" id="6_uhs7x"]
+[ext_resource type="Texture2D" uid="uid://b85inir630uen" path="res://sprites/traps/boulder_rotate_l/boulder_rotate_l_3.png" id="7_4lb27"]
+[ext_resource type="Texture2D" uid="uid://b8lbcrr0c3ovl" path="res://sprites/traps/boulder_rotate_r/boulder_rotate_r_0.png" id="8_86v80"]
+[ext_resource type="Texture2D" uid="uid://b0cgig1pelqth" path="res://sprites/traps/boulder_rotate_r/boulder_rotate_r_1.png" id="9_1nqsi"]
+[ext_resource type="Texture2D" uid="uid://d3stc8e5exf5j" path="res://sprites/traps/boulder_rotate_r/boulder_rotate_r_2.png" id="10_qcaix"]
+[ext_resource type="Texture2D" uid="uid://qemisw4a7n1n" path="res://sprites/traps/boulder_rotate_r/boulder_rotate_r_3.png" id="11_wep3o"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="12_a11uj"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="13_pklej"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="14_hljgw"]
+[ext_resource type="Resource" uid="uid://dwub33g63xdje" path="res://resources/sprite_info/boulder.tres" id="14_uhs7x"]
+[ext_resource type="Resource" uid="uid://b1ig5bqdg5px0" path="res://resources/sprite_info/boulder_rotate_l.tres" id="15_4lb27"]
+[ext_resource type="Resource" uid="uid://b68vu2ecl652r" path="res://resources/sprite_info/boulder_rotate_r.tres" id="16_86v80"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uhs7x"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_hljgw")
+}],
+"loop": true,
+"name": &"boulder",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_2l6xu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_alp2e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_uhs7x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4lb27")
+}],
+"loop": true,
+"name": &"boulder_rotate_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_86v80")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_1nqsi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_qcaix")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_wep3o")
+}],
+"loop": true,
+"name": &"boulder_rotate_r",
+"speed": 30.0
+}]
+
+[node name="Boulder" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -200
+script = ExtResource("1_fhb0k")
+animated_sprite_node = NodePath("Sprite")
+object_name = "boulder"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_6n124")]
+sprite_frames = SubResource("SpriteFrames_uhs7x")
+autoplay = "boulder"
+centered = false
+offset = Vector2(-16, -16)
+script = ExtResource("12_a11uj")
+sprite_info = Dictionary[StringName, ExtResource("13_pklej")]({
+&"boulder": ExtResource("14_uhs7x"),
+&"boulder_rotate_l": ExtResource("15_4lb27"),
+&"boulder_rotate_r": ExtResource("16_86v80")
+})
+default_animation = &"boulder"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("14_hljgw")]

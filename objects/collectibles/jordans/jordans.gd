@@ -1,0 +1,21 @@
+extends Item
+
+
+func _ready():
+	object_setup()
+
+
+#--- Object functions
+
+
+func create():
+	# action_inherited
+	super()
+
+	# main_code
+	type = "jordans"
+	buy_message = "JORDANS FOR $50000!"
+	PlatformEngine.make_active(self)
+	Collision.set_collision_bounds(self, -6, -6, 6, 6)
+
+	cost = 50000

@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://dkquihb7infbn"]
+
+[ext_resource type="Script" uid="uid://c0j8r8alerrwh" path="res://objects/blocks/tree_tile/tree_tile.gd" id="1_awxcv"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_c2g64"]
+[ext_resource type="Texture2D" uid="uid://oleaaudnksil" path="res://sprites/blocks/lush/tree_trunk/tree_trunk_0.png" id="3_86ni1"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_bbsmj"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_ivt6h"]
+[ext_resource type="Resource" uid="uid://c4g2rq0o2ch66" path="res://resources/sprite_info/tree_trunk.tres" id="6_86ni1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_86ni1"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_86ni1")
+}],
+"loop": true,
+"name": &"tree_trunk",
+"speed": 30.0
+}]
+
+[node name="TreeTile" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -2
+script = ExtResource("1_awxcv")
+animated_sprite_node = NodePath("Sprite")
+object_name = "tree_tile"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_c2g64")]
+sprite_frames = SubResource("SpriteFrames_86ni1")
+autoplay = "tree_trunk"
+centered = false
+script = ExtResource("4_bbsmj")
+sprite_info = Dictionary[StringName, ExtResource("5_ivt6h")]({
+&"tree_trunk": ExtResource("6_86ni1")
+})
+default_animation = &"tree_trunk"

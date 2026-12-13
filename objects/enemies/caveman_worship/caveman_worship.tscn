@@ -1,0 +1,68 @@
+[gd_scene load_steps=16 format=3 uid="uid://dlkjt654qbhar"]
+
+[ext_resource type="Script" uid="uid://cpbpfeo1iipes" path="res://objects/enemies/caveman_worship/caveman_worship.gd" id="1_8gyx7"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_xad6h"]
+[ext_resource type="Texture2D" uid="uid://bwfk2vccptsf8" path="res://sprites/enemies/caveman/caveman_worship_r/caveman_worship_r_0.png" id="3_stum1"]
+[ext_resource type="Texture2D" uid="uid://brujvo3nomn8h" path="res://sprites/enemies/caveman/caveman_worship_r/caveman_worship_r_1.png" id="4_lpat4"]
+[ext_resource type="Texture2D" uid="uid://cs8os3sol4pyk" path="res://sprites/enemies/caveman/caveman_worship_r/caveman_worship_r_2.png" id="5_jgqxx"]
+[ext_resource type="Texture2D" uid="uid://bt3qa4maldrfw" path="res://sprites/enemies/caveman/caveman_worship_r/caveman_worship_r_3.png" id="6_ei3oq"]
+[ext_resource type="Texture2D" uid="uid://bfedk6uh54hme" path="res://sprites/enemies/caveman/caveman_worship_r/caveman_worship_r_4.png" id="7_v388h"]
+[ext_resource type="Texture2D" uid="uid://p401wplv4372" path="res://sprites/enemies/caveman/caveman_worship_r/caveman_worship_r_5.png" id="8_dp6vg"]
+[ext_resource type="Texture2D" uid="uid://b5tp75r5ixj52" path="res://sprites/enemies/caveman/caveman_worship_r/caveman_worship_r_6.png" id="9_163cm"]
+[ext_resource type="Texture2D" uid="uid://fk1d70jy2bfu" path="res://sprites/enemies/caveman/caveman_worship_r/caveman_worship_r_7.png" id="10_xbvlk"]
+[ext_resource type="Texture2D" uid="uid://dp8xkd0jir0is" path="res://sprites/enemies/caveman/caveman_worship_r/caveman_worship_r_8.png" id="11_vtkrv"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="12_dunck"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="13_7gj4m"]
+[ext_resource type="Resource" uid="uid://bh0w1agx3bltr" path="res://resources/sprite_info/caveman_worship_r.tres" id="14_stum1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_stum1"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_stum1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_lpat4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_jgqxx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ei3oq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_v388h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_dp6vg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_163cm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_xbvlk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_vtkrv")
+}],
+"loop": true,
+"name": &"caveman_worship_r",
+"speed": 30.0
+}]
+
+[node name="CavemanWorship" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -60
+script = ExtResource("1_8gyx7")
+animated_sprite_node = NodePath("Sprite")
+object_name = "caveman_worship"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_xad6h")]
+sprite_frames = SubResource("SpriteFrames_stum1")
+autoplay = "caveman_worship_r"
+centered = false
+script = ExtResource("12_dunck")
+sprite_info = Dictionary[StringName, ExtResource("13_7gj4m")]({
+&"caveman_worship_r": ExtResource("14_stum1")
+})
+default_animation = &"caveman_worship_r"

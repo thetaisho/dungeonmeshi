@@ -1,0 +1,39 @@
+[gd_scene load_steps=9 format=3 uid="uid://d1vbnjy2fiex3"]
+
+[ext_resource type="Script" uid="uid://btos5srjtjgs7" path="res://objects/other/intro/moon/moon.gd" id="1_oisnb"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_nxbpr"]
+[ext_resource type="Texture2D" uid="uid://bgrrg51kg5job" path="res://sprites/other/intro/moon/moon_0.png" id="3_it4yg"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_qd2un"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_equmb"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="6_it4yg"]
+[ext_resource type="Resource" uid="uid://b4c8c5p7e7as0" path="res://resources/sprite_info/moon.tres" id="6_qd2un"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qd2un"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_it4yg")
+}],
+"loop": true,
+"name": &"moon",
+"speed": 30.0
+}]
+
+[node name="Moon" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -4093
+script = ExtResource("1_oisnb")
+animated_sprite_node = NodePath("Sprite")
+object_name = "moon"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_nxbpr")]
+sprite_frames = SubResource("SpriteFrames_qd2un")
+autoplay = "moon"
+centered = false
+script = ExtResource("4_qd2un")
+sprite_info = Dictionary[StringName, ExtResource("5_equmb")]({
+&"moon": ExtResource("6_qd2un")
+})
+default_animation = &"moon"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("6_it4yg")]

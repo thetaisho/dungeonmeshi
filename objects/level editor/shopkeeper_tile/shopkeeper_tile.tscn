@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://bb7fbc1ac8omq"]
+
+[ext_resource type="Script" uid="uid://verv65iul17b" path="res://objects/level editor/shopkeeper_tile/shopkeeper_tile.gd" id="1_cqsl7"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_rituw"]
+[ext_resource type="Texture2D" uid="uid://ddle7dbjonal1" path="res://sprites/enemies/shopkeeper/shop_left_ico/shop_left_ico_0.png" id="3_r7hac"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_l27ju"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_mckqn"]
+[ext_resource type="Resource" uid="uid://dh0hu4pwbt84g" path="res://resources/sprite_info/shop_left_ico.tres" id="6_r7hac"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r7hac"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_r7hac")
+}],
+"loop": true,
+"name": &"shop_left_ico",
+"speed": 30.0
+}]
+
+[node name="ShopkeeperTile" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -100
+script = ExtResource("1_cqsl7")
+animated_sprite_node = NodePath("Sprite")
+object_name = "shopkeeper_tile"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_rituw")]
+sprite_frames = SubResource("SpriteFrames_r7hac")
+autoplay = "shop_left_ico"
+centered = false
+script = ExtResource("4_l27ju")
+sprite_info = Dictionary[StringName, ExtResource("5_mckqn")]({
+&"shop_left_ico": ExtResource("6_r7hac")
+})
+default_animation = &"shop_left_ico"

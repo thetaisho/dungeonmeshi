@@ -1,0 +1,217 @@
+[gd_scene load_steps=46 format=3 uid="uid://cenfl0atfq5oa"]
+
+[ext_resource type="Script" uid="uid://d1ypy8wt5l2sl" path="res://objects/enemies/yeti/yeti.gd" id="1_qptr0"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_wotf3"]
+[ext_resource type="Texture2D" uid="uid://briuqmlccppwk" path="res://sprites/enemies/yeti/yeti_bounce_l/yeti_bounce_l_0.png" id="3_jd5hp"]
+[ext_resource type="Texture2D" uid="uid://b2yj2v2j8n02b" path="res://sprites/enemies/yeti/yeti_d_held_l/yeti_d_held_l_0.png" id="4_n5i8j"]
+[ext_resource type="Texture2D" uid="uid://6niuxmqgsyx0" path="res://sprites/enemies/yeti/yeti_dead_l/yeti_dead_l_0.png" id="5_5pike"]
+[ext_resource type="Texture2D" uid="uid://bwc73bnof0ceq" path="res://sprites/enemies/yeti/yeti_die_ll/yeti_die_ll_0.png" id="6_aar82"]
+[ext_resource type="Texture2D" uid="uid://cn0tpnltlp8yw" path="res://sprites/enemies/yeti/yeti_die_lr/yeti_die_lr_0.png" id="7_e631q"]
+[ext_resource type="Texture2D" uid="uid://dd8p4p2u77i56" path="res://sprites/enemies/yeti/yeti_fall_l/yeti_fall_l_0.png" id="8_r0l7y"]
+[ext_resource type="Texture2D" uid="uid://bqkj0koqqi2iu" path="res://sprites/enemies/yeti/yeti_held_l/yeti_held_l_0.png" id="9_ebaye"]
+[ext_resource type="Texture2D" uid="uid://chp0bmrq37rjw" path="res://sprites/enemies/yeti/yeti_held_l/yeti_held_l_1.png" id="10_l2aym"]
+[ext_resource type="Texture2D" uid="uid://df3lfakkynvix" path="res://sprites/enemies/yeti/yeti_held_l/yeti_held_l_2.png" id="11_e5vdm"]
+[ext_resource type="Texture2D" uid="uid://cfkpp8vnu652t" path="res://sprites/enemies/yeti/yeti_held_l/yeti_held_l_3.png" id="12_20dv8"]
+[ext_resource type="Texture2D" uid="uid://6w1vi5igd4yo" path="res://sprites/enemies/yeti/yeti_held_l/yeti_held_l_4.png" id="13_encle"]
+[ext_resource type="Texture2D" uid="uid://cc80ffrvkibcp" path="res://sprites/enemies/yeti/yeti_left/yeti_left_0.png" id="14_xr5yc"]
+[ext_resource type="Texture2D" uid="uid://b8mdt03nnbi6c" path="res://sprites/enemies/yeti/yeti_run_left/yeti_run_left_0.png" id="15_vohso"]
+[ext_resource type="Texture2D" uid="uid://ca5qo8uup0y4s" path="res://sprites/enemies/yeti/yeti_run_left/yeti_run_left_1.png" id="16_bxerv"]
+[ext_resource type="Texture2D" uid="uid://beydvkr82e23j" path="res://sprites/enemies/yeti/yeti_run_left/yeti_run_left_2.png" id="17_kynm7"]
+[ext_resource type="Texture2D" uid="uid://8r3wtwtmfhwo" path="res://sprites/enemies/yeti/yeti_run_left/yeti_run_left_3.png" id="18_2q1p7"]
+[ext_resource type="Texture2D" uid="uid://bjno7diyva0c3" path="res://sprites/enemies/yeti/yeti_stun_l/yeti_stun_l_0.png" id="19_yom3q"]
+[ext_resource type="Texture2D" uid="uid://by8s08ykukmmy" path="res://sprites/enemies/yeti/yeti_stun_l/yeti_stun_l_1.png" id="20_fddt4"]
+[ext_resource type="Texture2D" uid="uid://keh42ipxrha4" path="res://sprites/enemies/yeti/yeti_stun_l/yeti_stun_l_2.png" id="21_80q2n"]
+[ext_resource type="Texture2D" uid="uid://clmv7t8n0m6e0" path="res://sprites/enemies/yeti/yeti_stun_l/yeti_stun_l_3.png" id="22_wku2v"]
+[ext_resource type="Texture2D" uid="uid://bmn4w6lgqmbit" path="res://sprites/enemies/yeti/yeti_stun_l/yeti_stun_l_4.png" id="23_7hgb3"]
+[ext_resource type="Texture2D" uid="uid://bmwhck6be4rou" path="res://sprites/enemies/yeti/yeti_throw_l/yeti_throw_l_0.png" id="24_f6873"]
+[ext_resource type="Texture2D" uid="uid://ytjepvp4gtqe" path="res://sprites/enemies/yeti/yeti_throw_l/yeti_throw_l_1.png" id="25_ic1ki"]
+[ext_resource type="Texture2D" uid="uid://cmgkmwk80eck" path="res://sprites/enemies/yeti/yeti_throw_l/yeti_throw_l_2.png" id="26_esi0c"]
+[ext_resource type="Texture2D" uid="uid://b3d7pio2epv3f" path="res://sprites/enemies/yeti/yeti_throw_l/yeti_throw_l_3.png" id="27_21b7v"]
+[ext_resource type="Texture2D" uid="uid://dnx0rriselx4g" path="res://sprites/enemies/yeti/yeti_throw_l/yeti_throw_l_4.png" id="28_eaxxq"]
+[ext_resource type="Texture2D" uid="uid://c2i2ruod0wtje" path="res://sprites/enemies/yeti/yeti_throw_l/yeti_throw_l_5.png" id="29_ituuh"]
+[ext_resource type="Texture2D" uid="uid://8ynr3t3x4dq8" path="res://sprites/enemies/yeti/yeti_throw_l/yeti_throw_l_6.png" id="30_bcvuo"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="31_dh3vo"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="32_cxur3"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="33_jd5hp"]
+[ext_resource type="Resource" uid="uid://bvo42qg2yqkhq" path="res://resources/sprite_info/yeti_left.tres" id="33_xr5yc"]
+[ext_resource type="Resource" uid="uid://dernmwfrmmid7" path="res://resources/sprite_info/yeti_throw_l.tres" id="34_vohso"]
+[ext_resource type="Resource" uid="uid://i6rntd3y70d1" path="res://resources/sprite_info/yeti_stun_l.tres" id="35_bxerv"]
+[ext_resource type="Resource" uid="uid://ckb6x408gad6n" path="res://resources/sprite_info/yeti_bounce_l.tres" id="36_kynm7"]
+[ext_resource type="Resource" uid="uid://dqx22q6eopiw7" path="res://resources/sprite_info/yeti_fall_l.tres" id="37_2q1p7"]
+[ext_resource type="Resource" uid="uid://dy7gxflgxsvpv" path="res://resources/sprite_info/yeti_die_ll.tres" id="38_yom3q"]
+[ext_resource type="Resource" uid="uid://c1562t7v7bfx6" path="res://resources/sprite_info/yeti_die_lr.tres" id="39_fddt4"]
+[ext_resource type="Resource" uid="uid://dxwy4nryx5gl" path="res://resources/sprite_info/yeti_dead_l.tres" id="40_80q2n"]
+[ext_resource type="Resource" uid="uid://ctcmrmxo8bemy" path="res://resources/sprite_info/yeti_run_left.tres" id="41_wku2v"]
+[ext_resource type="Resource" uid="uid://c63h3yr25l3pn" path="res://resources/sprite_info/yeti_held_l.tres" id="42_7hgb3"]
+[ext_resource type="Resource" uid="uid://cgkafql2j0478" path="res://resources/sprite_info/yeti_d_held_l.tres" id="43_f6873"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xr5yc"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_jd5hp")
+}],
+"loop": true,
+"name": &"yeti_bounce_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_n5i8j")
+}],
+"loop": true,
+"name": &"yeti_d_held_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_5pike")
+}],
+"loop": true,
+"name": &"yeti_dead_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_aar82")
+}],
+"loop": true,
+"name": &"yeti_die_ll",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_e631q")
+}],
+"loop": true,
+"name": &"yeti_die_lr",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_r0l7y")
+}],
+"loop": true,
+"name": &"yeti_fall_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_ebaye")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_l2aym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_e5vdm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_20dv8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_encle")
+}],
+"loop": true,
+"name": &"yeti_held_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_xr5yc")
+}],
+"loop": true,
+"name": &"yeti_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_vohso")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_bxerv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_kynm7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_2q1p7")
+}],
+"loop": true,
+"name": &"yeti_run_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_yom3q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_fddt4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_80q2n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_wku2v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_7hgb3")
+}],
+"loop": true,
+"name": &"yeti_stun_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_f6873")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_ic1ki")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_esi0c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_21b7v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_eaxxq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_ituuh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_bcvuo")
+}],
+"loop": true,
+"name": &"yeti_throw_l",
+"speed": 30.0
+}]
+
+[node name="Yeti" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -60
+script = ExtResource("1_qptr0")
+animated_sprite_node = NodePath("Sprite")
+object_name = "yeti"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_wotf3")]
+sprite_frames = SubResource("SpriteFrames_xr5yc")
+autoplay = "yeti_left"
+centered = false
+script = ExtResource("31_dh3vo")
+sprite_info = Dictionary[StringName, ExtResource("32_cxur3")]({
+&"yeti_bounce_l": ExtResource("36_kynm7"),
+&"yeti_d_held_l": ExtResource("43_f6873"),
+&"yeti_dead_l": ExtResource("40_80q2n"),
+&"yeti_die_ll": ExtResource("38_yom3q"),
+&"yeti_die_lr": ExtResource("39_fddt4"),
+&"yeti_fall_l": ExtResource("37_2q1p7"),
+&"yeti_held_l": ExtResource("42_7hgb3"),
+&"yeti_left": ExtResource("33_xr5yc"),
+&"yeti_run_left": ExtResource("41_wku2v"),
+&"yeti_stun_l": ExtResource("35_bxerv"),
+&"yeti_throw_l": ExtResource("34_vohso")
+})
+default_animation = &"yeti_left"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("33_jd5hp")]

@@ -1,0 +1,51 @@
+[gd_scene load_steps=11 format=3 uid="uid://cuj523mo2sniq"]
+
+[ext_resource type="Script" uid="uid://cupwll5jjn6in" path="res://objects/items/machete_pre/machete_pre.gd" id="1_58neq"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_rin0t"]
+[ext_resource type="Texture2D" uid="uid://dwijw2xla0us3" path="res://sprites/items/weapons/machete_pre_l/machete_pre_l_0.png" id="3_amx67"]
+[ext_resource type="Texture2D" uid="uid://b3wr7jiuvndxp" path="res://sprites/items/weapons/machete_pre_r/machete_pre_r_0.png" id="4_hu1vm"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="5_1oyev"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="6_yo7s5"]
+[ext_resource type="Resource" uid="uid://baodaom8mclqe" path="res://resources/sprite_info/machete_pre_r.tres" id="7_1oyev"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="7_amx67"]
+[ext_resource type="Resource" uid="uid://bt4w21g4swv5y" path="res://resources/sprite_info/machete_pre_l.tres" id="8_yo7s5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1oyev"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_amx67")
+}],
+"loop": true,
+"name": &"machete_pre_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_hu1vm")
+}],
+"loop": true,
+"name": &"machete_pre_r",
+"speed": 30.0
+}]
+
+[node name="MachetePre" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_58neq")
+animated_sprite_node = NodePath("Sprite")
+object_name = "machete_pre"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_rin0t")]
+sprite_frames = SubResource("SpriteFrames_1oyev")
+autoplay = "machete_pre_r"
+centered = false
+offset = Vector2(-8, -8)
+script = ExtResource("5_1oyev")
+sprite_info = Dictionary[StringName, ExtResource("6_yo7s5")]({
+&"machete_pre_l": ExtResource("8_yo7s5"),
+&"machete_pre_r": ExtResource("7_1oyev")
+})
+default_animation = &"machete_pre_r"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("7_amx67")]

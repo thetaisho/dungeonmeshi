@@ -1,0 +1,51 @@
+[gd_scene load_steps=11 format=3 uid="uid://dby2a8vu8r5o7"]
+
+[ext_resource type="Script" uid="uid://bauqyxs3fd46a" path="res://objects/items/web_cannon/web_cannon.gd" id="1_tmfej"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_hwbgw"]
+[ext_resource type="Texture2D" uid="uid://bdbl5vipbcqbo" path="res://sprites/items/saleable/web_cannon_l/web_cannon_l_0.png" id="3_gipi3"]
+[ext_resource type="Texture2D" uid="uid://b75oruft58io1" path="res://sprites/items/saleable/web_cannon_r/web_cannon_r_0.png" id="4_lax57"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="5_tlaus"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="6_vlxvj"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="7_gipi3"]
+[ext_resource type="Resource" uid="uid://s1ksk3fsu11y" path="res://resources/sprite_info/web_cannon_r.tres" id="7_tlaus"]
+[ext_resource type="Resource" uid="uid://c5hjhvruigjs8" path="res://resources/sprite_info/web_cannon_l.tres" id="8_vlxvj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tlaus"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_gipi3")
+}],
+"loop": true,
+"name": &"web_cannon_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_lax57")
+}],
+"loop": true,
+"name": &"web_cannon_r",
+"speed": 30.0
+}]
+
+[node name="WebCannon" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -101
+script = ExtResource("1_tmfej")
+animated_sprite_node = NodePath("Sprite")
+object_name = "web_cannon"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_hwbgw")]
+sprite_frames = SubResource("SpriteFrames_tlaus")
+autoplay = "web_cannon_r"
+centered = false
+offset = Vector2(-8, -4)
+script = ExtResource("5_tlaus")
+sprite_info = Dictionary[StringName, ExtResource("6_vlxvj")]({
+&"web_cannon_l": ExtResource("8_vlxvj"),
+&"web_cannon_r": ExtResource("7_tlaus")
+})
+default_animation = &"web_cannon_r"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("7_gipi3")]

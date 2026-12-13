@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://b6f0sg5u8ix0j"]
+
+[ext_resource type="Script" uid="uid://rg8rp83gn13r" path="res://objects/level editor/spring_shoes_tile/spring_shoes_tile.gd" id="1_w1e4t"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_5tkdi"]
+[ext_resource type="Texture2D" uid="uid://dxgvrq4xt6ynx" path="res://sprites/level editor/spring_shoes_tile/spring_shoes_tile_0.png" id="3_34vpv"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_o6iid"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_do7jm"]
+[ext_resource type="Resource" uid="uid://2lu0wflqwx31" path="res://resources/sprite_info/spring_shoes_tile.tres" id="6_34vpv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_34vpv"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_34vpv")
+}],
+"loop": true,
+"name": &"spring_shoes_tile",
+"speed": 30.0
+}]
+
+[node name="SpringShoesTile" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -100
+script = ExtResource("1_w1e4t")
+animated_sprite_node = NodePath("Sprite")
+object_name = "spring_shoes_tile"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_5tkdi")]
+sprite_frames = SubResource("SpriteFrames_34vpv")
+autoplay = "spring_shoes_tile"
+centered = false
+script = ExtResource("4_o6iid")
+sprite_info = Dictionary[StringName, ExtResource("5_do7jm")]({
+&"spring_shoes_tile": ExtResource("6_34vpv")
+})
+default_animation = &"spring_shoes_tile"

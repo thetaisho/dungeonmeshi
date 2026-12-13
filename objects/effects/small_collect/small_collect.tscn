@@ -1,0 +1,116 @@
+[gd_scene load_steps=28 format=3 uid="uid://bn412ge66g2ty"]
+
+[ext_resource type="Script" uid="uid://dibblwcttfpi2" path="res://objects/effects/small_collect/small_collect.gd" id="1_lclk1"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_nx0rx"]
+[ext_resource type="Texture2D" uid="uid://t4ccvue5cbn7" path="res://sprites/effects/small_collect/small_collect_0.png" id="3_gtmev"]
+[ext_resource type="Texture2D" uid="uid://deswy0h5xpsmu" path="res://sprites/effects/small_collect/small_collect_1.png" id="4_sh2e6"]
+[ext_resource type="Texture2D" uid="uid://2ioexu63lbf0" path="res://sprites/effects/small_collect/small_collect_10.png" id="5_cdu7q"]
+[ext_resource type="Texture2D" uid="uid://bhkt3af21lgan" path="res://sprites/effects/small_collect/small_collect_11.png" id="6_op1gk"]
+[ext_resource type="Texture2D" uid="uid://cj3md6qgmtebc" path="res://sprites/effects/small_collect/small_collect_12.png" id="7_bk47d"]
+[ext_resource type="Texture2D" uid="uid://byfrrx7nwyygj" path="res://sprites/effects/small_collect/small_collect_13.png" id="8_l38dw"]
+[ext_resource type="Texture2D" uid="uid://c2pkygswl4mar" path="res://sprites/effects/small_collect/small_collect_14.png" id="9_grxgj"]
+[ext_resource type="Texture2D" uid="uid://cov604vhkmepw" path="res://sprites/effects/small_collect/small_collect_15.png" id="10_kpler"]
+[ext_resource type="Texture2D" uid="uid://bncr5vo3nvokd" path="res://sprites/effects/small_collect/small_collect_16.png" id="11_5i55s"]
+[ext_resource type="Texture2D" uid="uid://b5tshwflwylgm" path="res://sprites/effects/small_collect/small_collect_17.png" id="12_erkuk"]
+[ext_resource type="Texture2D" uid="uid://cdsq2sbgog85" path="res://sprites/effects/small_collect/small_collect_18.png" id="13_ikqt2"]
+[ext_resource type="Texture2D" uid="uid://cluvem52bf75m" path="res://sprites/effects/small_collect/small_collect_19.png" id="14_mkqvd"]
+[ext_resource type="Texture2D" uid="uid://u8wc5syikysh" path="res://sprites/effects/small_collect/small_collect_2.png" id="15_w8ppp"]
+[ext_resource type="Texture2D" uid="uid://cfrr8e2wjkaqa" path="res://sprites/effects/small_collect/small_collect_3.png" id="16_pcnox"]
+[ext_resource type="Texture2D" uid="uid://dgvjrkvaooxt2" path="res://sprites/effects/small_collect/small_collect_4.png" id="17_nikon"]
+[ext_resource type="Texture2D" uid="uid://bv4c5cvg1locn" path="res://sprites/effects/small_collect/small_collect_5.png" id="18_srayd"]
+[ext_resource type="Texture2D" uid="uid://dj5gjj7kans0s" path="res://sprites/effects/small_collect/small_collect_6.png" id="19_x2fhs"]
+[ext_resource type="Texture2D" uid="uid://k8usv722l46b" path="res://sprites/effects/small_collect/small_collect_7.png" id="20_0mqv7"]
+[ext_resource type="Texture2D" uid="uid://b215u0hyrc8re" path="res://sprites/effects/small_collect/small_collect_8.png" id="21_o26xb"]
+[ext_resource type="Texture2D" uid="uid://dyjqy2yx8rv5x" path="res://sprites/effects/small_collect/small_collect_9.png" id="22_1djm6"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="23_ev0ch"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="24_qs6ej"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="25_gtmev"]
+[ext_resource type="Resource" uid="uid://vkoy3q3xftmw" path="res://resources/sprite_info/small_collect.tres" id="25_sh2e6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sh2e6"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_gtmev")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_sh2e6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_w8ppp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_pcnox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_nikon")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_srayd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_x2fhs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_0mqv7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_o26xb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_1djm6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_cdu7q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_op1gk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_bk47d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_l38dw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_grxgj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_kpler")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_5i55s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_erkuk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ikqt2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_mkqvd")
+}],
+"loop": true,
+"name": &"small_collect",
+"speed": 30.0
+}]
+
+[node name="SmallCollect" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_lclk1")
+animated_sprite_node = NodePath("Sprite")
+object_name = "small_collect"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_nx0rx")]
+sprite_frames = SubResource("SpriteFrames_sh2e6")
+autoplay = "small_collect"
+centered = false
+offset = Vector2(-4, -4)
+script = ExtResource("23_ev0ch")
+sprite_info = Dictionary[StringName, ExtResource("24_qs6ej")]({
+&"small_collect": ExtResource("25_sh2e6")
+})
+default_animation = &"small_collect"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("25_gtmev")]

@@ -1,0 +1,39 @@
+[gd_scene load_steps=9 format=3 uid="uid://bqyx8qx0jjdvu"]
+
+[ext_resource type="Script" uid="uid://dtvhnrcjlouph" path="res://objects/enemies/olmec_slam/olmec_slam.gd" id="1_vrh16"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_fyqqw"]
+[ext_resource type="Texture2D" uid="uid://njeg4v3dteki" path="res://sprites/enemies/olmec_slam/olmec_slam_0.png" id="3_1h70g"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_fmsvm"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_agq56"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="6_1h70g"]
+[ext_resource type="Resource" uid="uid://cnsu720qhmjd8" path="res://resources/sprite_info/olmec_slam.tres" id="6_fmsvm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fmsvm"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1h70g")
+}],
+"loop": true,
+"name": &"olmec_slam",
+"speed": 30.0
+}]
+
+[node name="OlmecSlam" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+visible = false
+script = ExtResource("1_vrh16")
+animated_sprite_node = NodePath("Sprite")
+object_name = "olmec_slam"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_fyqqw")]
+sprite_frames = SubResource("SpriteFrames_fmsvm")
+autoplay = "olmec_slam"
+centered = false
+script = ExtResource("4_fmsvm")
+sprite_info = Dictionary[StringName, ExtResource("5_agq56")]({
+&"olmec_slam": ExtResource("6_fmsvm")
+})
+default_animation = &"olmec_slam"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("6_1h70g")]

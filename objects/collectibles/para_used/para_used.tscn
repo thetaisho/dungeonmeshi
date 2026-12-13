@@ -1,0 +1,39 @@
+[gd_scene load_steps=9 format=3 uid="uid://cgl7y221py8md"]
+
+[ext_resource type="Script" uid="uid://0jxf71cawic3" path="res://objects/collectibles/para_used/para_used.gd" id="1_8t6pj"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_abq6f"]
+[ext_resource type="Texture2D" uid="uid://ya0q7pvm11jf" path="res://sprites/items/other/para_used/para_used_0.png" id="3_k5nds"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_c60rb"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_8eain"]
+[ext_resource type="Resource" uid="uid://dto0wselpx4g2" path="res://resources/sprite_info/para_used.tres" id="6_c60rb"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="6_k5nds"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c60rb"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_k5nds")
+}],
+"loop": true,
+"name": &"para_used",
+"speed": 30.0
+}]
+
+[node name="ParaUsed" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -900
+script = ExtResource("1_8t6pj")
+animated_sprite_node = NodePath("Sprite")
+object_name = "para_used"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_abq6f")]
+sprite_frames = SubResource("SpriteFrames_c60rb")
+autoplay = "para_used"
+centered = false
+script = ExtResource("4_c60rb")
+sprite_info = Dictionary[StringName, ExtResource("5_8eain")]({
+&"para_used": ExtResource("6_c60rb")
+})
+default_animation = &"para_used"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("6_k5nds")]

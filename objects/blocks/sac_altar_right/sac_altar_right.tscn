@@ -1,0 +1,40 @@
+[gd_scene load_steps=9 format=3 uid="uid://coadut7itscio"]
+
+[ext_resource type="Script" uid="uid://bi7smhcdwfmfl" path="res://objects/blocks/sac_altar_right/sac_altar_right.gd" id="1_564rr"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_pn47h"]
+[ext_resource type="Texture2D" uid="uid://domf0ixtfx5n1" path="res://sprites/blocks/altars/sac_altar_right/sac_altar_right_0.png" id="3_m02nw"]
+[ext_resource type="Texture2D" uid="uid://bmyqlmxxtc23y" path="res://sprites/blocks/altars/sac_altar_right/sac_altar_right_sac_altar_right.png" id="4_n8l8w"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="5_vy641"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="6_1jisb"]
+[ext_resource type="Resource" uid="uid://ygjiacoihrcl" path="res://resources/sprite_info/sac_altar_right.tres" id="7_m02nw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m02nw"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_m02nw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_n8l8w")
+}],
+"loop": true,
+"name": &"sac_altar_right",
+"speed": 30.0
+}]
+
+[node name="SacAltarRight" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -110
+script = ExtResource("1_564rr")
+animated_sprite_node = NodePath("Sprite")
+object_name = "sac_altar_right"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_pn47h")]
+sprite_frames = SubResource("SpriteFrames_m02nw")
+autoplay = "sac_altar_right"
+centered = false
+script = ExtResource("5_vy641")
+sprite_info = Dictionary[StringName, ExtResource("6_1jisb")]({
+&"sac_altar_right": ExtResource("7_m02nw")
+})
+default_animation = &"sac_altar_right"

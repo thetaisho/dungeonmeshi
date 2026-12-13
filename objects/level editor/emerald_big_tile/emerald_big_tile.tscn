@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://dlnhipostnhfl"]
+
+[ext_resource type="Script" uid="uid://cncawsow1ov0b" path="res://objects/level editor/emerald_big_tile/emerald_big_tile.gd" id="1_nvea8"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_dtbg4"]
+[ext_resource type="Texture2D" uid="uid://3u45230vrvpw" path="res://sprites/level editor/emerald_big_tile/emerald_big_tile_0.png" id="3_u3w6s"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_mk1mn"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_krr6i"]
+[ext_resource type="Resource" uid="uid://ds3ikeb4sclmi" path="res://resources/sprite_info/emerald_big_tile.tres" id="6_u3w6s"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u3w6s"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_u3w6s")
+}],
+"loop": true,
+"name": &"emerald_big_tile",
+"speed": 30.0
+}]
+
+[node name="EmeraldBigTile" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -100
+script = ExtResource("1_nvea8")
+animated_sprite_node = NodePath("Sprite")
+object_name = "emerald_big_tile"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_dtbg4")]
+sprite_frames = SubResource("SpriteFrames_u3w6s")
+autoplay = "emerald_big_tile"
+centered = false
+script = ExtResource("4_mk1mn")
+sprite_info = Dictionary[StringName, ExtResource("5_krr6i")]({
+&"emerald_big_tile": ExtResource("6_u3w6s")
+})
+default_animation = &"emerald_big_tile"

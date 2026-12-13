@@ -1,0 +1,77 @@
+[gd_scene load_steps=16 format=3 uid="uid://q5536filbkf1"]
+
+[ext_resource type="Script" uid="uid://d1ycc6gor3mlh" path="res://objects/curs_obj/curs_obj.gd" id="1_r4280"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_14a31"]
+[ext_resource type="Texture2D" uid="uid://ceuvbylqdg71v" path="res://sprites/enemies/bat_left/bat_left_0.png" id="3_3phw5"]
+[ext_resource type="Texture2D" uid="uid://do110h7mxmu1a" path="res://sprites/enemies/bat_left/bat_left_1.png" id="4_78mmm"]
+[ext_resource type="Texture2D" uid="uid://c0fgoil7juc5y" path="res://sprites/enemies/bat_left/bat_left_2.png" id="5_o0qoe"]
+[ext_resource type="Texture2D" uid="uid://b5v65hg1oudxs" path="res://sprites/blocks/background/entrance/entrance_0.png" id="6_40x7k"]
+[ext_resource type="Texture2D" uid="uid://dovtf50r1nwff" path="res://sprites/level editor/gold_bar_tile/gold_bar_tile_0.png" id="7_s4po6"]
+[ext_resource type="Texture2D" uid="uid://dy3gcbuvs80ek" path="res://sprites/traps/spikes/spikes_0.png" id="8_tb7gn"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="9_u5w1m"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="10_o6uu8"]
+[ext_resource type="Resource" uid="uid://cewwhhwistfhs" path="res://resources/sprite_info/entrance.tres" id="11_40x7k"]
+[ext_resource type="Resource" uid="uid://v6h6km8il7f3" path="res://resources/sprite_info/bat_left.tres" id="12_s4po6"]
+[ext_resource type="Resource" uid="uid://c51x2h7qxt2y2" path="res://resources/sprite_info/spikes.tres" id="13_tb7gn"]
+[ext_resource type="Resource" uid="uid://clm7phtodk7ca" path="res://resources/sprite_info/gold_bar_tile.tres" id="14_u5w1m"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_40x7k"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_3phw5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_78mmm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_o0qoe")
+}],
+"loop": true,
+"name": &"bat_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_40x7k")
+}],
+"loop": true,
+"name": &"entrance",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_s4po6")
+}],
+"loop": true,
+"name": &"gold_bar_tile",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_tb7gn")
+}],
+"loop": true,
+"name": &"spikes",
+"speed": 30.0
+}]
+
+[node name="CursObj" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+visible = false
+script = ExtResource("1_r4280")
+animated_sprite_node = NodePath("Sprite")
+object_name = "curs_obj"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_14a31")]
+sprite_frames = SubResource("SpriteFrames_40x7k")
+autoplay = "entrance"
+centered = false
+script = ExtResource("9_u5w1m")
+sprite_info = Dictionary[StringName, ExtResource("10_o6uu8")]({
+&"bat_left": ExtResource("12_s4po6"),
+&"entrance": ExtResource("11_40x7k"),
+&"gold_bar_tile": ExtResource("14_u5w1m"),
+&"spikes": ExtResource("13_tb7gn")
+})
+default_animation = &"entrance"

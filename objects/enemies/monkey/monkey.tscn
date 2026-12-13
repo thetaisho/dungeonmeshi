@@ -1,0 +1,111 @@
+[gd_scene load_steps=24 format=3 uid="uid://dus2ahbo5oq5k"]
+
+[ext_resource type="Script" uid="uid://bqljtokbc6j0w" path="res://objects/enemies/monkey/monkey.gd" id="1_jvkts"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_g27x7"]
+[ext_resource type="Texture2D" uid="uid://do4ts10g082kg" path="res://sprites/enemies/monkey/monkey_climb_l/monkey_climb_l_0.png" id="3_gfhro"]
+[ext_resource type="Texture2D" uid="uid://dd845lo4bkvxu" path="res://sprites/enemies/monkey/monkey_climb_l/monkey_climb_l_1.png" id="4_mqecw"]
+[ext_resource type="Texture2D" uid="uid://bf34o620hk8x7" path="res://sprites/enemies/monkey/monkey_climb_l/monkey_climb_l_2.png" id="5_iw3ow"]
+[ext_resource type="Texture2D" uid="uid://w5tkdfqoljx2" path="res://sprites/enemies/monkey/monkey_hang_l/monkey_hang_l_0.png" id="6_3vnsy"]
+[ext_resource type="Texture2D" uid="uid://bncoqbb372pc4" path="res://sprites/enemies/monkey/monkey_jump_l/monkey_jump_l_0.png" id="7_nfqy4"]
+[ext_resource type="Texture2D" uid="uid://ct23nr2cxrmrs" path="res://sprites/enemies/monkey/monkey_left/monkey_left_0.png" id="8_ouj1j"]
+[ext_resource type="Texture2D" uid="uid://cej0gi4cxpdb" path="res://sprites/enemies/monkey/monkey_walk_l/monkey_walk_l_0.png" id="9_fseyp"]
+[ext_resource type="Texture2D" uid="uid://b7emnubnchqv7" path="res://sprites/enemies/monkey/monkey_walk_l/monkey_walk_l_1.png" id="10_6knwo"]
+[ext_resource type="Texture2D" uid="uid://cj2na4kq83vjj" path="res://sprites/enemies/monkey/monkey_walk_l/monkey_walk_l_2.png" id="11_l2nql"]
+[ext_resource type="Texture2D" uid="uid://sa38ppw2t8pw" path="res://sprites/enemies/monkey/monkey_walk_l/monkey_walk_l_3.png" id="12_ersx2"]
+[ext_resource type="Texture2D" uid="uid://c5sxrvahvl0wc" path="res://sprites/enemies/monkey/monkey_walk_l/monkey_walk_l_4.png" id="13_xp1u1"]
+[ext_resource type="Texture2D" uid="uid://fmp3phnjibu3" path="res://sprites/enemies/monkey/monkey_walk_l/monkey_walk_l_5.png" id="14_4gt37"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="15_bmw1k"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="16_1xiu5"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="17_gfhro"]
+[ext_resource type="Resource" uid="uid://dk346i6ljqing" path="res://resources/sprite_info/monkey_left.tres" id="17_ouj1j"]
+[ext_resource type="Resource" uid="uid://l7kbou77yobj" path="res://resources/sprite_info/monkey_hang_l.tres" id="18_fseyp"]
+[ext_resource type="Resource" uid="uid://brmcwmvs6phjb" path="res://resources/sprite_info/monkey_climb_l.tres" id="19_6knwo"]
+[ext_resource type="Resource" uid="uid://epe4wc81ckxr" path="res://resources/sprite_info/monkey_jump_l.tres" id="20_l2nql"]
+[ext_resource type="Resource" uid="uid://vbs8pgsg6ftf" path="res://resources/sprite_info/monkey_walk_l.tres" id="21_ersx2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ouj1j"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_gfhro")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mqecw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_iw3ow")
+}],
+"loop": true,
+"name": &"monkey_climb_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_3vnsy")
+}],
+"loop": true,
+"name": &"monkey_hang_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_nfqy4")
+}],
+"loop": true,
+"name": &"monkey_jump_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_ouj1j")
+}],
+"loop": true,
+"name": &"monkey_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_fseyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_6knwo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_l2nql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ersx2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_xp1u1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_4gt37")
+}],
+"loop": true,
+"name": &"monkey_walk_l",
+"speed": 30.0
+}]
+
+[node name="Monkey" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -40
+script = ExtResource("1_jvkts")
+animated_sprite_node = NodePath("Sprite")
+object_name = "monkey"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_g27x7")]
+sprite_frames = SubResource("SpriteFrames_ouj1j")
+autoplay = "monkey_left"
+centered = false
+script = ExtResource("15_bmw1k")
+sprite_info = Dictionary[StringName, ExtResource("16_1xiu5")]({
+&"monkey_climb_l": ExtResource("19_6knwo"),
+&"monkey_hang_l": ExtResource("18_fseyp"),
+&"monkey_jump_l": ExtResource("20_l2nql"),
+&"monkey_left": ExtResource("17_ouj1j"),
+&"monkey_walk_l": ExtResource("21_ersx2")
+})
+default_animation = &"monkey_left"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("17_gfhro")]

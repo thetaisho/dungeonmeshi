@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://dd17kqxvodrlv"]
+
+[ext_resource type="Script" uid="uid://bb0ltbis7awb" path="res://objects/room/room.gd" id="1_i8eox"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_6g5ru"]
+[ext_resource type="Texture2D" uid="uid://dq0cqaftuw35a" path="res://sprites/room/room_0.png" id="3_g4876"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_6g5ru"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_d78ya"]
+[ext_resource type="Resource" uid="uid://n35vh64wtp8p" path="res://resources/sprite_info/room.tres" id="6_g4876"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4876"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_g4876")
+}],
+"loop": true,
+"name": &"room",
+"speed": 30.0
+}]
+
+[node name="Room" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+visible = false
+script = ExtResource("1_i8eox")
+animated_sprite_node = NodePath("Sprite")
+object_name = "room"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_6g5ru")]
+sprite_frames = SubResource("SpriteFrames_g4876")
+autoplay = "room"
+centered = false
+script = ExtResource("4_6g5ru")
+sprite_info = Dictionary[StringName, ExtResource("5_d78ya")]({
+&"room": ExtResource("6_g4876")
+})
+default_animation = &"room"

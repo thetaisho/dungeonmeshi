@@ -1,0 +1,35 @@
+[gd_scene load_steps=8 format=3 uid="uid://cnqucw6irno58"]
+
+[ext_resource type="Script" uid="uid://d3ym7sycg18yh" path="res://objects/level editor/edit_button/edit_button.gd" id="1_ohxvb"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_60bfj"]
+[ext_resource type="Texture2D" uid="uid://bn1b3727k1enn" path="res://sprites/other/edit_button/edit_button_0.png" id="3_gqu0r"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_dnm5m"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_8leik"]
+[ext_resource type="Resource" uid="uid://cipt8dynoeahe" path="res://resources/sprite_info/edit_button.tres" id="6_gqu0r"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gqu0r"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_gqu0r")
+}],
+"loop": true,
+"name": &"edit_button",
+"speed": 30.0
+}]
+
+[node name="EditButton" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+script = ExtResource("1_ohxvb")
+animated_sprite_node = NodePath("Sprite")
+object_name = "edit_button"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_60bfj")]
+sprite_frames = SubResource("SpriteFrames_gqu0r")
+autoplay = "edit_button"
+centered = false
+script = ExtResource("4_dnm5m")
+sprite_info = Dictionary[StringName, ExtResource("5_8leik")]({
+&"edit_button": ExtResource("6_gqu0r")
+})
+default_animation = &"edit_button"

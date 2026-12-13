@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://rfgf17s832gb"]
+
+[ext_resource type="Script" uid="uid://bkkcn1flw38fs" path="res://objects/level editor/piranha_tile/piranha_tile.gd" id="1_88nvj"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_hp1u4"]
+[ext_resource type="Texture2D" uid="uid://bpnysogm2mmwt" path="res://sprites/level editor/piranha_tile/piranha_tile_0.png" id="3_ysjvi"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_j0rq4"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_yocim"]
+[ext_resource type="Resource" uid="uid://cru5nfh0r5g5d" path="res://resources/sprite_info/piranha_tile.tres" id="6_ysjvi"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ysjvi"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ysjvi")
+}],
+"loop": true,
+"name": &"piranha_tile",
+"speed": 30.0
+}]
+
+[node name="PiranhaTile" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -100
+script = ExtResource("1_88nvj")
+animated_sprite_node = NodePath("Sprite")
+object_name = "piranha_tile"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_hp1u4")]
+sprite_frames = SubResource("SpriteFrames_ysjvi")
+autoplay = "piranha_tile"
+centered = false
+script = ExtResource("4_j0rq4")
+sprite_info = Dictionary[StringName, ExtResource("5_yocim")]({
+&"piranha_tile": ExtResource("6_ysjvi")
+})
+default_animation = &"piranha_tile"

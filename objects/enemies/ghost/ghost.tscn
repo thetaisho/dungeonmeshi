@@ -1,0 +1,263 @@
+[gd_scene load_steps=57 format=3 uid="uid://d2n23kr3o74vn"]
+
+[ext_resource type="Script" uid="uid://q0ep3ee2acf8" path="res://objects/enemies/ghost/ghost.gd" id="1_0gb2i"]
+[ext_resource type="PackedScene" uid="uid://w6jxjbgfs6na" path="res://components/drawing/draw_circle/dark_level_circle.tscn" id="2_e1dmc"]
+[ext_resource type="Shader" uid="uid://d1iyh2el2fl0l" path="res://resources/mask.gdshader" id="3_n510v"]
+[ext_resource type="Texture2D" uid="uid://c1ka78isguv06" path="res://components/drawing/draw_circle/circle_r16.png" id="4_esbto"]
+[ext_resource type="Texture2D" uid="uid://bkxksvh8l3or2" path="res://components/drawing/draw_circle/circle_r32.png" id="5_qdlv1"]
+[ext_resource type="Texture2D" uid="uid://cnpx2owt8tmkt" path="res://components/drawing/draw_circle/circle_r64.png" id="6_880xu"]
+[ext_resource type="Texture2D" uid="uid://4xv4ky4kkda2" path="res://components/drawing/draw_circle/circle_r96.png" id="7_eeccx"]
+[ext_resource type="Script" uid="uid://cht4oclnookax" path="res://components/drawing/draw_circle/dark_level_circle.gd" id="8_2tmro"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="9_aqtbr"]
+[ext_resource type="Texture2D" uid="uid://iptvfqy13i0e" path="res://sprites/enemies/ghost/ghost_disappear/ghost_disappear_0.png" id="10_wkorb"]
+[ext_resource type="Texture2D" uid="uid://psp6r842ttsh" path="res://sprites/enemies/ghost/ghost_disappear/ghost_disappear_1.png" id="11_jbukh"]
+[ext_resource type="Texture2D" uid="uid://bis46q7uof17j" path="res://sprites/enemies/ghost/ghost_disappear/ghost_disappear_10.png" id="12_y76vw"]
+[ext_resource type="Texture2D" uid="uid://cmxsjbgyxg4jv" path="res://sprites/enemies/ghost/ghost_disappear/ghost_disappear_11.png" id="13_blwrs"]
+[ext_resource type="Texture2D" uid="uid://dpvuguu10rxi1" path="res://sprites/enemies/ghost/ghost_disappear/ghost_disappear_12.png" id="14_2vork"]
+[ext_resource type="Texture2D" uid="uid://ces5teyi4j5gv" path="res://sprites/enemies/ghost/ghost_disappear/ghost_disappear_13.png" id="15_81py5"]
+[ext_resource type="Texture2D" uid="uid://cxvhf1laf1rb0" path="res://sprites/enemies/ghost/ghost_disappear/ghost_disappear_2.png" id="16_j7rm6"]
+[ext_resource type="Texture2D" uid="uid://br7fyiuyaudo3" path="res://sprites/enemies/ghost/ghost_disappear/ghost_disappear_3.png" id="17_c043k"]
+[ext_resource type="Texture2D" uid="uid://de4y6vdqpn6wn" path="res://sprites/enemies/ghost/ghost_disappear/ghost_disappear_4.png" id="18_0ekpn"]
+[ext_resource type="Texture2D" uid="uid://js7n5b2tmg0s" path="res://sprites/enemies/ghost/ghost_disappear/ghost_disappear_5.png" id="19_q5xql"]
+[ext_resource type="Texture2D" uid="uid://b4h4xi10gurex" path="res://sprites/enemies/ghost/ghost_disappear/ghost_disappear_6.png" id="20_d2mrg"]
+[ext_resource type="Texture2D" uid="uid://ctgercxq6ifjm" path="res://sprites/enemies/ghost/ghost_disappear/ghost_disappear_7.png" id="21_d7514"]
+[ext_resource type="Texture2D" uid="uid://b52l4xx4oq10o" path="res://sprites/enemies/ghost/ghost_disappear/ghost_disappear_8.png" id="22_v1drx"]
+[ext_resource type="Texture2D" uid="uid://dlmdxl4tvgnrw" path="res://sprites/enemies/ghost/ghost_disappear/ghost_disappear_9.png" id="23_0uw4a"]
+[ext_resource type="Texture2D" uid="uid://b6jbfc80iea30" path="res://sprites/enemies/ghost/ghost_left/ghost_left_0.png" id="24_dkfrq"]
+[ext_resource type="Texture2D" uid="uid://b7kj8pbhem1mv" path="res://sprites/enemies/ghost/ghost_left/ghost_left_1.png" id="25_dqyly"]
+[ext_resource type="Texture2D" uid="uid://b4pg8t7q6ff0k" path="res://sprites/enemies/ghost/ghost_left/ghost_left_2.png" id="26_nde3m"]
+[ext_resource type="Texture2D" uid="uid://dujkac6f5ukxm" path="res://sprites/enemies/ghost/ghost_left/ghost_left_3.png" id="27_3l4rs"]
+[ext_resource type="Texture2D" uid="uid://byx5paki5yio8" path="res://sprites/enemies/ghost/ghost_right/ghost_right_0.png" id="28_xy35l"]
+[ext_resource type="Texture2D" uid="uid://b6y4e2xtcu2jw" path="res://sprites/enemies/ghost/ghost_right/ghost_right_1.png" id="29_vckap"]
+[ext_resource type="Texture2D" uid="uid://wn3ofqdbarp4" path="res://sprites/enemies/ghost/ghost_right/ghost_right_2.png" id="30_8ruhb"]
+[ext_resource type="Texture2D" uid="uid://c3fvla5fa1kh7" path="res://sprites/enemies/ghost/ghost_right/ghost_right_3.png" id="31_4dbq1"]
+[ext_resource type="Texture2D" uid="uid://cqipd04ren764" path="res://sprites/enemies/ghost/ghost_turn_left/ghost_turn_left_0.png" id="32_solcw"]
+[ext_resource type="Texture2D" uid="uid://dwqm4pgf6nxuu" path="res://sprites/enemies/ghost/ghost_turn_left/ghost_turn_left_1.png" id="33_hhf2b"]
+[ext_resource type="Texture2D" uid="uid://cqdb3xfe012h6" path="res://sprites/enemies/ghost/ghost_turn_left/ghost_turn_left_2.png" id="34_3pqnv"]
+[ext_resource type="Texture2D" uid="uid://da4iqnulyrck1" path="res://sprites/enemies/ghost/ghost_turn_left/ghost_turn_left_3.png" id="35_mrmjt"]
+[ext_resource type="Texture2D" uid="uid://cx38xio23w035" path="res://sprites/enemies/ghost/ghost_turn_left/ghost_turn_left_4.png" id="36_p6d1v"]
+[ext_resource type="Texture2D" uid="uid://blg7yfh33vagv" path="res://sprites/enemies/ghost/ghost_turn_left/ghost_turn_left_5.png" id="37_f3nt2"]
+[ext_resource type="Texture2D" uid="uid://x6i44rljmstg" path="res://sprites/enemies/ghost/ghost_turn_left/ghost_turn_left_6.png" id="38_tisrv"]
+[ext_resource type="Texture2D" uid="uid://d0yuc666kof1x" path="res://sprites/enemies/ghost/ghost_turn_right/ghost_turn_right_0.png" id="39_kp17j"]
+[ext_resource type="Texture2D" uid="uid://d2navgkl8uyso" path="res://sprites/enemies/ghost/ghost_turn_right/ghost_turn_right_1.png" id="40_hbjk1"]
+[ext_resource type="Texture2D" uid="uid://beywoll841cqm" path="res://sprites/enemies/ghost/ghost_turn_right/ghost_turn_right_2.png" id="41_glna5"]
+[ext_resource type="Texture2D" uid="uid://dkc6a67i5vuyr" path="res://sprites/enemies/ghost/ghost_turn_right/ghost_turn_right_3.png" id="42_yg5l1"]
+[ext_resource type="Texture2D" uid="uid://4c4e8usyhpqv" path="res://sprites/enemies/ghost/ghost_turn_right/ghost_turn_right_4.png" id="43_woq7h"]
+[ext_resource type="Texture2D" uid="uid://crdh28872uag5" path="res://sprites/enemies/ghost/ghost_turn_right/ghost_turn_right_5.png" id="44_hs22i"]
+[ext_resource type="Texture2D" uid="uid://bfoshta6hqhv2" path="res://sprites/enemies/ghost/ghost_turn_right/ghost_turn_right_6.png" id="45_kp71p"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="46_i1xkt"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="47_v42xx"]
+[ext_resource type="Resource" uid="uid://cs6j4atm3vu7w" path="res://resources/sprite_info/ghost_right.tres" id="48_81py5"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="48_wkorb"]
+[ext_resource type="Resource" uid="uid://c8lmh0atr0ql3" path="res://resources/sprite_info/ghost_left.tres" id="49_j7rm6"]
+[ext_resource type="Resource" uid="uid://def48xohlj1tr" path="res://resources/sprite_info/ghost_disappear.tres" id="50_c043k"]
+[ext_resource type="Resource" uid="uid://drlvevuh7k7x1" path="res://resources/sprite_info/ghost_turn_left.tres" id="51_0ekpn"]
+[ext_resource type="Resource" uid="uid://bk0birvhsfsyw" path="res://resources/sprite_info/ghost_turn_right.tres" id="52_q5xql"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ttmrw"]
+shader = ExtResource("3_n510v")
+shader_parameter/color = Color(0, 0, 0, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n62uf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_esbto")
+}],
+"loop": true,
+"name": &"16",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_qdlv1")
+}],
+"loop": true,
+"name": &"32",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_880xu")
+}],
+"loop": true,
+"name": &"64",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_eeccx")
+}],
+"loop": true,
+"name": &"96",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_81py5"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_wkorb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_jbukh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_j7rm6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_c043k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_0ekpn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_q5xql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_d2mrg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_d7514")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_v1drx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_0uw4a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_y76vw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_blwrs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_2vork")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_81py5")
+}],
+"loop": true,
+"name": &"ghost_disappear",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_dkfrq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_dqyly")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_nde3m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_3l4rs")
+}],
+"loop": true,
+"name": &"ghost_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_xy35l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_vckap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_8ruhb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_4dbq1")
+}],
+"loop": true,
+"name": &"ghost_right",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("32_solcw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_hhf2b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_3pqnv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_mrmjt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_p6d1v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_f3nt2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_tisrv")
+}],
+"loop": true,
+"name": &"ghost_turn_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("39_kp17j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_hbjk1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_glna5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_yg5l1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_woq7h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_hs22i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_kp71p")
+}],
+"loop": true,
+"name": &"ghost_turn_right",
+"speed": 30.0
+}]
+
+[node name="Ghost" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+script = ExtResource("1_0gb2i")
+animated_sprite_node = NodePath("Sprite")
+object_name = "ghost"
+
+[node name="DarkLevelCircle" type="AnimatedSprite2D" parent="." instance=ExtResource("2_e1dmc")]
+visible = false
+z_index = 10
+z_as_relative = false
+material = SubResource("ShaderMaterial_ttmrw")
+sprite_frames = SubResource("SpriteFrames_n62uf")
+animation = &"16"
+script = ExtResource("8_2tmro")
+radius = 64
+offset_value = Vector2(16, 16)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("9_aqtbr")]
+sprite_frames = SubResource("SpriteFrames_81py5")
+autoplay = "ghost_right"
+centered = false
+script = ExtResource("46_i1xkt")
+sprite_info = Dictionary[StringName, ExtResource("47_v42xx")]({
+&"ghost_disappear": ExtResource("50_c043k"),
+&"ghost_left": ExtResource("49_j7rm6"),
+&"ghost_right": ExtResource("48_81py5"),
+&"ghost_turn_left": ExtResource("51_0ekpn"),
+&"ghost_turn_right": ExtResource("52_q5xql")
+})
+default_animation = &"ghost_right"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("48_wkorb")]

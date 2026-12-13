@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://bg5bb1pi5nw05"]
+
+[ext_resource type="Script" uid="uid://biku5t7hmdy6i" path="res://objects/level editor/compass_tile/compass_tile.gd" id="1_f8ca5"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_v6fxq"]
+[ext_resource type="Texture2D" uid="uid://c0udv42a5rjfv" path="res://sprites/level editor/compass_tile/compass_tile_0.png" id="3_p0l7g"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_7jvxs"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_s63cm"]
+[ext_resource type="Resource" uid="uid://bd6wsijm0q6tm" path="res://resources/sprite_info/compass_tile.tres" id="6_p0l7g"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p0l7g"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_p0l7g")
+}],
+"loop": true,
+"name": &"compass_tile",
+"speed": 30.0
+}]
+
+[node name="CompassTile" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -100
+script = ExtResource("1_f8ca5")
+animated_sprite_node = NodePath("Sprite")
+object_name = "compass_tile"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_v6fxq")]
+sprite_frames = SubResource("SpriteFrames_p0l7g")
+autoplay = "compass_tile"
+centered = false
+script = ExtResource("4_7jvxs")
+sprite_info = Dictionary[StringName, ExtResource("5_s63cm")]({
+&"compass_tile": ExtResource("6_p0l7g")
+})
+default_animation = &"compass_tile"

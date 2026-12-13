@@ -1,0 +1,100 @@
+[gd_scene load_steps=19 format=3 uid="uid://bv00yotvshpk4"]
+
+[ext_resource type="Script" uid="uid://bb0apgctkmsvw" path="res://objects/items/flare/flare.gd" id="1_kgxyb"]
+[ext_resource type="PackedScene" uid="uid://w6jxjbgfs6na" path="res://components/drawing/draw_circle/dark_level_circle.tscn" id="2_hsv7l"]
+[ext_resource type="Shader" uid="uid://d1iyh2el2fl0l" path="res://resources/mask.gdshader" id="3_lryyf"]
+[ext_resource type="Texture2D" uid="uid://c1ka78isguv06" path="res://components/drawing/draw_circle/circle_r16.png" id="4_kyeku"]
+[ext_resource type="Texture2D" uid="uid://bkxksvh8l3or2" path="res://components/drawing/draw_circle/circle_r32.png" id="5_7uvvo"]
+[ext_resource type="Texture2D" uid="uid://cnpx2owt8tmkt" path="res://components/drawing/draw_circle/circle_r64.png" id="6_iwmpg"]
+[ext_resource type="Texture2D" uid="uid://4xv4ky4kkda2" path="res://components/drawing/draw_circle/circle_r96.png" id="7_cw6ko"]
+[ext_resource type="Script" uid="uid://cht4oclnookax" path="res://components/drawing/draw_circle/dark_level_circle.gd" id="8_nxska"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="9_nxska"]
+[ext_resource type="Texture2D" uid="uid://xl22nkdn84is" path="res://sprites/other/intro/flare/flare_0.png" id="10_als37"]
+[ext_resource type="Texture2D" uid="uid://b35llggffeeax" path="res://sprites/other/intro/flare/flare_1.png" id="11_of2p6"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="12_2td2q"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="13_tx1cy"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="14_als37"]
+[ext_resource type="Resource" uid="uid://bvjoakq8cfqc4" path="res://resources/sprite_info/flare.tres" id="14_of2p6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ttmrw"]
+shader = ExtResource("3_lryyf")
+shader_parameter/color = Color(0, 0, 0, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n62uf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_kyeku")
+}],
+"loop": true,
+"name": &"16",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_7uvvo")
+}],
+"loop": true,
+"name": &"32",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_iwmpg")
+}],
+"loop": true,
+"name": &"64",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_cw6ko")
+}],
+"loop": true,
+"name": &"96",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_of2p6"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_als37")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_of2p6")
+}],
+"loop": true,
+"name": &"flare",
+"speed": 30.0
+}]
+
+[node name="Flare" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -30
+script = ExtResource("1_kgxyb")
+animated_sprite_node = NodePath("Sprite")
+object_name = "flare"
+
+[node name="DarkLevelCircle" type="AnimatedSprite2D" parent="." instance=ExtResource("2_hsv7l")]
+visible = false
+z_index = 10
+z_as_relative = false
+material = SubResource("ShaderMaterial_ttmrw")
+sprite_frames = SubResource("SpriteFrames_n62uf")
+animation = &"16"
+script = ExtResource("8_nxska")
+radius = 96
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("9_nxska")]
+sprite_frames = SubResource("SpriteFrames_of2p6")
+autoplay = "flare"
+centered = false
+offset = Vector2(-4, -4)
+script = ExtResource("12_2td2q")
+sprite_info = Dictionary[StringName, ExtResource("13_tx1cy")]({
+&"flare": ExtResource("14_of2p6")
+})
+default_animation = &"flare"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("14_als37")]

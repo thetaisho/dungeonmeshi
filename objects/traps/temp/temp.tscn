@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://di8eonl83okai"]
+
+[ext_resource type="Script" uid="uid://beqaom1vxqjk4" path="res://objects/traps/temp/temp.gd" id="1_52oib"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_5yffc"]
+[ext_resource type="Texture2D" uid="uid://jj6o48lynrsq" path="res://sprites/traps/arrow_trap_left/arrow_trap_left_0.png" id="3_p4yh4"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_ew3xb"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_8an5t"]
+[ext_resource type="Resource" uid="uid://doummb0mlwflu" path="res://resources/sprite_info/arrow_trap_left.tres" id="6_p4yh4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p4yh4"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_p4yh4")
+}],
+"loop": true,
+"name": &"arrow_trap_left",
+"speed": 30.0
+}]
+
+[node name="Temp" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -110
+script = ExtResource("1_52oib")
+animated_sprite_node = NodePath("Sprite")
+object_name = "temp"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_5yffc")]
+sprite_frames = SubResource("SpriteFrames_p4yh4")
+autoplay = "arrow_trap_left"
+centered = false
+script = ExtResource("4_ew3xb")
+sprite_info = Dictionary[StringName, ExtResource("5_8an5t")]({
+&"arrow_trap_left": ExtResource("6_p4yh4")
+})
+default_animation = &"arrow_trap_left"

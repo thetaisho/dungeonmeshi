@@ -1,0 +1,51 @@
+[gd_scene load_steps=11 format=3 uid="uid://cxwg2i7jycug2"]
+
+[ext_resource type="Script" uid="uid://ctnsmitjewdb2" path="res://objects/items/machete/machete.gd" id="1_tbgvk"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_84qai"]
+[ext_resource type="Texture2D" uid="uid://ccgr2h5pqtjnn" path="res://sprites/items/saleable/machete_left/machete_left_0.png" id="3_hmhj0"]
+[ext_resource type="Texture2D" uid="uid://c3f23uo36bh21" path="res://sprites/items/saleable/machete_right/machete_right_0.png" id="4_o6kmn"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="5_s2r4q"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="6_k0pfj"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="7_hmhj0"]
+[ext_resource type="Resource" uid="uid://ckwgv7ud5cf5n" path="res://resources/sprite_info/machete_right.tres" id="7_s2r4q"]
+[ext_resource type="Resource" uid="uid://0nesfkeyued4" path="res://resources/sprite_info/machete_left.tres" id="8_k0pfj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s2r4q"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_hmhj0")
+}],
+"loop": true,
+"name": &"machete_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_o6kmn")
+}],
+"loop": true,
+"name": &"machete_right",
+"speed": 30.0
+}]
+
+[node name="Machete" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -101
+script = ExtResource("1_tbgvk")
+animated_sprite_node = NodePath("Sprite")
+object_name = "machete"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_84qai")]
+sprite_frames = SubResource("SpriteFrames_s2r4q")
+autoplay = "machete_right"
+centered = false
+offset = Vector2(-8, -6)
+script = ExtResource("5_s2r4q")
+sprite_info = Dictionary[StringName, ExtResource("6_k0pfj")]({
+&"machete_left": ExtResource("8_k0pfj"),
+&"machete_right": ExtResource("7_s2r4q")
+})
+default_animation = &"machete_right"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("7_hmhj0")]

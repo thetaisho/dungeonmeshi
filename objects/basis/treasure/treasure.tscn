@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://bvbm5gxldt5up"]
+
+[ext_resource type="Script" uid="uid://bgc1imgf0s6kn" path="res://objects/basis/treasure/treasure.gd" id="1_ehe8t"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_oclru"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="3_4j3jt"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="4_4j3jt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4j3jt"]
+resource_local_to_scene = true
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="Treasure" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -101
+script = ExtResource("1_ehe8t")
+animated_sprite_node = NodePath("Sprite")
+object_name = "treasure"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_oclru")]
+visible = false
+sprite_frames = SubResource("SpriteFrames_4j3jt")
+centered = false
+script = ExtResource("3_4j3jt")
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("4_4j3jt")]

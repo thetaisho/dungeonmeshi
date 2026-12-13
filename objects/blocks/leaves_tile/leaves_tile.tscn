@@ -1,0 +1,47 @@
+[gd_scene load_steps=10 format=3 uid="uid://coel5mdilaxp7"]
+
+[ext_resource type="Script" uid="uid://06bdxctf3xep" path="res://objects/blocks/leaves_tile/leaves_tile.gd" id="1_xepn3"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_8tw71"]
+[ext_resource type="Texture2D" uid="uid://hdyjtp3gee6w" path="res://sprites/blocks/lush/leaves/leaves_0.png" id="3_mq4ls"]
+[ext_resource type="Texture2D" uid="uid://bu1do2e18kblw" path="res://sprites/blocks/lush/leaves_right/leaves_right_0.png" id="4_ka6n3"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="5_weco2"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="6_r8xm8"]
+[ext_resource type="Resource" uid="uid://cthmsdf0oaxo7" path="res://resources/sprite_info/leaves.tres" id="7_ka6n3"]
+[ext_resource type="Resource" uid="uid://bwl7f2dxfb71l" path="res://resources/sprite_info/leaves_right.tres" id="8_weco2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ka6n3"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_mq4ls")
+}],
+"loop": true,
+"name": &"leaves",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ka6n3")
+}],
+"loop": true,
+"name": &"leaves_right",
+"speed": 30.0
+}]
+
+[node name="LeavesTile" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_xepn3")
+animated_sprite_node = NodePath("Sprite")
+object_name = "leaves_tile"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_8tw71")]
+sprite_frames = SubResource("SpriteFrames_ka6n3")
+autoplay = "leaves"
+centered = false
+script = ExtResource("5_weco2")
+sprite_info = Dictionary[StringName, ExtResource("6_r8xm8")]({
+&"leaves": ExtResource("7_ka6n3"),
+&"leaves_right": ExtResource("8_weco2")
+})
+default_animation = &"leaves"

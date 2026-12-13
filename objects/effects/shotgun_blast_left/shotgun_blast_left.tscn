@@ -1,0 +1,72 @@
+[gd_scene load_steps=17 format=3 uid="uid://bgwd61prrntr8"]
+
+[ext_resource type="Script" uid="uid://cyookmqguj2eu" path="res://objects/effects/shotgun_blast_left/shotgun_blast_left.gd" id="1_kr8rg"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_2d7p7"]
+[ext_resource type="Texture2D" uid="uid://b71ahuhvwr7n7" path="res://sprites/effects/shotgun_blast_left/shotgun_blast_left_0.png" id="3_8w3vg"]
+[ext_resource type="Texture2D" uid="uid://co286icsl7e7f" path="res://sprites/effects/shotgun_blast_left/shotgun_blast_left_1.png" id="4_25ipu"]
+[ext_resource type="Texture2D" uid="uid://urrfpnrojqk1" path="res://sprites/effects/shotgun_blast_left/shotgun_blast_left_2.png" id="5_58f0i"]
+[ext_resource type="Texture2D" uid="uid://cs57iqxyi22y3" path="res://sprites/effects/shotgun_blast_left/shotgun_blast_left_3.png" id="6_o0gyt"]
+[ext_resource type="Texture2D" uid="uid://6y3p8rh3stdm" path="res://sprites/effects/shotgun_blast_left/shotgun_blast_left_4.png" id="7_sg6w4"]
+[ext_resource type="Texture2D" uid="uid://k5jiccsvs73e" path="res://sprites/effects/shotgun_blast_left/shotgun_blast_left_5.png" id="8_wupms"]
+[ext_resource type="Texture2D" uid="uid://bevewak0qra7g" path="res://sprites/effects/shotgun_blast_left/shotgun_blast_left_6.png" id="9_siph6"]
+[ext_resource type="Texture2D" uid="uid://p4xoh0kado2p" path="res://sprites/effects/shotgun_blast_left/shotgun_blast_left_7.png" id="10_wxv0v"]
+[ext_resource type="Texture2D" uid="uid://p3pqnoqke4ro" path="res://sprites/effects/shotgun_blast_left/shotgun_blast_left_8.png" id="11_cciag"]
+[ext_resource type="Texture2D" uid="uid://fdb58po3w5vr" path="res://sprites/effects/shotgun_blast_left/shotgun_blast_left_9.png" id="12_tu8u0"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="13_tbf6c"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="14_ps5iu"]
+[ext_resource type="Resource" uid="uid://d32j461p8fa31" path="res://resources/sprite_info/shotgun_blast_left.tres" id="15_8w3vg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8w3vg"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_8w3vg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_25ipu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_58f0i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_o0gyt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_sg6w4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_wupms")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_siph6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_wxv0v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_cciag")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_tu8u0")
+}],
+"loop": true,
+"name": &"shotgun_blast_left",
+"speed": 30.0
+}]
+
+[node name="ShotgunBlastLeft" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+script = ExtResource("1_kr8rg")
+animated_sprite_node = NodePath("Sprite")
+object_name = "shotgun_blast_left"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_2d7p7")]
+sprite_frames = SubResource("SpriteFrames_8w3vg")
+autoplay = "shotgun_blast_left"
+centered = false
+offset = Vector2(-8, -8)
+script = ExtResource("13_tbf6c")
+sprite_info = Dictionary[StringName, ExtResource("14_ps5iu")]({
+&"shotgun_blast_left": ExtResource("15_8w3vg")
+})
+default_animation = &"shotgun_blast_left"

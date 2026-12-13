@@ -1,0 +1,72 @@
+[gd_scene load_steps=17 format=3 uid="uid://xiivvt6qmij0"]
+
+[ext_resource type="Script" uid="uid://bs321r77dh8au" path="res://objects/effects/blood_spark/blood_spark.gd" id="1_vk2fn"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_wnme7"]
+[ext_resource type="Texture2D" uid="uid://b3kawusoexokf" path="res://sprites/effects/blood_spark/blood_spark_0.png" id="3_vqbaa"]
+[ext_resource type="Texture2D" uid="uid://cd875cuyfvy0i" path="res://sprites/effects/blood_spark/blood_spark_1.png" id="4_3rxw2"]
+[ext_resource type="Texture2D" uid="uid://dtc7vjrxr4fhv" path="res://sprites/effects/blood_spark/blood_spark_2.png" id="5_5a7mk"]
+[ext_resource type="Texture2D" uid="uid://dmrgx6irje0b2" path="res://sprites/effects/blood_spark/blood_spark_3.png" id="6_axj8e"]
+[ext_resource type="Texture2D" uid="uid://bp3pptpfgttx8" path="res://sprites/effects/blood_spark/blood_spark_4.png" id="7_klmav"]
+[ext_resource type="Texture2D" uid="uid://dtenvmbids35t" path="res://sprites/effects/blood_spark/blood_spark_5.png" id="8_3343o"]
+[ext_resource type="Texture2D" uid="uid://cqo1la2hwrsv7" path="res://sprites/effects/blood_spark/blood_spark_6.png" id="9_g0vvx"]
+[ext_resource type="Texture2D" uid="uid://cyhh7idxrl2ha" path="res://sprites/effects/blood_spark/blood_spark_7.png" id="10_mj5gk"]
+[ext_resource type="Texture2D" uid="uid://10yv6yl7xtxe" path="res://sprites/effects/blood_spark/blood_spark_8.png" id="11_cmeqf"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="12_peg21"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="13_a7p7u"]
+[ext_resource type="Resource" uid="uid://bl3o8778xgbjy" path="res://resources/sprite_info/blood_spark.tres" id="14_3rxw2"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="14_vqbaa"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3rxw2"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_vqbaa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3rxw2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5a7mk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_axj8e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_klmav")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_3343o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_g0vvx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_mj5gk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_cmeqf")
+}],
+"loop": true,
+"name": &"blood_spark",
+"speed": 30.0
+}]
+
+[node name="BloodSpark" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_vk2fn")
+animated_sprite_node = NodePath("Sprite")
+object_name = "blood_spark"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_wnme7")]
+sprite_frames = SubResource("SpriteFrames_3rxw2")
+autoplay = "blood_spark"
+centered = false
+offset = Vector2(-4, -4)
+script = ExtResource("12_peg21")
+sprite_info = Dictionary[StringName, ExtResource("13_a7p7u")]({
+&"blood_spark": ExtResource("14_3rxw2")
+})
+default_animation = &"blood_spark"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("14_vqbaa")]

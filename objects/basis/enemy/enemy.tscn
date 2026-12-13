@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://db4aettp6impq"]
+
+[ext_resource type="Script" uid="uid://dt1cjxqhhe0dj" path="res://objects/basis/enemy/enemy.gd" id="1_8vw03"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_ysd20"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="3_hwl68"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="4_hwl68"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hwl68"]
+resource_local_to_scene = true
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="Enemy" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+script = ExtResource("1_8vw03")
+animated_sprite_node = NodePath("Sprite")
+object_name = "enemy"
+persistent = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_ysd20")]
+visible = false
+sprite_frames = SubResource("SpriteFrames_hwl68")
+centered = false
+script = ExtResource("3_hwl68")
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("4_hwl68")]

@@ -1,0 +1,66 @@
+[gd_scene load_steps=15 format=3 uid="uid://reokdyrox133"]
+
+[ext_resource type="Script" uid="uid://cxeakbfwhbicp" path="res://objects/enemies/dead_fish/dead_fish.gd" id="1_aa6no"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_1ctkh"]
+[ext_resource type="Texture2D" uid="uid://dmg7a1hg2tuq" path="res://sprites/enemies/dead_fish_left/dead_fish_left_0.png" id="3_wnpau"]
+[ext_resource type="Texture2D" uid="uid://cfoak441qtyjd" path="res://sprites/enemies/dead_fish_left/dead_fish_left_1.png" id="4_u3nbi"]
+[ext_resource type="Texture2D" uid="uid://b414gxk5iwtxa" path="res://sprites/enemies/dead_fish_left/dead_fish_left_2.png" id="5_76qpu"]
+[ext_resource type="Texture2D" uid="uid://ba77rwayrvl02" path="res://sprites/enemies/dead_fish_right/dead_fish_right_0.png" id="6_wiwbq"]
+[ext_resource type="Texture2D" uid="uid://cfjwj53yw578n" path="res://sprites/enemies/dead_fish_right/dead_fish_right_1.png" id="7_20ptu"]
+[ext_resource type="Texture2D" uid="uid://tf1n2rlhve6y" path="res://sprites/enemies/dead_fish_right/dead_fish_right_2.png" id="8_m0bdf"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="9_qws2b"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="10_umo70"]
+[ext_resource type="Resource" uid="uid://d4jgh71tow65b" path="res://resources/sprite_info/dead_fish_left.tres" id="11_76qpu"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="11_wnpau"]
+[ext_resource type="Resource" uid="uid://xk6ruhj4amo5" path="res://resources/sprite_info/dead_fish_right.tres" id="12_wiwbq"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_76qpu"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_wnpau")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_u3nbi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_76qpu")
+}],
+"loop": true,
+"name": &"dead_fish_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_wiwbq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_20ptu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_m0bdf")
+}],
+"loop": true,
+"name": &"dead_fish_right",
+"speed": 30.0
+}]
+
+[node name="DeadFish" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -40
+script = ExtResource("1_aa6no")
+animated_sprite_node = NodePath("Sprite")
+object_name = "dead_fish"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_1ctkh")]
+sprite_frames = SubResource("SpriteFrames_76qpu")
+autoplay = "dead_fish_left"
+centered = false
+script = ExtResource("9_qws2b")
+sprite_info = Dictionary[StringName, ExtResource("10_umo70")]({
+&"dead_fish_left": ExtResource("11_76qpu"),
+&"dead_fish_right": ExtResource("12_wiwbq")
+})
+default_animation = &"dead_fish_left"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("11_wnpau")]

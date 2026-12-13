@@ -1,0 +1,49 @@
+[gd_scene load_steps=11 format=3 uid="uid://b3ird0fcn0nef"]
+
+[ext_resource type="Script" uid="uid://dlaawtal00ws1" path="res://objects/blocks/temple_fake/temple_fake.gd" id="1_p65r6"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_n4c1e"]
+[ext_resource type="Texture2D" uid="uid://drvw1otuoyei2" path="res://sprites/blocks/temple/temple/temple_0.png" id="3_umrj6"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_eilao"]
+[ext_resource type="PackedScene" uid="uid://oy6m7b600a1u" path="res://components/cave_top.tscn" id="5_umrj6"]
+[ext_resource type="Texture2D" uid="uid://coruvqw80pybl" path="res://backgrounds/bg_cave_top4.png" id="6_4cmxn"]
+[ext_resource type="Texture2D" uid="uid://duk8o1ivl0jv" path="res://sprites/blocks/temple/temple_down/temple_down_0.png" id="7_mu7qn"]
+[ext_resource type="Resource" uid="uid://ck5fr3s6ip7ld" path="res://resources/sprite_info/temple.tres" id="9_cvbvy"]
+[ext_resource type="Resource" uid="uid://ctkcnfn087l88" path="res://resources/sprite_info/temple_down.tres" id="11_0skhf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4qtpq"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_umrj6")
+}],
+"loop": true,
+"name": &"temple",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_mu7qn")
+}],
+"loop": true,
+"name": &"temple_down",
+"speed": 30.0
+}]
+
+[node name="TempleFake" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -60
+script = ExtResource("1_p65r6")
+animated_sprite_node = NodePath("Sprite")
+object_name = "temple_fake"
+
+[node name="CaveTop" parent="." instance=ExtResource("5_umrj6")]
+texture = ExtResource("6_4cmxn")
+
+[node name="Sprite" parent="." instance=ExtResource("2_n4c1e")]
+sprite_frames = SubResource("SpriteFrames_4qtpq")
+autoplay = "temple"
+sprite_info = Dictionary[StringName, ExtResource("5_eilao")]({
+&"temple": ExtResource("9_cvbvy"),
+&"temple_down": ExtResource("11_0skhf")
+})
+default_animation = &"temple"

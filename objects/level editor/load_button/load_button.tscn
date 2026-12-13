@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://dpki0wfufn3i2"]
+
+[ext_resource type="Script" uid="uid://8x5rot15anx5" path="res://objects/level editor/load_button/load_button.gd" id="1_wxm3e"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_v0pbx"]
+[ext_resource type="Texture2D" uid="uid://dns3ifqp648s6" path="res://sprites/other/load_button/load_button_0.png" id="3_ecm7s"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_jx5a0"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_l33i1"]
+[ext_resource type="Resource" uid="uid://dkqnh6dy4emic" path="res://resources/sprite_info/load_button.tres" id="6_ecm7s"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ecm7s"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ecm7s")
+}],
+"loop": true,
+"name": &"load_button",
+"speed": 30.0
+}]
+
+[node name="LoadButton" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_wxm3e")
+animated_sprite_node = NodePath("Sprite")
+object_name = "load_button"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_v0pbx")]
+sprite_frames = SubResource("SpriteFrames_ecm7s")
+autoplay = "load_button"
+centered = false
+script = ExtResource("4_jx5a0")
+sprite_info = Dictionary[StringName, ExtResource("5_l33i1")]({
+&"load_button": ExtResource("6_ecm7s")
+})
+default_animation = &"load_button"

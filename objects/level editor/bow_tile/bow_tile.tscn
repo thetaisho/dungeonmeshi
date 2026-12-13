@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://iykvwgp7rpey"]
+
+[ext_resource type="Script" uid="uid://bk4s063u3855s" path="res://objects/level editor/bow_tile/bow_tile.gd" id="1_6jwld"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_g8kv4"]
+[ext_resource type="Texture2D" uid="uid://bnoymqu7jc4qx" path="res://sprites/level editor/bow_tile/bow_tile_0.png" id="3_unvva"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_67npi"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_c5di8"]
+[ext_resource type="Resource" uid="uid://6wpwbwig8237" path="res://resources/sprite_info/bow_tile.tres" id="6_unvva"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_unvva"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_unvva")
+}],
+"loop": true,
+"name": &"bow_tile",
+"speed": 30.0
+}]
+
+[node name="BowTile" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -100
+script = ExtResource("1_6jwld")
+animated_sprite_node = NodePath("Sprite")
+object_name = "bow_tile"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_g8kv4")]
+sprite_frames = SubResource("SpriteFrames_unvva")
+autoplay = "bow_tile"
+centered = false
+script = ExtResource("4_67npi")
+sprite_info = Dictionary[StringName, ExtResource("5_c5di8")]({
+&"bow_tile": ExtResource("6_unvva")
+})
+default_animation = &"bow_tile"

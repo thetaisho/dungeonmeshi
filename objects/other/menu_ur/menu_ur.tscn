@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://cakfgwyeqwpw5"]
+
+[ext_resource type="Script" uid="uid://couver1wj0874" path="res://objects/other/menu_ur/menu_ur.gd" id="1_ns44d"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_xxnrp"]
+[ext_resource type="Texture2D" uid="uid://byyeokkmbjtsj" path="res://sprites/other/menu_ur/menu_ur_0.png" id="3_73ijt"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_4uphu"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_qp58b"]
+[ext_resource type="Resource" uid="uid://dnvl1cdmnvsvg" path="res://resources/sprite_info/menu_ur.tres" id="6_73ijt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_73ijt"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_73ijt")
+}],
+"loop": true,
+"name": &"menu_ur",
+"speed": 30.0
+}]
+
+[node name="MenuUr" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_ns44d")
+animated_sprite_node = NodePath("Sprite")
+object_name = "menu_ur"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_xxnrp")]
+sprite_frames = SubResource("SpriteFrames_73ijt")
+autoplay = "menu_ur"
+centered = false
+script = ExtResource("4_4uphu")
+sprite_info = Dictionary[StringName, ExtResource("5_qp58b")]({
+&"menu_ur": ExtResource("6_73ijt")
+})
+default_animation = &"menu_ur"

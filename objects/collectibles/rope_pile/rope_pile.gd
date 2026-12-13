@@ -1,0 +1,22 @@
+
+extends Item
+
+
+func _ready():
+	object_setup()
+
+
+#--- Object functions
+
+
+func create():
+	# action_inherited
+	super()
+
+	# main_code
+	type = "rope pile"
+	PlatformEngine.make_active(self)
+	Collision.set_collision_bounds(self, -6, -5, 6, 5)
+
+	cost = 2500
+	buy_message = "EXTRA ROPE FOR $" + str(cost) + "."

@@ -1,0 +1,332 @@
+[gd_scene load_steps=77 format=3 uid="uid://b4o8epkp0ba1h"]
+
+[ext_resource type="Script" uid="uid://bxwfpf3nluv0s" path="res://objects/enemies/tomb_lord/tomb_lord.gd" id="1_l6j2s"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_44uay"]
+[ext_resource type="Texture2D" uid="uid://expyi1k58ic2" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_l/tomb_lord_attack_l_0.png" id="3_1eu7m"]
+[ext_resource type="Texture2D" uid="uid://brk0si1mbcflf" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_l/tomb_lord_attack_l_1.png" id="4_0r01f"]
+[ext_resource type="Texture2D" uid="uid://mjj6ht38gqkc" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_l/tomb_lord_attack_l_10.png" id="5_5qxo2"]
+[ext_resource type="Texture2D" uid="uid://tyeppymc3oo2" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_l/tomb_lord_attack_l_11.png" id="6_2x2dt"]
+[ext_resource type="Texture2D" uid="uid://b8c05yhnoqd5y" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_l/tomb_lord_attack_l_12.png" id="7_wuxv7"]
+[ext_resource type="Texture2D" uid="uid://c3b5vswrneoqd" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_l/tomb_lord_attack_l_13.png" id="8_h75mh"]
+[ext_resource type="Texture2D" uid="uid://c0b2p8otjggkw" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_l/tomb_lord_attack_l_2.png" id="9_8dstk"]
+[ext_resource type="Texture2D" uid="uid://bs4dv1y73oifm" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_l/tomb_lord_attack_l_3.png" id="10_ugeu3"]
+[ext_resource type="Texture2D" uid="uid://bfavrlr4vwmu1" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_l/tomb_lord_attack_l_4.png" id="11_er55s"]
+[ext_resource type="Texture2D" uid="uid://d3rjton2xuylf" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_l/tomb_lord_attack_l_5.png" id="12_vmdcl"]
+[ext_resource type="Texture2D" uid="uid://dl3ixkou1foqv" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_l/tomb_lord_attack_l_6.png" id="13_wj2n0"]
+[ext_resource type="Texture2D" uid="uid://cc4rj6vb0wyg6" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_l/tomb_lord_attack_l_7.png" id="14_ueytu"]
+[ext_resource type="Texture2D" uid="uid://6h6w47xjjlvb" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_l/tomb_lord_attack_l_8.png" id="15_sl55q"]
+[ext_resource type="Texture2D" uid="uid://by8fnxcj2idni" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_l/tomb_lord_attack_l_9.png" id="16_vusio"]
+[ext_resource type="Texture2D" uid="uid://cvxasd1qthmwx" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_r/tomb_lord_attack_r_0.png" id="17_n13pi"]
+[ext_resource type="Texture2D" uid="uid://dsbqo3n4q5a7y" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_r/tomb_lord_attack_r_1.png" id="18_0r0wy"]
+[ext_resource type="Texture2D" uid="uid://bl306wbycsbgr" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_r/tomb_lord_attack_r_10.png" id="19_dntcy"]
+[ext_resource type="Texture2D" uid="uid://b2n5felm4m5y" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_r/tomb_lord_attack_r_11.png" id="20_tscbt"]
+[ext_resource type="Texture2D" uid="uid://bx678cqy5aig" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_r/tomb_lord_attack_r_12.png" id="21_c0o1s"]
+[ext_resource type="Texture2D" uid="uid://d11ev7gjko6mn" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_r/tomb_lord_attack_r_13.png" id="22_484a0"]
+[ext_resource type="Texture2D" uid="uid://rdj3sjlgyefx" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_r/tomb_lord_attack_r_2.png" id="23_2ckw5"]
+[ext_resource type="Texture2D" uid="uid://dc62gvb0jpgok" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_r/tomb_lord_attack_r_3.png" id="24_l6c3v"]
+[ext_resource type="Texture2D" uid="uid://cgd0863b5ipjp" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_r/tomb_lord_attack_r_4.png" id="25_377tb"]
+[ext_resource type="Texture2D" uid="uid://bq1lu51ic47c7" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_r/tomb_lord_attack_r_5.png" id="26_wpmub"]
+[ext_resource type="Texture2D" uid="uid://bb2kscjwrtt8s" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_r/tomb_lord_attack_r_6.png" id="27_8w8ky"]
+[ext_resource type="Texture2D" uid="uid://cgvx7lh004xw2" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_r/tomb_lord_attack_r_7.png" id="28_xmeqq"]
+[ext_resource type="Texture2D" uid="uid://bgsrv68k4ylg8" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_r/tomb_lord_attack_r_8.png" id="29_mrsmr"]
+[ext_resource type="Texture2D" uid="uid://vijmotdj4e5r" path="res://sprites/enemies/tomb_lord/tomb_lord_attack_r/tomb_lord_attack_r_9.png" id="30_wxl30"]
+[ext_resource type="Texture2D" uid="uid://bq17ohmsqhmu3" path="res://sprites/enemies/tomb_lord/tomb_lord_left/tomb_lord_left_0.png" id="31_22p6x"]
+[ext_resource type="Texture2D" uid="uid://tyagpsnpy2m5" path="res://sprites/enemies/tomb_lord/tomb_lord_left/tomb_lord_left_1.png" id="32_4jqhd"]
+[ext_resource type="Texture2D" uid="uid://b03uowlnmck2e" path="res://sprites/enemies/tomb_lord/tomb_lord_left/tomb_lord_left_2.png" id="33_ykv8l"]
+[ext_resource type="Texture2D" uid="uid://70a5jx8iuh23" path="res://sprites/enemies/tomb_lord/tomb_lord_left/tomb_lord_left_3.png" id="34_ovfdj"]
+[ext_resource type="Texture2D" uid="uid://p7mp8ib0wj2" path="res://sprites/enemies/tomb_lord/tomb_lord_right/tomb_lord_right_0.png" id="35_sr27e"]
+[ext_resource type="Texture2D" uid="uid://bc83l777wnrsq" path="res://sprites/enemies/tomb_lord/tomb_lord_right/tomb_lord_right_1.png" id="36_up0op"]
+[ext_resource type="Texture2D" uid="uid://bw8dxjxw6bkn0" path="res://sprites/enemies/tomb_lord/tomb_lord_right/tomb_lord_right_2.png" id="37_6k2oc"]
+[ext_resource type="Texture2D" uid="uid://blqk2j558tyni" path="res://sprites/enemies/tomb_lord/tomb_lord_right/tomb_lord_right_3.png" id="38_xc154"]
+[ext_resource type="Texture2D" uid="uid://cl7ihn3w3t5ks" path="res://sprites/enemies/tomb_lord/tomb_lord_turn_l/tomb_lord_turn_l_0.png" id="39_10i8j"]
+[ext_resource type="Texture2D" uid="uid://b2qi4hci8mjxo" path="res://sprites/enemies/tomb_lord/tomb_lord_turn_l/tomb_lord_turn_l_1.png" id="40_8y8ae"]
+[ext_resource type="Texture2D" uid="uid://cmwu8tlxsk7up" path="res://sprites/enemies/tomb_lord/tomb_lord_turn_l/tomb_lord_turn_l_2.png" id="41_wb0ak"]
+[ext_resource type="Texture2D" uid="uid://rjge1edbts7b" path="res://sprites/enemies/tomb_lord/tomb_lord_turn_l/tomb_lord_turn_l_3.png" id="42_sateg"]
+[ext_resource type="Texture2D" uid="uid://dvut3l3jstfof" path="res://sprites/enemies/tomb_lord/tomb_lord_turn_l/tomb_lord_turn_l_4.png" id="43_v6lio"]
+[ext_resource type="Texture2D" uid="uid://d2p7eebwv21j1" path="res://sprites/enemies/tomb_lord/tomb_lord_turn_l/tomb_lord_turn_l_5.png" id="44_sa2om"]
+[ext_resource type="Texture2D" uid="uid://bitbnv6sifnky" path="res://sprites/enemies/tomb_lord/tomb_lord_turn_l/tomb_lord_turn_l_6.png" id="45_fnod3"]
+[ext_resource type="Texture2D" uid="uid://dbesanjl1t6v0" path="res://sprites/enemies/tomb_lord/tomb_lord_turn_r/tomb_lord_turn_r_0.png" id="46_s0uox"]
+[ext_resource type="Texture2D" uid="uid://bxddo5w804mgn" path="res://sprites/enemies/tomb_lord/tomb_lord_turn_r/tomb_lord_turn_r_1.png" id="47_grfal"]
+[ext_resource type="Texture2D" uid="uid://dcs6q6kew0e8t" path="res://sprites/enemies/tomb_lord/tomb_lord_turn_r/tomb_lord_turn_r_2.png" id="48_k73u8"]
+[ext_resource type="Texture2D" uid="uid://b2pdxcyehus8q" path="res://sprites/enemies/tomb_lord/tomb_lord_turn_r/tomb_lord_turn_r_3.png" id="49_4ogk8"]
+[ext_resource type="Texture2D" uid="uid://drqoby5jwccf8" path="res://sprites/enemies/tomb_lord/tomb_lord_turn_r/tomb_lord_turn_r_4.png" id="50_c3mil"]
+[ext_resource type="Texture2D" uid="uid://b0pxyrx1i1fcv" path="res://sprites/enemies/tomb_lord/tomb_lord_turn_r/tomb_lord_turn_r_5.png" id="51_jsnqk"]
+[ext_resource type="Texture2D" uid="uid://bdfm4a6tpmv4h" path="res://sprites/enemies/tomb_lord/tomb_lord_turn_r/tomb_lord_turn_r_6.png" id="52_uissa"]
+[ext_resource type="Texture2D" uid="uid://xc3n3lh4jbj8" path="res://sprites/enemies/tomb_lord/tomb_lord_walk_l/tomb_lord_walk_l_0.png" id="53_f1xh6"]
+[ext_resource type="Texture2D" uid="uid://bt61mt0q4gssx" path="res://sprites/enemies/tomb_lord/tomb_lord_walk_l/tomb_lord_walk_l_1.png" id="54_ep3a8"]
+[ext_resource type="Texture2D" uid="uid://5m816otimyg2" path="res://sprites/enemies/tomb_lord/tomb_lord_walk_l/tomb_lord_walk_l_2.png" id="55_3w0de"]
+[ext_resource type="Texture2D" uid="uid://dv61ywbem0toi" path="res://sprites/enemies/tomb_lord/tomb_lord_walk_l/tomb_lord_walk_l_3.png" id="56_coh3g"]
+[ext_resource type="Texture2D" uid="uid://co3xijduber3g" path="res://sprites/enemies/tomb_lord/tomb_lord_walk_l/tomb_lord_walk_l_4.png" id="57_ysxs7"]
+[ext_resource type="Texture2D" uid="uid://c1td10w484nd1" path="res://sprites/enemies/tomb_lord/tomb_lord_walk_l/tomb_lord_walk_l_5.png" id="58_m1i3k"]
+[ext_resource type="Texture2D" uid="uid://b672ofmga1hdg" path="res://sprites/enemies/tomb_lord/tomb_lord_walk_r/tomb_lord_walk_r_0.png" id="59_58huv"]
+[ext_resource type="Texture2D" uid="uid://d3bek2jv8friq" path="res://sprites/enemies/tomb_lord/tomb_lord_walk_r/tomb_lord_walk_r_1.png" id="60_p40is"]
+[ext_resource type="Texture2D" uid="uid://cj3g3g4ctu5yo" path="res://sprites/enemies/tomb_lord/tomb_lord_walk_r/tomb_lord_walk_r_2.png" id="61_gc2cl"]
+[ext_resource type="Texture2D" uid="uid://cnl2ll0bbo8ca" path="res://sprites/enemies/tomb_lord/tomb_lord_walk_r/tomb_lord_walk_r_3.png" id="62_ltd6f"]
+[ext_resource type="Texture2D" uid="uid://dfqu7h72agg67" path="res://sprites/enemies/tomb_lord/tomb_lord_walk_r/tomb_lord_walk_r_4.png" id="63_hgreh"]
+[ext_resource type="Texture2D" uid="uid://3pmpkglhobk7" path="res://sprites/enemies/tomb_lord/tomb_lord_walk_r/tomb_lord_walk_r_5.png" id="64_msk03"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="65_dk8yy"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="66_amvv1"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="67_1eu7m"]
+[ext_resource type="Resource" uid="uid://cf45yx74bj0ly" path="res://resources/sprite_info/tomb_lord_left.tres" id="67_er55s"]
+[ext_resource type="Resource" uid="uid://pmq2k58xkkya" path="res://resources/sprite_info/tomb_lord_turn_r.tres" id="68_vmdcl"]
+[ext_resource type="Resource" uid="uid://drj7ug8k80avh" path="res://resources/sprite_info/tomb_lord_attack_l.tres" id="69_wj2n0"]
+[ext_resource type="Resource" uid="uid://dlqpp4vhhb5ip" path="res://resources/sprite_info/tomb_lord_turn_l.tres" id="70_ueytu"]
+[ext_resource type="Resource" uid="uid://3ib7ljs3holc" path="res://resources/sprite_info/tomb_lord_attack_r.tres" id="71_sl55q"]
+[ext_resource type="Resource" uid="uid://dlxcsxew7c5w" path="res://resources/sprite_info/tomb_lord_walk_l.tres" id="72_vusio"]
+[ext_resource type="Resource" uid="uid://b6jb63rpasyxm" path="res://resources/sprite_info/tomb_lord_walk_r.tres" id="73_n13pi"]
+[ext_resource type="Resource" uid="uid://dg17a1hklh53c" path="res://resources/sprite_info/tomb_lord_right.tres" id="74_0r0wy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_er55s"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1eu7m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_0r01f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_8dstk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ugeu3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_er55s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_vmdcl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_wj2n0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ueytu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_sl55q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_vusio")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5qxo2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2x2dt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wuxv7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_h75mh")
+}],
+"loop": true,
+"name": &"tomb_lord_attack_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_n13pi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_0r0wy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_2ckw5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_l6c3v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_377tb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_wpmub")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_8w8ky")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_xmeqq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_mrsmr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_wxl30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_dntcy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_tscbt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_c0o1s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_484a0")
+}],
+"loop": true,
+"name": &"tomb_lord_attack_r",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("31_22p6x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_4jqhd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_ykv8l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_ovfdj")
+}],
+"loop": true,
+"name": &"tomb_lord_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("35_sr27e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_up0op")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_6k2oc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_xc154")
+}],
+"loop": true,
+"name": &"tomb_lord_right",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("39_10i8j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_8y8ae")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_wb0ak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_sateg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_v6lio")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_sa2om")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_fnod3")
+}],
+"loop": true,
+"name": &"tomb_lord_turn_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_s0uox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_grfal")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_k73u8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_4ogk8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_c3mil")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_jsnqk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_uissa")
+}],
+"loop": true,
+"name": &"tomb_lord_turn_r",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("53_f1xh6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_ep3a8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_3w0de")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_coh3g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_ysxs7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_m1i3k")
+}],
+"loop": true,
+"name": &"tomb_lord_walk_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("59_58huv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_p40is")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_gc2cl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_ltd6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_hgreh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_msk03")
+}],
+"loop": true,
+"name": &"tomb_lord_walk_r",
+"speed": 30.0
+}]
+
+[node name="TombLord" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -60
+script = ExtResource("1_l6j2s")
+animated_sprite_node = NodePath("Sprite")
+object_name = "tomb_lord"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_44uay")]
+sprite_frames = SubResource("SpriteFrames_er55s")
+autoplay = "tomb_lord_left"
+centered = false
+script = ExtResource("65_dk8yy")
+sprite_info = Dictionary[StringName, ExtResource("66_amvv1")]({
+&"tomb_lord_attack_l": ExtResource("69_wj2n0"),
+&"tomb_lord_attack_r": ExtResource("71_sl55q"),
+&"tomb_lord_left": ExtResource("67_er55s"),
+&"tomb_lord_right": ExtResource("74_0r0wy"),
+&"tomb_lord_turn_l": ExtResource("70_ueytu"),
+&"tomb_lord_turn_r": ExtResource("68_vmdcl"),
+&"tomb_lord_walk_l": ExtResource("72_vusio"),
+&"tomb_lord_walk_r": ExtResource("73_n13pi")
+})
+default_animation = &"tomb_lord_left"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("67_1eu7m")]

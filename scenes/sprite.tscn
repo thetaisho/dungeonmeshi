@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://dicegcuj450ms"]
+
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="1_wjvgk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f4ket"]
+resource_local_to_scene = true
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="Sprite" type="AnimatedSprite2D" groups=["animated_sprite"]]
+sprite_frames = SubResource("SpriteFrames_f4ket")
+centered = false
+script = ExtResource("1_wjvgk")

@@ -1,0 +1,47 @@
+[gd_scene load_steps=10 format=3 uid="uid://b874pb5artidw"]
+
+[ext_resource type="Script" uid="uid://dlq4cqus6omyb" path="res://objects/other/intro/desert_scroll2/desert_scroll2.gd" id="1_ngq40"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_ex80v"]
+[ext_resource type="Texture2D" uid="uid://c7j1lhevpxqkb" path="res://sprites/other/intro/desert2/desert2_0.png" id="3_qwmj2"]
+[ext_resource type="Texture2D" uid="uid://cco2y6avwwh8i" path="res://sprites/other/intro/desert_night2/desert_night2_0.png" id="4_hl7sg"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="5_keaid"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="6_gi7u5"]
+[ext_resource type="Resource" uid="uid://o2nwm463d1e1" path="res://resources/sprite_info/desert2.tres" id="7_hl7sg"]
+[ext_resource type="Resource" uid="uid://yi2278y8xtgh" path="res://resources/sprite_info/desert_night2.tres" id="8_keaid"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hl7sg"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qwmj2")
+}],
+"loop": true,
+"name": &"desert2",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_hl7sg")
+}],
+"loop": true,
+"name": &"desert_night2",
+"speed": 30.0
+}]
+
+[node name="DesertScroll2" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -100
+script = ExtResource("1_ngq40")
+animated_sprite_node = NodePath("Sprite")
+object_name = "desert_scroll2"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_ex80v")]
+sprite_frames = SubResource("SpriteFrames_hl7sg")
+autoplay = "desert2"
+centered = false
+script = ExtResource("5_keaid")
+sprite_info = Dictionary[StringName, ExtResource("6_gi7u5")]({
+&"desert2": ExtResource("7_hl7sg"),
+&"desert_night2": ExtResource("8_keaid")
+})
+default_animation = &"desert2"

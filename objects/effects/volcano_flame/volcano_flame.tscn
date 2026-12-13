@@ -1,0 +1,55 @@
+[gd_scene load_steps=13 format=3 uid="uid://bom8panq8vdhg"]
+
+[ext_resource type="Script" uid="uid://cykb38a3a8lj8" path="res://objects/effects/volcano_flame/volcano_flame.gd" id="1_2mblv"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_0jjvy"]
+[ext_resource type="Texture2D" uid="uid://csflxlqqsftkw" path="res://sprites/other/end/volcano_flame/volcano_flame_0.png" id="3_vmw2r"]
+[ext_resource type="Texture2D" uid="uid://c58kp1y81545h" path="res://sprites/other/end/volcano_flame/volcano_flame_1.png" id="4_lcfuh"]
+[ext_resource type="Texture2D" uid="uid://skg500oe7ted" path="res://sprites/other/end/volcano_flame/volcano_flame_2.png" id="5_mtvkb"]
+[ext_resource type="Texture2D" uid="uid://q8t67brxtady" path="res://sprites/other/end/volcano_flame/volcano_flame_3.png" id="6_u5x8v"]
+[ext_resource type="Texture2D" uid="uid://7hb14ntgtprq" path="res://sprites/other/end/volcano_flame/volcano_flame_4.png" id="7_fj7l1"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="8_b0uo5"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="9_ut3yh"]
+[ext_resource type="Resource" uid="uid://tmur6ap51qb1" path="res://resources/sprite_info/volcano_flame.tres" id="10_lcfuh"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="10_vmw2r"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lcfuh"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_vmw2r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_lcfuh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_mtvkb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_u5x8v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_fj7l1")
+}],
+"loop": true,
+"name": &"volcano_flame",
+"speed": 30.0
+}]
+
+[node name="VolcanoFlame" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_2mblv")
+animated_sprite_node = NodePath("Sprite")
+object_name = "volcano_flame"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_0jjvy")]
+sprite_frames = SubResource("SpriteFrames_lcfuh")
+autoplay = "volcano_flame"
+centered = false
+script = ExtResource("8_b0uo5")
+sprite_info = Dictionary[StringName, ExtResource("9_ut3yh")]({
+&"volcano_flame": ExtResource("10_lcfuh")
+})
+default_animation = &"volcano_flame"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("10_vmw2r")]

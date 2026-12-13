@@ -1,0 +1,40 @@
+[gd_scene load_steps=9 format=3 uid="uid://cv3wdpg6vjeas"]
+
+[ext_resource type="Script" uid="uid://cpdc8mhjxst2p" path="res://objects/collectibles/jordans/jordans.gd" id="1_6g63x"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_k8qw4"]
+[ext_resource type="Texture2D" uid="uid://tpvh0qjsm8ac" path="res://sprites/items/saleable/jordans/jordans_0.png" id="3_geg0d"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_tp8at"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_bmapa"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="6_geg0d"]
+[ext_resource type="Resource" uid="uid://c5futovnas17l" path="res://resources/sprite_info/jordans.tres" id="6_tp8at"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tp8at"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_geg0d")
+}],
+"loop": true,
+"name": &"jordans",
+"speed": 30.0
+}]
+
+[node name="Jordans" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -100
+script = ExtResource("1_6g63x")
+animated_sprite_node = NodePath("Sprite")
+object_name = "jordans"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_k8qw4")]
+sprite_frames = SubResource("SpriteFrames_tp8at")
+autoplay = "jordans"
+centered = false
+offset = Vector2(-8, -6)
+script = ExtResource("4_tp8at")
+sprite_info = Dictionary[StringName, ExtResource("5_bmapa")]({
+&"jordans": ExtResource("6_tp8at")
+})
+default_animation = &"jordans"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("6_geg0d")]

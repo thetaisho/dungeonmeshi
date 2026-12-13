@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="SpriteInfo" load_steps=10 format=4 uid="uid://dcrdlvkqm8ng5"]
+
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="1_6bt1d"]
+
+[sub_resource type="BitMap" id="BitMap_6bt1d"]
+data = {
+"data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAQAA8AcAAPgPAAD4DwAA/B8AAPwfAAD8HwAA+A8AAPgPAADwBwAAwAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="),
+"size": Vector2i(32, 32)
+}
+
+[sub_resource type="BitMap" id="BitMap_bxc3b"]
+data = {
+"data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAIADAADABwAA4A8AAPAPAAD4HwAA+B8AAPwfAAD8HwAA+B8AAPAfAADgDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="),
+"size": Vector2i(32, 32)
+}
+
+[sub_resource type="BitMap" id="BitMap_6o0if"]
+data = {
+"data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAAADAAAAA4AEAACABAAAwAAAAIAAAAGADAADAAwAA8AMAAPAHAAD4DwAA/h8AAP8/AAD/PwAA/j8AAPwPAADgBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="),
+"size": Vector2i(32, 32)
+}
+
+[sub_resource type="BitMap" id="BitMap_eoq3c"]
+data = {
+"data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAAADgAAAAMAAAABAAAAAIAAAACAgAAAAAAAAEAwAAzAMAAP4fAAD7vwCA/38AgP//AAD/fwAA/j8AAPwfAAD/fwAA8AMAAOAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="),
+"size": Vector2i(32, 32)
+}
+
+[sub_resource type="BitMap" id="BitMap_7i4x2"]
+data = {
+"data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAcAAAAACAAAAAAAAMEjAADgZwCA8H8AgPE/AIDzHwAA+w8AAP4fAAD/fwAA8AEAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="),
+"size": Vector2i(32, 32)
+}
+
+[sub_resource type="BitMap" id="BitMap_hbo1l"]
+data = {
+"data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwIABA+DggwPg8c8BwP8fAID//wMA4AEAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="),
+"size": Vector2i(32, 32)
+}
+
+[sub_resource type="BitMap" id="BitMap_8onds"]
+data = {
+"data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAADQPAHAMD//wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="),
+"size": Vector2i(32, 32)
+}
+
+[sub_resource type="BitMap" id="BitMap_yfra5"]
+data = {
+"data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4/wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="),
+"size": Vector2i(32, 32)
+}
+
+[resource]
+script = ExtResource("1_6bt1d")
+name = &"laser_explode"
+size = Vector2(32, 32)
+origin = Vector2(16, 16)
+containing_boxes = Array[Rect2i]([Rect2i(10, 10, 11, 11), Rect2i(10, 8, 11, 12), Rect2i(8, 4, 14, 16), Rect2i(7, 4, 17, 19), Rect2i(7, 8, 16, 14), Rect2i(5, 14, 21, 8), Rect2i(6, 16, 21, 4), Rect2i(11, 19, 15, 1)])
+precise = true
+bitmaps = Array[BitMap]([SubResource("BitMap_6bt1d"), SubResource("BitMap_bxc3b"), SubResource("BitMap_6o0if"), SubResource("BitMap_eoq3c"), SubResource("BitMap_7i4x2"), SubResource("BitMap_hbo1l"), SubResource("BitMap_8onds"), SubResource("BitMap_yfra5")])

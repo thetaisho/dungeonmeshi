@@ -1,0 +1,35 @@
+[gd_scene load_steps=8 format=3 uid="uid://dgtujcc118c8d"]
+
+[ext_resource type="Script" uid="uid://beho7qsfc4ksy" path="res://objects/other/title/copy/copy.gd" id="1_oe18n"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_2cyw0"]
+[ext_resource type="Texture2D" uid="uid://dc3uqe4lgklaj" path="res://sprites/other/title/copy/copy_0.png" id="3_46xpy"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_6jemo"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_h5oo4"]
+[ext_resource type="Resource" uid="uid://mgb0ikx50bbr" path="res://resources/sprite_info/copy.tres" id="6_46xpy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_46xpy"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_46xpy")
+}],
+"loop": true,
+"name": &"copy",
+"speed": 30.0
+}]
+
+[node name="Copy" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+script = ExtResource("1_oe18n")
+animated_sprite_node = NodePath("Sprite")
+object_name = "copy"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_2cyw0")]
+sprite_frames = SubResource("SpriteFrames_46xpy")
+autoplay = "copy"
+centered = false
+script = ExtResource("4_6jemo")
+sprite_info = Dictionary[StringName, ExtResource("5_h5oo4")]({
+&"copy": ExtResource("6_46xpy")
+})
+default_animation = &"copy"

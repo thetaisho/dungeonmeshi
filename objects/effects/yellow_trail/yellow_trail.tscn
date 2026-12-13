@@ -1,0 +1,84 @@
+[gd_scene load_steps=20 format=3 uid="uid://b0idepoll13xo"]
+
+[ext_resource type="Script" uid="uid://nin5tuv08cm3" path="res://objects/effects/yellow_trail/yellow_trail.gd" id="1_vpsnm"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_y8qgw"]
+[ext_resource type="Texture2D" uid="uid://cawmswtt5mpft" path="res://sprites/effects/yellow_trail/yellow_trail_0.png" id="3_10w6j"]
+[ext_resource type="Texture2D" uid="uid://cxbro1gkmpuwu" path="res://sprites/effects/yellow_trail/yellow_trail_1.png" id="4_ix3tm"]
+[ext_resource type="Texture2D" uid="uid://cotvask65wdha" path="res://sprites/effects/yellow_trail/yellow_trail_10.png" id="5_y4jbi"]
+[ext_resource type="Texture2D" uid="uid://bhmux56phcry0" path="res://sprites/effects/yellow_trail/yellow_trail_11.png" id="6_itm1d"]
+[ext_resource type="Texture2D" uid="uid://c20m40tqxbrxf" path="res://sprites/effects/yellow_trail/yellow_trail_2.png" id="7_dkl74"]
+[ext_resource type="Texture2D" uid="uid://4vo1w3w7idhl" path="res://sprites/effects/yellow_trail/yellow_trail_3.png" id="8_fnmbe"]
+[ext_resource type="Texture2D" uid="uid://bjy7vi2asglc4" path="res://sprites/effects/yellow_trail/yellow_trail_4.png" id="9_ycd45"]
+[ext_resource type="Texture2D" uid="uid://dbdwptkpoi0o1" path="res://sprites/effects/yellow_trail/yellow_trail_5.png" id="10_8y7vs"]
+[ext_resource type="Texture2D" uid="uid://bax523tjsk0rp" path="res://sprites/effects/yellow_trail/yellow_trail_6.png" id="11_vxokv"]
+[ext_resource type="Texture2D" uid="uid://dyjxwv7sn4484" path="res://sprites/effects/yellow_trail/yellow_trail_7.png" id="12_u3xpf"]
+[ext_resource type="Texture2D" uid="uid://b36oqqwuht42w" path="res://sprites/effects/yellow_trail/yellow_trail_8.png" id="13_0ig5i"]
+[ext_resource type="Texture2D" uid="uid://cepc5wlcbd8ct" path="res://sprites/effects/yellow_trail/yellow_trail_9.png" id="14_wm0d2"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="15_k6psw"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="16_7im2d"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="17_10w6j"]
+[ext_resource type="Resource" uid="uid://b5w2qtc3sumtj" path="res://resources/sprite_info/yellow_trail.tres" id="17_ix3tm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ix3tm"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_10w6j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ix3tm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_dkl74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_fnmbe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ycd45")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_8y7vs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_vxokv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_u3xpf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_0ig5i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_wm0d2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_y4jbi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_itm1d")
+}],
+"loop": true,
+"name": &"yellow_trail",
+"speed": 30.0
+}]
+
+[node name="YellowTrail" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_vpsnm")
+animated_sprite_node = NodePath("Sprite")
+object_name = "yellow_trail"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_y8qgw")]
+sprite_frames = SubResource("SpriteFrames_ix3tm")
+autoplay = "yellow_trail"
+centered = false
+offset = Vector2(-8, -8)
+script = ExtResource("15_k6psw")
+sprite_info = Dictionary[StringName, ExtResource("16_7im2d")]({
+&"yellow_trail": ExtResource("17_ix3tm")
+})
+default_animation = &"yellow_trail"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("17_10w6j")]

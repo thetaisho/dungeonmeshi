@@ -1,0 +1,738 @@
+[gd_scene load_steps=153 format=3 uid="uid://clxx5ltmypdf4"]
+
+[ext_resource type="Script" uid="uid://f1v82n0itrlt" path="res://objects/sprite/sprite.gd" id="1_fx3ib"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_wsgd5"]
+[ext_resource type="Texture2D" uid="uid://gvr1l08f5r8c" path="res://sprites/enemies/alien/alien_0.png" id="3_bcice"]
+[ext_resource type="Texture2D" uid="uid://dypgbd536fo52" path="res://sprites/enemies/alien/alien_1.png" id="4_b8p6p"]
+[ext_resource type="Texture2D" uid="uid://cl7w7f30xyici" path="res://sprites/enemies/alien/alien_2.png" id="5_5ri4w"]
+[ext_resource type="Texture2D" uid="uid://cr8trvhcewtnv" path="res://sprites/enemies/alien/alien_3.png" id="6_6ra1x"]
+[ext_resource type="Texture2D" uid="uid://kxam06ykovvh" path="res://sprites/enemies/alien_boss_disp/alien_boss_disp_0.png" id="7_rv7pu"]
+[ext_resource type="Texture2D" uid="uid://ceuvbylqdg71v" path="res://sprites/enemies/bat_left/bat_left_0.png" id="8_5t0n2"]
+[ext_resource type="Texture2D" uid="uid://do110h7mxmu1a" path="res://sprites/enemies/bat_left/bat_left_1.png" id="9_pran7"]
+[ext_resource type="Texture2D" uid="uid://c0fgoil7juc5y" path="res://sprites/enemies/bat_left/bat_left_2.png" id="10_8e6d2"]
+[ext_resource type="Texture2D" uid="uid://bj0v7r3pm2tdi" path="res://sprites/enemies/caveman/caveman_left/caveman_left_0.png" id="11_qp8w7"]
+[ext_resource type="Texture2D" uid="uid://bb7u0gcoq554x" path="res://sprites/items/treasures/crystal_skull_ico/crystal_skull_ico_0.png" id="12_du5tq"]
+[ext_resource type="Texture2D" uid="uid://c3ilq048qfec6" path="res://sprites/character/damsel/damsel_left/damsel_left_0.png" id="13_nrelh"]
+[ext_resource type="Texture2D" uid="uid://qppdxyc0kqpx" path="res://sprites/character/damsel/damsel_left_ico/damsel_left_ico_0.png" id="14_j4ter"]
+[ext_resource type="Texture2D" uid="uid://xo42oy1pneyk" path="res://sprites/enemies/dead_fish_left_ico/dead_fish_left_ico_0.png" id="15_csn3s"]
+[ext_resource type="Texture2D" uid="uid://d2hh717fb5jkt" path="res://sprites/items/treasures/diamond/diamond_0.png" id="16_uvydy"]
+[ext_resource type="Texture2D" uid="uid://u0mgyn6ajqs6" path="res://sprites/items/treasures/emerald/emerald_0.png" id="17_ulrhj"]
+[ext_resource type="Texture2D" uid="uid://bj12ug8ihe6i7" path="res://sprites/items/treasures/emerald_big/emerald_big_0.png" id="18_fmt1s"]
+[ext_resource type="Texture2D" uid="uid://imuoxlpd1efy" path="res://sprites/enemies/fire_frog_left/fire_frog_left_0.png" id="19_o6nw2"]
+[ext_resource type="Texture2D" uid="uid://g3rscb1vml3f" path="res://sprites/enemies/fire_frog_left/fire_frog_left_1.png" id="20_285nb"]
+[ext_resource type="Texture2D" uid="uid://bgfq0s2cg2c3i" path="res://sprites/enemies/fire_frog_left/fire_frog_left_2.png" id="21_wvdg4"]
+[ext_resource type="Texture2D" uid="uid://dfcnxryy2rgsv" path="res://sprites/enemies/fire_frog_left/fire_frog_left_3.png" id="22_h6jri"]
+[ext_resource type="Texture2D" uid="uid://c01j2tgj7yvpr" path="res://sprites/enemies/fire_frog_left/fire_frog_left_4.png" id="23_dhu0c"]
+[ext_resource type="Texture2D" uid="uid://bc8e4hnrlbk2s" path="res://sprites/enemies/fire_frog_left/fire_frog_left_5.png" id="24_63hg3"]
+[ext_resource type="Texture2D" uid="uid://cocfeubae2qg6" path="res://sprites/enemies/frog_left/frog_left_0.png" id="25_r2yvl"]
+[ext_resource type="Texture2D" uid="uid://c4p3jlw5gq6ty" path="res://sprites/enemies/frog_left/frog_left_1.png" id="26_6v2tc"]
+[ext_resource type="Texture2D" uid="uid://3qqm132wfpex" path="res://sprites/enemies/frog_left/frog_left_2.png" id="27_wmj7a"]
+[ext_resource type="Texture2D" uid="uid://yehi54qtvtol" path="res://sprites/enemies/giant_spider/giant_spider_disp/giant_spider_disp_0.png" id="28_xefcy"]
+[ext_resource type="Texture2D" uid="uid://0v4u0arhw2nr" path="res://sprites/items/treasures/gold_bar_draw/gold_bar_draw_0.png" id="29_q4bci"]
+[ext_resource type="Texture2D" uid="uid://dv2gug1pdlhwh" path="res://sprites/items/treasures/gold_bars_draw/gold_bars_draw_0.png" id="30_0nbts"]
+[ext_resource type="Texture2D" uid="uid://gmh0x10kx726" path="res://sprites/items/treasures/gold_chunk/gold_chunk_0.png" id="31_842um"]
+[ext_resource type="Texture2D" uid="uid://enw0s00bm3e1" path="res://sprites/items/treasures/gold_idol_ico/gold_idol_ico_0.png" id="32_ms7dh"]
+[ext_resource type="Texture2D" uid="uid://d3ne1j4gsqyt8" path="res://sprites/items/treasures/gold_nugget/gold_nugget_0.png" id="33_0cps1"]
+[ext_resource type="Texture2D" uid="uid://bb3ymf3wtaywf" path="res://sprites/enemies/hawkman/hawk_left/hawk_left_0.png" id="34_gqlef"]
+[ext_resource type="Texture2D" uid="uid://dlpfhmhnyp6ug" path="res://sprites/enemies/man_trap/man_trap_left/man_trap_left_0.png" id="35_3onro"]
+[ext_resource type="Texture2D" uid="uid://c815nscgu47g0" path="res://sprites/enemies/man_trap/man_trap_left/man_trap_left_1.png" id="36_4my5j"]
+[ext_resource type="Texture2D" uid="uid://er5dsw0ifutn" path="res://sprites/enemies/man_trap/man_trap_left/man_trap_left_2.png" id="37_r8x1c"]
+[ext_resource type="Texture2D" uid="uid://doyq8w57r67q" path="res://sprites/enemies/man_trap/man_trap_left/man_trap_left_3.png" id="38_n2jle"]
+[ext_resource type="Texture2D" uid="uid://cuoi3bhnbo51u" path="res://sprites/enemies/jaws/mega_mouth/mega_mouth_0.png" id="39_ml0hf"]
+[ext_resource type="Texture2D" uid="uid://ct23nr2cxrmrs" path="res://sprites/enemies/monkey/monkey_left/monkey_left_0.png" id="40_1g13d"]
+[ext_resource type="Texture2D" uid="uid://cg8p736x42mun" path="res://sprites/enemies/piranha_left_ico/piranha_left_ico_0.png" id="41_puecl"]
+[ext_resource type="Texture2D" uid="uid://c4xbrthliagsb" path="res://sprites/items/treasures/ruby/ruby_0.png" id="42_f7q21"]
+[ext_resource type="Texture2D" uid="uid://cbl4q04mjtfb8" path="res://sprites/items/treasures/ruby_big/ruby_big_0.png" id="43_gbjuc"]
+[ext_resource type="Texture2D" uid="uid://b1n383p7rs68v" path="res://sprites/items/treasures/sapphire/sapphire_0.png" id="44_igxr8"]
+[ext_resource type="Texture2D" uid="uid://biy5owbcpf38u" path="res://sprites/items/treasures/sapphire_big/sapphire_big_0.png" id="45_v1byf"]
+[ext_resource type="Texture2D" uid="uid://bm4emda7lukke" path="res://sprites/items/treasures/scarab_disp/scarab_disp_0.png" id="46_fw05l"]
+[ext_resource type="Texture2D" uid="uid://clhqilmjnls7a" path="res://sprites/items/treasures/scarab_disp/scarab_disp_1.png" id="47_uwwb0"]
+[ext_resource type="Texture2D" uid="uid://cej2g45mk6600" path="res://sprites/items/treasures/scarab_disp/scarab_disp_2.png" id="48_1421n"]
+[ext_resource type="Texture2D" uid="uid://ddle7dbjonal1" path="res://sprites/enemies/shopkeeper/shop_left_ico/shop_left_ico_0.png" id="49_sbjox"]
+[ext_resource type="Texture2D" uid="uid://d3vr7lqhv4k8n" path="res://sprites/enemies/skeleton/skeleton_left/skeleton_left_0.png" id="50_irjab"]
+[ext_resource type="Texture2D" uid="uid://bigyiggtyfuj4" path="res://sprites/enemies/snake_left/snake_left_0.png" id="51_qae67"]
+[ext_resource type="Texture2D" uid="uid://crmsthveew8eq" path="res://sprites/traps/spears_right/spears_right_0.png" id="52_5h4pr"]
+[ext_resource type="Texture2D" uid="uid://dnksyqs3jnya6" path="res://sprites/traps/spears_right/spears_right_1.png" id="53_et6pc"]
+[ext_resource type="Texture2D" uid="uid://kgen4pe58l5d" path="res://sprites/traps/spears_right/spears_right_10.png" id="54_thvbr"]
+[ext_resource type="Texture2D" uid="uid://heop0ydlgnpu" path="res://sprites/traps/spears_right/spears_right_11.png" id="55_3x515"]
+[ext_resource type="Texture2D" uid="uid://ejmg3bfge17k" path="res://sprites/traps/spears_right/spears_right_12.png" id="56_38rix"]
+[ext_resource type="Texture2D" uid="uid://cdxwky4vjys4g" path="res://sprites/traps/spears_right/spears_right_13.png" id="57_10sk6"]
+[ext_resource type="Texture2D" uid="uid://c8emr4b1ne4jc" path="res://sprites/traps/spears_right/spears_right_14.png" id="58_4uegr"]
+[ext_resource type="Texture2D" uid="uid://c05why76ae0yr" path="res://sprites/traps/spears_right/spears_right_15.png" id="59_ubbxk"]
+[ext_resource type="Texture2D" uid="uid://ciy40qay3sh7m" path="res://sprites/traps/spears_right/spears_right_16.png" id="60_keaur"]
+[ext_resource type="Texture2D" uid="uid://cc5b55prsl3c4" path="res://sprites/traps/spears_right/spears_right_17.png" id="61_qbllv"]
+[ext_resource type="Texture2D" uid="uid://dkcdkmg2esuw4" path="res://sprites/traps/spears_right/spears_right_18.png" id="62_kkhi6"]
+[ext_resource type="Texture2D" uid="uid://cdoofmywc727r" path="res://sprites/traps/spears_right/spears_right_19.png" id="63_ruu6u"]
+[ext_resource type="Texture2D" uid="uid://nmmk6lt1a07" path="res://sprites/traps/spears_right/spears_right_2.png" id="64_4u1g4"]
+[ext_resource type="Texture2D" uid="uid://csh4d6jfcaret" path="res://sprites/traps/spears_right/spears_right_20.png" id="65_6urhw"]
+[ext_resource type="Texture2D" uid="uid://7m1c1xni3y2o" path="res://sprites/traps/spears_right/spears_right_21.png" id="66_thak5"]
+[ext_resource type="Texture2D" uid="uid://clw0y5bhw0nt0" path="res://sprites/traps/spears_right/spears_right_22.png" id="67_3bbu5"]
+[ext_resource type="Texture2D" uid="uid://bbprnauc3hkd" path="res://sprites/traps/spears_right/spears_right_23.png" id="68_1rlpt"]
+[ext_resource type="Texture2D" uid="uid://dwnbmaoaam4t2" path="res://sprites/traps/spears_right/spears_right_24.png" id="69_3kqy4"]
+[ext_resource type="Texture2D" uid="uid://blpc3jvbbvgyh" path="res://sprites/traps/spears_right/spears_right_25.png" id="70_5v2b6"]
+[ext_resource type="Texture2D" uid="uid://dpq71nqjaflkw" path="res://sprites/traps/spears_right/spears_right_26.png" id="71_dye3h"]
+[ext_resource type="Texture2D" uid="uid://dcsffudt7p7px" path="res://sprites/traps/spears_right/spears_right_27.png" id="72_jdw5v"]
+[ext_resource type="Texture2D" uid="uid://umughiyoqio0" path="res://sprites/traps/spears_right/spears_right_28.png" id="73_hblue"]
+[ext_resource type="Texture2D" uid="uid://bha3dja6jrv4m" path="res://sprites/traps/spears_right/spears_right_29.png" id="74_ur2cr"]
+[ext_resource type="Texture2D" uid="uid://bfp85yfio0yy6" path="res://sprites/traps/spears_right/spears_right_3.png" id="75_2maah"]
+[ext_resource type="Texture2D" uid="uid://duvs85a8x512f" path="res://sprites/traps/spears_right/spears_right_30.png" id="76_rd4hb"]
+[ext_resource type="Texture2D" uid="uid://c4yb3yi4kib02" path="res://sprites/traps/spears_right/spears_right_4.png" id="77_tsnn1"]
+[ext_resource type="Texture2D" uid="uid://bhldqtyc86aer" path="res://sprites/traps/spears_right/spears_right_5.png" id="78_1owq2"]
+[ext_resource type="Texture2D" uid="uid://cty1rywlqe2bb" path="res://sprites/traps/spears_right/spears_right_6.png" id="79_3gfgu"]
+[ext_resource type="Texture2D" uid="uid://bkifjn2l5nwax" path="res://sprites/traps/spears_right/spears_right_7.png" id="80_hmfaq"]
+[ext_resource type="Texture2D" uid="uid://bvhrsmuh503wg" path="res://sprites/traps/spears_right/spears_right_8.png" id="81_l5byw"]
+[ext_resource type="Texture2D" uid="uid://twkt46lu10n0" path="res://sprites/traps/spears_right/spears_right_9.png" id="82_mjpjr"]
+[ext_resource type="Texture2D" uid="uid://d04a7hse1gnun" path="res://sprites/enemies/spider/spider_0.png" id="83_i8x5v"]
+[ext_resource type="Texture2D" uid="uid://dj04giixjh8cj" path="res://sprites/enemies/spider/spider_1.png" id="84_so8kv"]
+[ext_resource type="Texture2D" uid="uid://buntuclawuhac" path="res://sprites/enemies/spider/spider_2.png" id="85_bo11q"]
+[ext_resource type="Texture2D" uid="uid://dhrmbwkbwiwa3" path="res://sprites/enemies/spider/spider_3.png" id="86_cm5nr"]
+[ext_resource type="Texture2D" uid="uid://dbfljnxxluub6" path="res://sprites/character/main dude/stand_left/stand_left_0.png" id="87_78118"]
+[ext_resource type="Texture2D" uid="uid://dvtyo8ybpgswh" path="res://sprites/character/main dude/stand_left_ico/stand_left_ico_0.png" id="88_tkaht"]
+[ext_resource type="Texture2D" uid="uid://d3k03v7fi4sjw" path="res://sprites/enemies/tomb_lord/tomb_lord_disp/tomb_lord_disp_0.png" id="89_06bsl"]
+[ext_resource type="Texture2D" uid="uid://dqeidbbjg0184" path="res://sprites/enemies/tomb_lord/tomb_lord_disp/tomb_lord_disp_1.png" id="90_d260r"]
+[ext_resource type="Texture2D" uid="uid://cfn6uhgicjhep" path="res://sprites/enemies/tomb_lord/tomb_lord_disp/tomb_lord_disp_2.png" id="91_qrxp2"]
+[ext_resource type="Texture2D" uid="uid://bmtilvrimdk50" path="res://sprites/enemies/tomb_lord/tomb_lord_disp/tomb_lord_disp_3.png" id="92_ri7ku"]
+[ext_resource type="Texture2D" uid="uid://btc8qlgyf1bua" path="res://sprites/enemies/ufo/ufo_0.png" id="93_gmu16"]
+[ext_resource type="Texture2D" uid="uid://bsjtpndoo5v" path="res://sprites/enemies/ufo/ufo_1.png" id="94_x5qfa"]
+[ext_resource type="Texture2D" uid="uid://d08xabh261pkv" path="res://sprites/enemies/ufo/ufo_2.png" id="95_6neha"]
+[ext_resource type="Texture2D" uid="uid://hlhwt04diubm" path="res://sprites/enemies/ufo/ufo_3.png" id="96_h1134"]
+[ext_resource type="Texture2D" uid="uid://vnjfwokprutl" path="res://sprites/enemies/ufo/ufo_4.png" id="97_0rhmo"]
+[ext_resource type="Texture2D" uid="uid://i2gvg1avof11" path="res://sprites/enemies/ufo/ufo_5.png" id="98_e37ec"]
+[ext_resource type="Texture2D" uid="uid://bvcw5a5s47gqh" path="res://sprites/enemies/ufo/ufo_6.png" id="99_nuv2i"]
+[ext_resource type="Texture2D" uid="uid://c5fxjnkg867fc" path="res://sprites/enemies/ufo/ufo_7.png" id="100_xrbp4"]
+[ext_resource type="Texture2D" uid="uid://bth33icab4gf6" path="res://sprites/enemies/vampire/vampire_left/vampire_left_0.png" id="101_pi1m5"]
+[ext_resource type="Texture2D" uid="uid://demhp88032f16" path="res://sprites/enemies/yeti_king/yeti_king_disp/yeti_king_disp_0.png" id="102_ags3c"]
+[ext_resource type="Texture2D" uid="uid://cc80ffrvkibcp" path="res://sprites/enemies/yeti/yeti_left/yeti_left_0.png" id="103_f2ia5"]
+[ext_resource type="Texture2D" uid="uid://uaohrc5gitit" path="res://sprites/enemies/zombie_left/zombie_left_0.png" id="104_44kl5"]
+[ext_resource type="Texture2D" uid="uid://b2c8l6iu1r5e7" path="res://sprites/enemies/zombie_left/zombie_left_1.png" id="105_bs3ax"]
+[ext_resource type="Texture2D" uid="uid://dwfxg3var4sfk" path="res://sprites/enemies/zombie_left/zombie_left_2.png" id="106_jmxl2"]
+[ext_resource type="Texture2D" uid="uid://bgx46q74vnh1c" path="res://sprites/enemies/zombie_left/zombie_left_3.png" id="107_q2aed"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="108_wsgd5"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="109_ponw7"]
+[ext_resource type="Resource" uid="uid://v6h6km8il7f3" path="res://resources/sprite_info/bat_left.tres" id="110_igxr8"]
+[ext_resource type="Resource" uid="uid://8uk8hau31i2" path="res://resources/sprite_info/gold_chunk.tres" id="111_v1byf"]
+[ext_resource type="Resource" uid="uid://du371wv51xmhy" path="res://resources/sprite_info/emerald.tres" id="112_fw05l"]
+[ext_resource type="Resource" uid="uid://xy600xuiysjd" path="res://resources/sprite_info/sapphire.tres" id="113_uwwb0"]
+[ext_resource type="Resource" uid="uid://cgox4rimlm5s" path="res://resources/sprite_info/ruby.tres" id="114_1421n"]
+[ext_resource type="Resource" uid="uid://dxgt20elasmfb" path="res://resources/sprite_info/gold_nugget.tres" id="115_sbjox"]
+[ext_resource type="Resource" uid="uid://bq3hnlia0uhk4" path="res://resources/sprite_info/gold_bar_draw.tres" id="116_irjab"]
+[ext_resource type="Resource" uid="uid://ckse0wi0sgwd2" path="res://resources/sprite_info/gold_bars_draw.tres" id="117_qae67"]
+[ext_resource type="Resource" uid="uid://btdk5hp6gcosw" path="res://resources/sprite_info/emerald_big.tres" id="118_5h4pr"]
+[ext_resource type="Resource" uid="uid://bgj7u4j2ts8iv" path="res://resources/sprite_info/sapphire_big.tres" id="119_et6pc"]
+[ext_resource type="Resource" uid="uid://d3oc5t8ti6ops" path="res://resources/sprite_info/ruby_big.tres" id="120_thvbr"]
+[ext_resource type="Resource" uid="uid://dqm4fvand2cmy" path="res://resources/sprite_info/diamond.tres" id="121_3x515"]
+[ext_resource type="Resource" uid="uid://6ug0fs2erk02" path="res://resources/sprite_info/stand_left.tres" id="122_38rix"]
+[ext_resource type="Resource" uid="uid://c6v7wpjamc22c" path="res://resources/sprite_info/damsel_left.tres" id="123_10sk6"]
+[ext_resource type="Resource" uid="uid://brdjf2tgqihsj" path="res://resources/sprite_info/scarab_disp.tres" id="124_4uegr"]
+[ext_resource type="Resource" uid="uid://cm4ldbjp5w7fc" path="res://resources/sprite_info/gold_idol_ico.tres" id="125_ubbxk"]
+[ext_resource type="Resource" uid="uid://2dtbxdu4f240" path="res://resources/sprite_info/crystal_skull_ico.tres" id="126_keaur"]
+[ext_resource type="Resource" uid="uid://6ai36y5lyyyv" path="res://resources/sprite_info/snake_left.tres" id="127_qbllv"]
+[ext_resource type="Resource" uid="uid://b0umig22f42o2" path="res://resources/sprite_info/spider.tres" id="128_kkhi6"]
+[ext_resource type="Resource" uid="uid://bxlxlgls6n4p3" path="res://resources/sprite_info/dead_fish_left_ico.tres" id="129_ruu6u"]
+[ext_resource type="Resource" uid="uid://blkukjtp21plt" path="res://resources/sprite_info/piranha_left_ico.tres" id="130_4u1g4"]
+[ext_resource type="Resource" uid="uid://cyikcs04trljl" path="res://resources/sprite_info/skeleton_left.tres" id="131_6urhw"]
+[ext_resource type="Resource" uid="uid://cmkuehuj8ycja" path="res://resources/sprite_info/zombie_left.tres" id="132_thak5"]
+[ext_resource type="Resource" uid="uid://5lcyv2123nk0" path="res://resources/sprite_info/vampire_left.tres" id="133_3bbu5"]
+[ext_resource type="Resource" uid="uid://8fusdra5hugc" path="res://resources/sprite_info/frog_left.tres" id="134_1rlpt"]
+[ext_resource type="Resource" uid="uid://xo2n56yviipb" path="res://resources/sprite_info/fire_frog_left.tres" id="135_3kqy4"]
+[ext_resource type="Resource" uid="uid://dk346i6ljqing" path="res://resources/sprite_info/monkey_left.tres" id="136_5v2b6"]
+[ext_resource type="Resource" uid="uid://br38jvceexttv" path="res://resources/sprite_info/man_trap_left.tres" id="137_dye3h"]
+[ext_resource type="Resource" uid="uid://bvo42qg2yqkhq" path="res://resources/sprite_info/yeti_left.tres" id="138_jdw5v"]
+[ext_resource type="Resource" uid="uid://byxaoqaq33xdp" path="res://resources/sprite_info/ufo.tres" id="139_hblue"]
+[ext_resource type="Resource" uid="uid://bg60m4sa7r7k0" path="res://resources/sprite_info/alien.tres" id="140_ur2cr"]
+[ext_resource type="Resource" uid="uid://dcvxc8ba2dqb" path="res://resources/sprite_info/alien_boss_disp.tres" id="141_2maah"]
+[ext_resource type="Resource" uid="uid://du2iyr7b2fwg" path="res://resources/sprite_info/caveman_left.tres" id="142_rd4hb"]
+[ext_resource type="Resource" uid="uid://cbwn6qjnjvg2e" path="res://resources/sprite_info/hawk_left.tres" id="143_tsnn1"]
+[ext_resource type="Resource" uid="uid://dq61j75vawhq0" path="res://resources/sprite_info/giant_spider_disp.tres" id="144_1owq2"]
+[ext_resource type="Resource" uid="uid://cm8617t3cea3x" path="res://resources/sprite_info/mega_mouth.tres" id="145_3gfgu"]
+[ext_resource type="Resource" uid="uid://cedabu7p53dr0" path="res://resources/sprite_info/yeti_king_disp.tres" id="146_hmfaq"]
+[ext_resource type="Resource" uid="uid://bn7pholvjrh8v" path="res://resources/sprite_info/tomb_lord_disp.tres" id="147_l5byw"]
+[ext_resource type="Resource" uid="uid://bm3j3h46yi63q" path="res://resources/sprite_info/stand_left_ico.tres" id="148_mjpjr"]
+[ext_resource type="Resource" uid="uid://cchwi570xjcx0" path="res://resources/sprite_info/damsel_left_ico.tres" id="149_i8x5v"]
+[ext_resource type="Resource" uid="uid://dh0hu4pwbt84g" path="res://resources/sprite_info/shop_left_ico.tres" id="150_so8kv"]
+[ext_resource type="Resource" uid="uid://du18jpo1ohqbj" path="res://resources/sprite_info/spears_right.tres" id="151_bo11q"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_igxr8"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_bcice")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b8p6p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5ri4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_6ra1x")
+}],
+"loop": true,
+"name": &"alien",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_rv7pu")
+}],
+"loop": true,
+"name": &"alien_boss_disp",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_5t0n2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_pran7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_8e6d2")
+}],
+"loop": true,
+"name": &"bat_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_qp8w7")
+}],
+"loop": true,
+"name": &"caveman_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_du5tq")
+}],
+"loop": true,
+"name": &"crystal_skull_ico",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_nrelh")
+}],
+"loop": true,
+"name": &"damsel_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_j4ter")
+}],
+"loop": true,
+"name": &"damsel_left_ico",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_csn3s")
+}],
+"loop": true,
+"name": &"dead_fish_left_ico",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_uvydy")
+}],
+"loop": true,
+"name": &"diamond",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_ulrhj")
+}],
+"loop": true,
+"name": &"emerald",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_fmt1s")
+}],
+"loop": true,
+"name": &"emerald_big",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_o6nw2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_285nb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_wvdg4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_h6jri")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_dhu0c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_63hg3")
+}],
+"loop": true,
+"name": &"fire_frog_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_r2yvl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_6v2tc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_wmj7a")
+}],
+"loop": true,
+"name": &"frog_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_xefcy")
+}],
+"loop": true,
+"name": &"giant_spider_disp",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_q4bci")
+}],
+"loop": true,
+"name": &"gold_bar_draw",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("30_0nbts")
+}],
+"loop": true,
+"name": &"gold_bars_draw",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("31_842um")
+}],
+"loop": true,
+"name": &"gold_chunk",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("32_ms7dh")
+}],
+"loop": true,
+"name": &"gold_idol_ico",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("33_0cps1")
+}],
+"loop": true,
+"name": &"gold_nugget",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("34_gqlef")
+}],
+"loop": true,
+"name": &"hawk_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("35_3onro")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_4my5j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_r8x1c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_n2jle")
+}],
+"loop": true,
+"name": &"man_trap_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("39_ml0hf")
+}],
+"loop": true,
+"name": &"mega_mouth",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("40_1g13d")
+}],
+"loop": true,
+"name": &"monkey_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("41_puecl")
+}],
+"loop": true,
+"name": &"piranha_left_ico",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_f7q21")
+}],
+"loop": true,
+"name": &"ruby",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("43_gbjuc")
+}],
+"loop": true,
+"name": &"ruby_big",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("44_igxr8")
+}],
+"loop": true,
+"name": &"sapphire",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("45_v1byf")
+}],
+"loop": true,
+"name": &"sapphire_big",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_fw05l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_uwwb0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_1421n")
+}],
+"loop": true,
+"name": &"scarab_disp",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("49_sbjox")
+}],
+"loop": true,
+"name": &"shop_left_ico",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("50_irjab")
+}],
+"loop": true,
+"name": &"skeleton_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("51_qae67")
+}],
+"loop": true,
+"name": &"snake_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("52_5h4pr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_et6pc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_4u1g4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_2maah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_tsnn1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_1owq2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_3gfgu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_hmfaq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_l5byw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_mjpjr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_thvbr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_3x515")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_38rix")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_10sk6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_4uegr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_ubbxk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_keaur")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_qbllv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_kkhi6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_ruu6u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_6urhw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_thak5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_3bbu5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_1rlpt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_3kqy4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_5v2b6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_dye3h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_jdw5v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_hblue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_ur2cr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_rd4hb")
+}],
+"loop": true,
+"name": &"spears_right",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("83_i8x5v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_so8kv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_bo11q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_cm5nr")
+}],
+"loop": true,
+"name": &"spider",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("87_78118")
+}],
+"loop": true,
+"name": &"stand_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("88_tkaht")
+}],
+"loop": true,
+"name": &"stand_left_ico",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("89_06bsl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_d260r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_qrxp2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_ri7ku")
+}],
+"loop": true,
+"name": &"tomb_lord_disp",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("93_gmu16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_x5qfa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_6neha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_h1134")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_0rhmo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_e37ec")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_nuv2i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_xrbp4")
+}],
+"loop": true,
+"name": &"ufo",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("101_pi1m5")
+}],
+"loop": true,
+"name": &"vampire_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("102_ags3c")
+}],
+"loop": true,
+"name": &"yeti_king_disp",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("103_f2ia5")
+}],
+"loop": true,
+"name": &"yeti_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("104_44kl5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_bs3ax")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_jmxl2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_q2aed")
+}],
+"loop": true,
+"name": &"zombie_left",
+"speed": 30.0
+}]
+
+[node name="Sprite" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_fx3ib")
+animated_sprite_node = NodePath("Sprite")
+object_name = "sprite"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_wsgd5")]
+visible = false
+sprite_frames = SubResource("SpriteFrames_igxr8")
+centered = false
+script = ExtResource("108_wsgd5")
+sprite_info = Dictionary[StringName, ExtResource("109_ponw7")]({
+&"alien": ExtResource("140_ur2cr"),
+&"alien_boss_disp": ExtResource("141_2maah"),
+&"bat_left": ExtResource("110_igxr8"),
+&"caveman_left": ExtResource("142_rd4hb"),
+&"crystal_skull_ico": ExtResource("126_keaur"),
+&"damsel_left": ExtResource("123_10sk6"),
+&"damsel_left_ico": ExtResource("149_i8x5v"),
+&"dead_fish_left_ico": ExtResource("129_ruu6u"),
+&"diamond": ExtResource("121_3x515"),
+&"emerald": ExtResource("112_fw05l"),
+&"emerald_big": ExtResource("118_5h4pr"),
+&"fire_frog_left": ExtResource("135_3kqy4"),
+&"frog_left": ExtResource("134_1rlpt"),
+&"giant_spider_disp": ExtResource("144_1owq2"),
+&"gold_bar_draw": ExtResource("116_irjab"),
+&"gold_bars_draw": ExtResource("117_qae67"),
+&"gold_chunk": ExtResource("111_v1byf"),
+&"gold_idol_ico": ExtResource("125_ubbxk"),
+&"gold_nugget": ExtResource("115_sbjox"),
+&"hawk_left": ExtResource("143_tsnn1"),
+&"man_trap_left": ExtResource("137_dye3h"),
+&"mega_mouth": ExtResource("145_3gfgu"),
+&"monkey_left": ExtResource("136_5v2b6"),
+&"piranha_left_ico": ExtResource("130_4u1g4"),
+&"ruby": ExtResource("114_1421n"),
+&"ruby_big": ExtResource("120_thvbr"),
+&"sapphire": ExtResource("113_uwwb0"),
+&"sapphire_big": ExtResource("119_et6pc"),
+&"scarab_disp": ExtResource("124_4uegr"),
+&"shop_left_ico": ExtResource("150_so8kv"),
+&"skeleton_left": ExtResource("131_6urhw"),
+&"snake_left": ExtResource("127_qbllv"),
+&"spears_right": ExtResource("151_bo11q"),
+&"spider": ExtResource("128_kkhi6"),
+&"stand_left": ExtResource("122_38rix"),
+&"stand_left_ico": ExtResource("148_mjpjr"),
+&"tomb_lord_disp": ExtResource("147_l5byw"),
+&"ufo": ExtResource("139_hblue"),
+&"vampire_left": ExtResource("133_3bbu5"),
+&"yeti_king_disp": ExtResource("146_hmfaq"),
+&"yeti_left": ExtResource("138_jdw5v"),
+&"zombie_left": ExtResource("132_thak5")
+})

@@ -1,0 +1,40 @@
+[gd_scene load_steps=9 format=3 uid="uid://doyusak5y2nih"]
+
+[ext_resource type="Script" uid="uid://bbog20to8dxk1" path="res://objects/effects/rubble_dark_small/rubble_dark_small.gd" id="1_r4wlk"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_2yc4t"]
+[ext_resource type="Texture2D" uid="uid://budygf7n5ybs6" path="res://sprites/effects/rubble_dark_small/rubble_dark_small_0.png" id="3_io7ci"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_fw5j2"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_c5gci"]
+[ext_resource type="Resource" uid="uid://bv701il67et63" path="res://resources/sprite_info/rubble_dark_small.tres" id="6_fw5j2"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="6_io7ci"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fw5j2"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_io7ci")
+}],
+"loop": true,
+"name": &"rubble_dark_small",
+"speed": 30.0
+}]
+
+[node name="RubbleDarkSmall" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_r4wlk")
+animated_sprite_node = NodePath("Sprite")
+object_name = "rubble_dark_small"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_2yc4t")]
+sprite_frames = SubResource("SpriteFrames_fw5j2")
+autoplay = "rubble_dark_small"
+centered = false
+offset = Vector2(-4, -4)
+script = ExtResource("4_fw5j2")
+sprite_info = Dictionary[StringName, ExtResource("5_c5gci")]({
+&"rubble_dark_small": ExtResource("6_fw5j2")
+})
+default_animation = &"rubble_dark_small"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("6_io7ci")]

@@ -1,0 +1,35 @@
+[gd_scene load_steps=8 format=3 uid="uid://cjermd7q563cp"]
+
+[ext_resource type="Script" uid="uid://bo8helg15evph" path="res://objects/other/cave_up/cave_up.gd" id="1_eeqvg"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_jymbw"]
+[ext_resource type="Texture2D" uid="uid://cbiru5kajsefr" path="res://sprites/blocks/mines/cave_up/cave_up_0.png" id="3_4bla1"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_w53b2"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_2jtac"]
+[ext_resource type="Resource" uid="uid://yq3q4vsvsuky" path="res://resources/sprite_info/cave_up.tres" id="6_4bla1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4bla1"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_4bla1")
+}],
+"loop": true,
+"name": &"cave_up",
+"speed": 30.0
+}]
+
+[node name="CaveUp" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+script = ExtResource("1_eeqvg")
+animated_sprite_node = NodePath("Sprite")
+object_name = "cave_up"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_jymbw")]
+sprite_frames = SubResource("SpriteFrames_4bla1")
+autoplay = "cave_up"
+centered = false
+script = ExtResource("4_w53b2")
+sprite_info = Dictionary[StringName, ExtResource("5_2jtac")]({
+&"cave_up": ExtResource("6_4bla1")
+})
+default_animation = &"cave_up"

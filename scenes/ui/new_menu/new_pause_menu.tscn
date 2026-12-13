@@ -1,0 +1,989 @@
+[gd_scene load_steps=16 format=3 uid="uid://dc1rbppknrh43"]
+
+[ext_resource type="Theme" uid="uid://slghfexedlyr" path="res://scenes/small_font.tres" id="1_76hnl"]
+[ext_resource type="Script" uid="uid://bp6wa67jxvj3j" path="res://scenes/ui/new_menu/new_pause_menu.gd" id="2_6ujsf"]
+[ext_resource type="FontFile" uid="uid://cjfa4ea02s5yi" path="res://fonts/main_font.png" id="2_dnbp1"]
+[ext_resource type="PackedScene" uid="uid://daqeilnqmceiy" path="res://scenes/ui/new_menu/menu_button.tscn" id="5_04n3j"]
+[ext_resource type="Texture2D" uid="uid://bj5ooio37b4ga" path="res://sprites/hud/hint_point/hint_point_0.png" id="5_x8h66"]
+[ext_resource type="Texture2D" uid="uid://cuedlacpy4xs6" path="res://sprites/hud/hint_point/hint_point_1.png" id="6_04n3j"]
+[ext_resource type="Script" uid="uid://digupl0ub7tsy" path="res://scenes/ui/new_menu/menu_screen.gd" id="6_urnj6"]
+[ext_resource type="Script" uid="uid://b1jbhwltybge8" path="res://scenes/ui/new_menu/input_option_selection.gd" id="7_7dyxn"]
+[ext_resource type="Texture2D" uid="uid://27iehp7itde1" path="res://sprites/hud/hint_point/hint_point_2.png" id="7_msgju"]
+[ext_resource type="PackedScene" uid="uid://bi0dx7uriyhe" path="res://scenes/ui/new_menu/option_selection.tscn" id="7_uucu8"]
+[ext_resource type="Texture2D" uid="uid://call5h120c212" path="res://sprites/hud/hint_point/hint_point_3.png" id="8_yhfdk"]
+[ext_resource type="Texture2D" uid="uid://dfixltbhwga22" path="res://sprites/hud/hint_point/hint_point_4.png" id="9_urnj6"]
+[ext_resource type="Texture2D" uid="uid://fdkxqlfxq8yk" path="res://sprites/items/saleable/compass_small_left/compass_small_left_0.png" id="11_yhfdk"]
+[ext_resource type="Texture2D" uid="uid://qk2gaywr0elr" path="res://sprites/items/saleable/compass_small_right/compass_small_right_0.png" id="12_urnj6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uucu8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_x8h66")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_04n3j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_msgju")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_yhfdk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_urnj6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]
+
+[node name="NewPauseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_76hnl")
+script = ExtResource("2_6ujsf")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.90000004)
+
+[node name="PauseScreen" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_urnj6")
+focus_to_grab = NodePath("MarginContainer2/VBoxContainer/ResumeGame")
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseScreen"]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PauseScreen/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseScreen/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Money" type="Label" parent="PauseScreen/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "$5000"
+
+[node name="Kills" type="Label" parent="PauseScreen/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "KILLS: 25"
+
+[node name="Saves" type="Label" parent="PauseScreen/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "SAVES: 11"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PauseScreen/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Level" type="Label" parent="PauseScreen/MarginContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "LEVEL 1"
+
+[node name="Depth" type="Label" parent="PauseScreen/MarginContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "16.32 FEET"
+
+[node name="Time" type="Label" parent="PauseScreen/MarginContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "0:00 / 0:00"
+
+[node name="MarginContainer2" type="MarginContainer" parent="PauseScreen"]
+layout_mode = 2
+theme_override_constants/margin_top = 55
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseScreen/MarginContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Paused" type="Label" parent="PauseScreen/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_dnbp1")
+text = "PAUSED"
+
+[node name="ResumeGame" parent="PauseScreen/MarginContainer2/VBoxContainer" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = null
+text = "RESUME GAME"
+signal_to_emit = &"game_unpaused"
+
+[node name="EndAdventure" parent="PauseScreen/MarginContainer2/VBoxContainer" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = null
+text = "END ADVENTURE"
+signal_to_emit = &"end_adventure"
+
+[node name="GameModes" parent="PauseScreen/MarginContainer2/VBoxContainer" instance=ExtResource("5_04n3j")]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme = null
+text = "GAME MODES"
+next_menu_to_show = NodePath("../../../../GameModes")
+menu_to_hide = NodePath("../../..")
+
+[node name="Options" parent="PauseScreen/MarginContainer2/VBoxContainer" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = null
+text = "OPTIONS"
+next_menu_to_show = NodePath("../../../../Settings")
+menu_to_hide = NodePath("../../..")
+
+[node name="ExitGame" parent="PauseScreen/MarginContainer2/VBoxContainer" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = null
+text = "EXIT GAME"
+
+[node name="Settings" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -32.0
+offset_right = 64.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_urnj6")
+focus_to_grab = NodePath("Graphics")
+
+[node name="Options" type="Label" parent="Settings"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_dnbp1")
+text = "OPTIONS"
+
+[node name="Graphics" parent="Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "GRAPHICS"
+next_menu_to_show = NodePath("../../Graphics")
+menu_to_hide = NodePath("..")
+
+[node name="Audio" parent="Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "AUDIO"
+next_menu_to_show = NodePath("../../Audio")
+menu_to_hide = NodePath("..")
+
+[node name="Controls" parent="Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "CONTROLLER CONFIG"
+next_menu_to_show = NodePath("../../ControllerConfig")
+menu_to_hide = NodePath("..")
+
+[node name="Keyboard" parent="Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "KEYBOARD CONFIG"
+next_menu_to_show = NodePath("../../KeyboardConfig")
+menu_to_hide = NodePath("..")
+
+[node name="Gameplay" parent="Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "GAMEPLAY"
+next_menu_to_show = NodePath("../../Gameplay")
+menu_to_hide = NodePath("..")
+
+[node name="Graphics" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -26.0
+offset_right = 128.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_76hnl")
+script = ExtResource("6_urnj6")
+focus_to_grab = NodePath("HBoxContainer/Selections/DisplayMode")
+
+[node name="Label" type="Label" parent="Graphics"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_dnbp1")
+text = "GRAPHICS"
+
+[node name="MarginContainer" type="MarginContainer" parent="Graphics"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Graphics"]
+layout_mode = 2
+
+[node name="Settings" type="VBoxContainer" parent="Graphics/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DisplayMode" type="Label" parent="Graphics/HBoxContainer/Settings"]
+layout_mode = 2
+text = "DISPLAY MODE"
+
+[node name="FrameRate" type="Label" parent="Graphics/HBoxContainer/Settings"]
+layout_mode = 2
+text = "FRAME RATE"
+
+[node name="WindowScale" type="Label" parent="Graphics/HBoxContainer/Settings"]
+layout_mode = 2
+text = "WINDOW SCALE"
+
+[node name="Vsync" type="Label" parent="Graphics/HBoxContainer/Settings"]
+layout_mode = 2
+text = "V-SYNC"
+
+[node name="ShowFPS" type="Label" parent="Graphics/HBoxContainer/Settings"]
+layout_mode = 2
+text = "SHOW FPS"
+
+[node name="ForceIntegerScaling" type="Label" parent="Graphics/HBoxContainer/Settings"]
+layout_mode = 2
+text = "FORCE INT SCALE"
+
+[node name="Selections" type="VBoxContainer" parent="Graphics/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DisplayMode" parent="Graphics/HBoxContainer/Selections" instance=ExtResource("7_uucu8")]
+layout_mode = 2
+text = "FULLSCREEN"
+setting_to_update = &"fullscreen"
+description = NodePath("../../Settings/DisplayMode")
+options = PackedStringArray("WINDOWED", "FULLSCREEN")
+values = [false, true]
+
+[node name="FrameRate" parent="Graphics/HBoxContainer/Selections" instance=ExtResource("7_uucu8")]
+layout_mode = 2
+text = "60"
+setting_to_update = &"frame_rate"
+description = NodePath("../../Settings/FrameRate")
+options = PackedStringArray("30", "60", "120", "144", "UNCAPPED")
+values = [30, 60, 120, 144, 0]
+
+[node name="WindowScale" parent="Graphics/HBoxContainer/Selections" instance=ExtResource("7_uucu8")]
+layout_mode = 2
+text = "5"
+setting_to_update = &"window_scale"
+description = NodePath("../../Settings/WindowScale")
+options = PackedStringArray("1", "2", "3", "4", "5")
+values = [1, 2, 3, 4, 5]
+
+[node name="Vsync" parent="Graphics/HBoxContainer/Selections" instance=ExtResource("7_uucu8")]
+layout_mode = 2
+text = "OFF"
+setting_to_update = &"vsync"
+description = NodePath("../../Settings/Vsync")
+options = PackedStringArray("OFF", "ON")
+values = [false, true]
+
+[node name="ShowFPS" parent="Graphics/HBoxContainer/Selections" instance=ExtResource("7_uucu8")]
+layout_mode = 2
+text = "OFF"
+setting_to_update = &"show_fps"
+description = NodePath("../../Settings/ShowFPS")
+options = PackedStringArray("OFF", "ON")
+values = [false, true]
+
+[node name="ForceIntegerScaling" parent="Graphics/HBoxContainer/Selections" instance=ExtResource("7_uucu8")]
+layout_mode = 2
+text = "OFF"
+setting_to_update = &"force_integer_scaling"
+description = NodePath("../../Settings/ForceIntegerScaling")
+options = PackedStringArray("OFF", "ON")
+values = [false, true]
+
+[node name="Audio" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -26.0
+offset_right = 128.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_76hnl")
+script = ExtResource("6_urnj6")
+focus_to_grab = NodePath("HBoxContainer/Selections/SFXVolume")
+
+[node name="Label" type="Label" parent="Audio"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_dnbp1")
+text = "AUDIO"
+
+[node name="MarginContainer" type="MarginContainer" parent="Audio"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Audio"]
+layout_mode = 2
+
+[node name="Settings" type="VBoxContainer" parent="Audio/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SFXVolume" type="Label" parent="Audio/HBoxContainer/Settings"]
+layout_mode = 2
+text = "SFX VOLUME"
+
+[node name="MusicVolume" type="Label" parent="Audio/HBoxContainer/Settings"]
+layout_mode = 2
+text = "MUSIC VOLUME"
+
+[node name="MasterVolume" type="Label" parent="Audio/HBoxContainer/Settings"]
+layout_mode = 2
+text = "MASTER VOLUME"
+
+[node name="Selections" type="VBoxContainer" parent="Audio/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SFXVolume" parent="Audio/HBoxContainer/Selections" instance=ExtResource("7_uucu8")]
+layout_mode = 2
+text = "5"
+setting_to_update = &"sfx_volume"
+description = NodePath("../../Settings/SFXVolume")
+options = PackedStringArray("0", "1", "2", "3", "4", "5")
+values = [0, 1, 2, 3, 4, 5]
+
+[node name="MusicVolume" parent="Audio/HBoxContainer/Selections" instance=ExtResource("7_uucu8")]
+layout_mode = 2
+text = "5"
+setting_to_update = &"music_volume"
+description = NodePath("../../Settings/MusicVolume")
+options = PackedStringArray("0", "1", "2", "3", "4", "5")
+values = [0, 1, 2, 3, 4, 5]
+
+[node name="MasterVolume" parent="Audio/HBoxContainer/Selections" instance=ExtResource("7_uucu8")]
+layout_mode = 2
+text = "5"
+setting_to_update = &"master_volume"
+description = NodePath("../../Settings/MasterVolume")
+options = PackedStringArray("0", "1", "2", "3", "4", "5")
+values = [0, 1, 2, 3, 4, 5]
+
+[node name="ControllerConfig" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -136.0
+offset_top = -80.0
+offset_right = 136.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_76hnl")
+script = ExtResource("6_urnj6")
+focus_to_grab = NodePath("MarginContainer/HBoxContainer/Settings/Attack")
+
+[node name="Label" type="Label" parent="ControllerConfig"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_dnbp1")
+text = "CONTROLLER CONFIG"
+
+[node name="MarginContainer" type="MarginContainer" parent="ControllerConfig"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ControllerConfig/MarginContainer"]
+layout_mode = 2
+
+[node name="Settings" type="VBoxContainer" parent="ControllerConfig/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="Attack" parent="ControllerConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "ATTACK"
+alignment = 0
+input_option = NodePath("../../Selections/Attack")
+
+[node name="Run" parent="ControllerConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "RUN"
+alignment = 0
+input_option = NodePath("../../Selections/Run")
+
+[node name="Jump" parent="ControllerConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "JUMP"
+alignment = 0
+input_option = NodePath("../../Selections/Jump")
+
+[node name="Bomb" parent="ControllerConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "BOMB"
+alignment = 0
+input_option = NodePath("../../Selections/Bomb")
+
+[node name="Rope" parent="ControllerConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "ROPE"
+alignment = 0
+input_option = NodePath("../../Selections/Rope")
+
+[node name="Pay" parent="ControllerConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "PAY"
+alignment = 0
+input_option = NodePath("../../Selections/Pay")
+
+[node name="CycleBombRope" parent="ControllerConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "CYCLE BOMB/ROPE"
+alignment = 0
+input_option = NodePath("../../Selections/CycleBombRope")
+
+[node name="EnterDoor" parent="ControllerConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "ENTER DOOR"
+alignment = 0
+input_option = NodePath("../../Selections/EnterDoor")
+
+[node name="Left" parent="ControllerConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "LEFT"
+alignment = 0
+input_option = NodePath("../../Selections/Left")
+
+[node name="Right" parent="ControllerConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "RIGHT"
+alignment = 0
+input_option = NodePath("../../Selections/Right")
+
+[node name="Up" parent="ControllerConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "UP"
+alignment = 0
+input_option = NodePath("../../Selections/Up")
+
+[node name="Down" parent="ControllerConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "DOWN"
+alignment = 0
+input_option = NodePath("../../Selections/Down")
+
+[node name="Pause" parent="ControllerConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "PAUSE"
+alignment = 0
+input_option = NodePath("../../Selections/Pause")
+
+[node name="Selections" type="VBoxContainer" parent="ControllerConfig/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Attack" type="Label" parent="ControllerConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"attack"
+
+[node name="Run" type="Label" parent="ControllerConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"run"
+
+[node name="Jump" type="Label" parent="ControllerConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"jump"
+
+[node name="Bomb" type="Label" parent="ControllerConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"bomb"
+
+[node name="Rope" type="Label" parent="ControllerConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"rope"
+
+[node name="Pay" type="Label" parent="ControllerConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"pay"
+
+[node name="CycleBombRope" type="Label" parent="ControllerConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"item"
+
+[node name="EnterDoor" type="Label" parent="ControllerConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"enter_door"
+double_binding_exception = true
+
+[node name="Left" type="Label" parent="ControllerConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"left"
+
+[node name="Right" type="Label" parent="ControllerConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"right"
+
+[node name="Up" type="Label" parent="ControllerConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"up"
+
+[node name="Down" type="Label" parent="ControllerConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"down"
+
+[node name="Pause" type="Label" parent="ControllerConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"start"
+
+[node name="KeyboardConfig" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -136.0
+offset_top = -80.0
+offset_right = 136.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_76hnl")
+script = ExtResource("6_urnj6")
+focus_to_grab = NodePath("MarginContainer/HBoxContainer/Settings/Attack")
+
+[node name="Label" type="Label" parent="KeyboardConfig"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_dnbp1")
+text = "KEYBOARD CONFIG"
+
+[node name="MarginContainer" type="MarginContainer" parent="KeyboardConfig"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="KeyboardConfig/MarginContainer"]
+layout_mode = 2
+
+[node name="Settings" type="VBoxContainer" parent="KeyboardConfig/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="Attack" parent="KeyboardConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "ATTACK"
+alignment = 0
+input_option = NodePath("../../Selections/Attack")
+
+[node name="Run" parent="KeyboardConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "RUN"
+alignment = 0
+input_option = NodePath("../../Selections/Run")
+
+[node name="Jump" parent="KeyboardConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "JUMP"
+alignment = 0
+input_option = NodePath("../../Selections/Jump")
+
+[node name="Bomb" parent="KeyboardConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "BOMB"
+alignment = 0
+input_option = NodePath("../../Selections/Bomb")
+
+[node name="Rope" parent="KeyboardConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "ROPE"
+alignment = 0
+input_option = NodePath("../../Selections/Rope")
+
+[node name="Pay" parent="KeyboardConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "PAY"
+alignment = 0
+input_option = NodePath("../../Selections/Pay")
+
+[node name="CycleBombRope" parent="KeyboardConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "CYCLE BOMB/ROPE"
+alignment = 0
+input_option = NodePath("../../Selections/CycleBombRope")
+
+[node name="EnterDoor" parent="KeyboardConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "ENTER DOOR"
+alignment = 0
+input_option = NodePath("../../Selections/EnterDoor")
+
+[node name="Left" parent="KeyboardConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "LEFT"
+alignment = 0
+input_option = NodePath("../../Selections/Left")
+
+[node name="Right" parent="KeyboardConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "RIGHT"
+alignment = 0
+input_option = NodePath("../../Selections/Right")
+
+[node name="Up" parent="KeyboardConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "UP"
+alignment = 0
+input_option = NodePath("../../Selections/Up")
+
+[node name="Down" parent="KeyboardConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "DOWN"
+alignment = 0
+input_option = NodePath("../../Selections/Down")
+
+[node name="Pause" parent="KeyboardConfig/MarginContainer/HBoxContainer/Settings" instance=ExtResource("5_04n3j")]
+layout_mode = 2
+text = "PAUSE"
+alignment = 0
+input_option = NodePath("../../Selections/Pause")
+
+[node name="Selections" type="VBoxContainer" parent="KeyboardConfig/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Attack" type="Label" parent="KeyboardConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"attack"
+input_type = 1
+
+[node name="Run" type="Label" parent="KeyboardConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"run"
+input_type = 1
+
+[node name="Jump" type="Label" parent="KeyboardConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"jump"
+input_type = 1
+
+[node name="Bomb" type="Label" parent="KeyboardConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"bomb"
+input_type = 1
+
+[node name="Rope" type="Label" parent="KeyboardConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"rope"
+input_type = 1
+
+[node name="Pay" type="Label" parent="KeyboardConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"pay"
+input_type = 1
+
+[node name="CycleBombRope" type="Label" parent="KeyboardConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"item"
+input_type = 1
+
+[node name="EnterDoor" type="Label" parent="KeyboardConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"enter_door"
+double_binding_exception = true
+input_type = 1
+
+[node name="Left" type="Label" parent="KeyboardConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"left"
+input_type = 1
+
+[node name="Right" type="Label" parent="KeyboardConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"right"
+input_type = 1
+
+[node name="Up" type="Label" parent="KeyboardConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"up"
+input_type = 1
+
+[node name="Down" type="Label" parent="KeyboardConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"down"
+input_type = 1
+
+[node name="Pause" type="Label" parent="KeyboardConfig/MarginContainer/HBoxContainer/Selections"]
+layout_mode = 2
+text = "A"
+horizontal_alignment = 2
+script = ExtResource("7_7dyxn")
+action_name = &"start"
+input_type = 1
+
+[node name="Gameplay" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -28.0
+offset_right = 128.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_76hnl")
+script = ExtResource("6_urnj6")
+focus_to_grab = NodePath("HBoxContainer/Selections/Rumble")
+
+[node name="Label" type="Label" parent="Gameplay"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_dnbp1")
+text = "GAMEPLAY"
+
+[node name="MarginContainer" type="MarginContainer" parent="Gameplay"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Gameplay"]
+layout_mode = 2
+
+[node name="Settings" type="VBoxContainer" parent="Gameplay/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Rumble" type="Label" parent="Gameplay/HBoxContainer/Settings"]
+layout_mode = 2
+text = "RUMBLE"
+
+[node name="ScreenShake" type="Label" parent="Gameplay/HBoxContainer/Settings"]
+layout_mode = 2
+text = "SCREEN SHAKE"
+
+[node name="AutoRun" type="Label" parent="Gameplay/HBoxContainer/Settings"]
+layout_mode = 2
+text = "RUN BY DEFAULT"
+
+[node name="Selections" type="VBoxContainer" parent="Gameplay/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Rumble" parent="Gameplay/HBoxContainer/Selections" instance=ExtResource("7_uucu8")]
+layout_mode = 2
+text = "FULLSCREEN"
+setting_to_update = &"rumble"
+description = NodePath("../../Settings/Rumble")
+options = PackedStringArray("OFF", "LOW", "MEDIUM", "HIGH")
+values = [0, 1, 2, 3]
+
+[node name="ScreenShake" parent="Gameplay/HBoxContainer/Selections" instance=ExtResource("7_uucu8")]
+layout_mode = 2
+text = "60"
+setting_to_update = &"screen_shake"
+description = NodePath("../../Settings/ScreenShake")
+options = PackedStringArray("OFF", "LOW", "MEDIUM", "HIGH")
+values = [0, 1, 2, 3]
+
+[node name="AutoRun" parent="Gameplay/HBoxContainer/Selections" instance=ExtResource("7_uucu8")]
+layout_mode = 2
+text = "OFF"
+setting_to_update = &"auto_run"
+description = NodePath("../../Settings/AutoRun")
+options = PackedStringArray("OFF", "ON")
+values = [false, true]
+
+[node name="GameModes" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -28.0
+offset_right = 128.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_76hnl")
+script = ExtResource("6_urnj6")
+
+[node name="Label" type="Label" parent="GameModes"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_dnbp1")
+text = "GAME MODES"
+
+[node name="Hand" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(101, 112)
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_uucu8")
+autoplay = "default"
+frame_progress = 0.79728234
+flip_v = true
+
+[node name="ArrowLeft" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -178.0
+offset_top = -9.0
+offset_right = -138.0
+offset_bottom = 31.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("11_yhfdk")
+stretch_mode = 2
+
+[node name="ArrowRight" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -9.0
+offset_right = 5.0004272
+offset_bottom = 31.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("12_urnj6")
+stretch_mode = 2
+
+[node name="InputRemapCountdown" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true

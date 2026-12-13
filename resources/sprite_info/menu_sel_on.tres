@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpriteInfo" load_steps=3 format=4 uid="uid://l7a6g2t3bsq4"]
+
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="1_bau0h"]
+
+[sub_resource type="BitMap" id="BitMap_bau0h"]
+data = {
+"data": PackedByteArray("/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w=="),
+"size": Vector2i(208, 8)
+}
+
+[resource]
+script = ExtResource("1_bau0h")
+name = &"menu_sel_on"
+size = Vector2(208, 8)
+containing_boxes = Array[Rect2i]([Rect2i(0, 0, 208, 8)])
+precise = true
+bitmaps = Array[BitMap]([SubResource("BitMap_bau0h")])

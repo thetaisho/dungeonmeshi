@@ -1,0 +1,46 @@
+[gd_scene load_steps=10 format=3 uid="uid://blbewnoqy6jwh"]
+
+[ext_resource type="Script" uid="uid://beuo50lam1a25" path="res://objects/other/end/big_chest/big_chest.gd" id="1_amph1"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_wyj4a"]
+[ext_resource type="Texture2D" uid="uid://cid5e1ad4q8nu" path="res://sprites/other/end/big_chest/big_chest_0.png" id="3_4dchp"]
+[ext_resource type="Texture2D" uid="uid://cjin1wr0fhubu" path="res://sprites/other/end/big_chest_open/big_chest_open_0.png" id="4_4klb1"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="5_wr74h"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="6_tnk8r"]
+[ext_resource type="Resource" uid="uid://ch8e7wpkf4axd" path="res://resources/sprite_info/big_chest.tres" id="7_4klb1"]
+[ext_resource type="Resource" uid="uid://dcl6bksdht1yp" path="res://resources/sprite_info/big_chest_open.tres" id="8_wr74h"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4klb1"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_4dchp")
+}],
+"loop": true,
+"name": &"big_chest",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_4klb1")
+}],
+"loop": true,
+"name": &"big_chest_open",
+"speed": 30.0
+}]
+
+[node name="BigChest" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+script = ExtResource("1_amph1")
+animated_sprite_node = NodePath("Sprite")
+object_name = "big_chest"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_wyj4a")]
+sprite_frames = SubResource("SpriteFrames_4klb1")
+autoplay = "big_chest"
+centered = false
+script = ExtResource("5_wr74h")
+sprite_info = Dictionary[StringName, ExtResource("6_tnk8r")]({
+&"big_chest": ExtResource("7_4klb1"),
+&"big_chest_open": ExtResource("8_wr74h")
+})
+default_animation = &"big_chest"

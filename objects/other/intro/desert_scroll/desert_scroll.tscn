@@ -1,0 +1,47 @@
+[gd_scene load_steps=10 format=3 uid="uid://b3g0w0bkbbgsq"]
+
+[ext_resource type="Script" uid="uid://cscdv6je8ff8c" path="res://objects/other/intro/desert_scroll/desert_scroll.gd" id="1_jo27h"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_km1ho"]
+[ext_resource type="Texture2D" uid="uid://ddq0nf3dsk6mn" path="res://sprites/other/intro/desert/desert_0.png" id="3_mamhx"]
+[ext_resource type="Texture2D" uid="uid://dmfh286d0cyq0" path="res://sprites/other/intro/desert_night/desert_night_0.png" id="4_l3pis"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="5_qt3cn"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="6_p6bdf"]
+[ext_resource type="Resource" uid="uid://cictwuspxje7m" path="res://resources/sprite_info/desert.tres" id="7_l3pis"]
+[ext_resource type="Resource" uid="uid://bvcjsl03tbey4" path="res://resources/sprite_info/desert_night.tres" id="8_qt3cn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l3pis"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_mamhx")
+}],
+"loop": true,
+"name": &"desert",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_l3pis")
+}],
+"loop": true,
+"name": &"desert_night",
+"speed": 30.0
+}]
+
+[node name="DesertScroll" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -100
+script = ExtResource("1_jo27h")
+animated_sprite_node = NodePath("Sprite")
+object_name = "desert_scroll"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_km1ho")]
+sprite_frames = SubResource("SpriteFrames_l3pis")
+autoplay = "desert"
+centered = false
+script = ExtResource("5_qt3cn")
+sprite_info = Dictionary[StringName, ExtResource("6_p6bdf")]({
+&"desert": ExtResource("7_l3pis"),
+&"desert_night": ExtResource("8_qt3cn")
+})
+default_animation = &"desert"

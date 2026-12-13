@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://bb3u4sh48o68f"]
+
+[ext_resource type="Script" uid="uid://c61rn1vqbap2m" path="res://objects/other/title/level9_sign/level9_sign.gd" id="1_15pvk"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_xbv8c"]
+[ext_resource type="Texture2D" uid="uid://m4rfchqe7n0v" path="res://sprites/other/title/level9_sign/level9_sign_0.png" id="3_xjfu0"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_7a6ar"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_drbdr"]
+[ext_resource type="Resource" uid="uid://wpil3egaawkp" path="res://resources/sprite_info/level9_sign.tres" id="6_xjfu0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xjfu0"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_xjfu0")
+}],
+"loop": true,
+"name": &"level9_sign",
+"speed": 30.0
+}]
+
+[node name="Level9Sign" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -999
+script = ExtResource("1_15pvk")
+animated_sprite_node = NodePath("Sprite")
+object_name = "level9_sign"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_xbv8c")]
+sprite_frames = SubResource("SpriteFrames_xjfu0")
+autoplay = "level9_sign"
+centered = false
+script = ExtResource("4_7a6ar")
+sprite_info = Dictionary[StringName, ExtResource("5_drbdr")]({
+&"level9_sign": ExtResource("6_xjfu0")
+})
+default_animation = &"level9_sign"

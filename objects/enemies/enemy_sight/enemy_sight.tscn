@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://dejj3agipt7kp"]
+
+[ext_resource type="Script" uid="uid://cj381sps6pjer" path="res://objects/enemies/enemy_sight/enemy_sight.gd" id="1_4muj8"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_l1hja"]
+[ext_resource type="Texture2D" uid="uid://qjgn73wu2oo1" path="res://sprites/enemies/sight/sight_0.png" id="3_fekmt"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_1bw4n"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_ep71f"]
+[ext_resource type="Resource" uid="uid://t1kbaamhx5mv" path="res://resources/sprite_info/sight.tres" id="6_fekmt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fekmt"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fekmt")
+}],
+"loop": true,
+"name": &"sight",
+"speed": 30.0
+}]
+
+[node name="EnemySight" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+visible = false
+script = ExtResource("1_4muj8")
+animated_sprite_node = NodePath("Sprite")
+object_name = "enemy_sight"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_l1hja")]
+sprite_frames = SubResource("SpriteFrames_fekmt")
+autoplay = "sight"
+centered = false
+script = ExtResource("4_1bw4n")
+sprite_info = Dictionary[StringName, ExtResource("5_ep71f")]({
+&"sight": ExtResource("6_fekmt")
+})
+default_animation = &"sight"

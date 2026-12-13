@@ -1,0 +1,136 @@
+[gd_scene load_steps=33 format=3 uid="uid://bbvhwsb106ead"]
+
+[ext_resource type="Script" uid="uid://bfyyxbhyvtqai" path="res://objects/effects/psychic_wave_p/psychic_wave_p.gd" id="1_480dg"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_mh185"]
+[ext_resource type="Texture2D" uid="uid://b7dsiw1pgx1lv" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_0.png" id="3_4wwi7"]
+[ext_resource type="Texture2D" uid="uid://ts26pypkl154" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_1.png" id="4_qooaf"]
+[ext_resource type="Texture2D" uid="uid://bb1b50py6px1m" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_10.png" id="5_m5xgj"]
+[ext_resource type="Texture2D" uid="uid://fd5tjkpc6hlq" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_11.png" id="6_hv4gc"]
+[ext_resource type="Texture2D" uid="uid://dgxfl3d2x0vb3" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_12.png" id="7_8pcwg"]
+[ext_resource type="Texture2D" uid="uid://cmu5hlira42p7" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_13.png" id="8_cxesw"]
+[ext_resource type="Texture2D" uid="uid://birb8c7fkfr7q" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_14.png" id="9_jv74j"]
+[ext_resource type="Texture2D" uid="uid://bhimjynt1605c" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_15.png" id="10_dgv2c"]
+[ext_resource type="Texture2D" uid="uid://3c6nnmf1j8bc" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_16.png" id="11_68udl"]
+[ext_resource type="Texture2D" uid="uid://ckpn8q8v3l4u0" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_17.png" id="12_bej0t"]
+[ext_resource type="Texture2D" uid="uid://va5eohb3aoo2" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_18.png" id="13_q8arw"]
+[ext_resource type="Texture2D" uid="uid://iwvkl8tes6h6" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_19.png" id="14_utywi"]
+[ext_resource type="Texture2D" uid="uid://om4yblokhnl" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_2.png" id="15_1hhlu"]
+[ext_resource type="Texture2D" uid="uid://dxb83tyqntjm" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_20.png" id="16_d57uy"]
+[ext_resource type="Texture2D" uid="uid://djdv8su6g4mgs" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_21.png" id="17_m3d4m"]
+[ext_resource type="Texture2D" uid="uid://b0j4pos8nyg0y" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_22.png" id="18_o3v6q"]
+[ext_resource type="Texture2D" uid="uid://caxoe2s3b8jmb" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_23.png" id="19_gtlx7"]
+[ext_resource type="Texture2D" uid="uid://t380m5wr4tc4" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_24.png" id="20_cyj6r"]
+[ext_resource type="Texture2D" uid="uid://dl7ry4s50ohfi" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_3.png" id="21_7m2wc"]
+[ext_resource type="Texture2D" uid="uid://8kow7uettqi0" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_4.png" id="22_5y4me"]
+[ext_resource type="Texture2D" uid="uid://bjl228brrx00l" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_5.png" id="23_6l1wn"]
+[ext_resource type="Texture2D" uid="uid://0aunxax7ehyh" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_6.png" id="24_jcri1"]
+[ext_resource type="Texture2D" uid="uid://b6axouxyrunhd" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_7.png" id="25_0nba1"]
+[ext_resource type="Texture2D" uid="uid://ba38es2wi2q60" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_8.png" id="26_q308r"]
+[ext_resource type="Texture2D" uid="uid://dktivm8hv7kln" path="res://sprites/effects/psychic_wave_p/psychic_wave_p_9.png" id="27_hhtfy"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="28_ryqka"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="29_ssvvt"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="30_4wwi7"]
+[ext_resource type="Resource" uid="uid://diiit4uk6r3t7" path="res://resources/sprite_info/psychic_wave_p.tres" id="30_qooaf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qooaf"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_4wwi7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qooaf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_1hhlu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_7m2wc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_5y4me")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_6l1wn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_jcri1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_0nba1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_q308r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_hhtfy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_m5xgj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_hv4gc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_8pcwg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_cxesw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_jv74j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_dgv2c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_68udl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_bej0t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_q8arw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_utywi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_d57uy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_m3d4m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_o3v6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_gtlx7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_cyj6r")
+}],
+"loop": true,
+"name": &"psychic_wave_p",
+"speed": 30.0
+}]
+
+[node name="PsychicWaveP" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_480dg")
+animated_sprite_node = NodePath("Sprite")
+object_name = "psychic_wave_p"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_mh185")]
+sprite_frames = SubResource("SpriteFrames_qooaf")
+autoplay = "psychic_wave_p"
+centered = false
+offset = Vector2(-8, -8)
+script = ExtResource("28_ryqka")
+sprite_info = Dictionary[StringName, ExtResource("29_ssvvt")]({
+&"psychic_wave_p": ExtResource("30_qooaf")
+})
+default_animation = &"psychic_wave_p"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("30_4wwi7")]

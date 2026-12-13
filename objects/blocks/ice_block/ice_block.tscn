@@ -1,0 +1,47 @@
+[gd_scene load_steps=10 format=3 uid="uid://bwy3u05qfgq8d"]
+
+[ext_resource type="Script" uid="uid://dvwk3e7umvj28" path="res://objects/blocks/ice_block/ice_block.gd" id="1_vo4kh"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_y8mnh"]
+[ext_resource type="Texture2D" uid="uid://xr1hu81ymgc1" path="res://sprites/blocks/gold/gold_block/gold_block_0.png" id="3_jrynb"]
+[ext_resource type="Texture2D" uid="uid://c2uehy67omp2q" path="res://sprites/blocks/dark/ice_block/ice_block_0.png" id="4_l71c0"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="5_q2xdr"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="6_4xcqb"]
+[ext_resource type="Resource" uid="uid://dhj01b27k82hh" path="res://resources/sprite_info/ice_block.tres" id="7_l71c0"]
+[ext_resource type="Resource" uid="uid://bn5ahl2iuolt5" path="res://resources/sprite_info/gold_block.tres" id="8_q2xdr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l71c0"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_jrynb")
+}],
+"loop": true,
+"name": &"gold_block",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_l71c0")
+}],
+"loop": true,
+"name": &"ice_block",
+"speed": 30.0
+}]
+
+[node name="IceBlock" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -110
+script = ExtResource("1_vo4kh")
+animated_sprite_node = NodePath("Sprite")
+object_name = "ice_block"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_y8mnh")]
+sprite_frames = SubResource("SpriteFrames_l71c0")
+autoplay = "ice_block"
+centered = false
+script = ExtResource("5_q2xdr")
+sprite_info = Dictionary[StringName, ExtResource("6_4xcqb")]({
+&"gold_block": ExtResource("8_q2xdr"),
+&"ice_block": ExtResource("7_l71c0")
+})
+default_animation = &"ice_block"

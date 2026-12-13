@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SpriteInfo" load_steps=4 format=3 uid="uid://b1vhe4u5wkkln"]
+
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="1_ordev"]
+
+[sub_resource type="BitMap" id="BitMap_ordev"]
+data = {
+"data": PackedByteArray(255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255),
+"size": Vector2i(32, 16)
+}
+
+[sub_resource type="BitMap" id="BitMap_fiay8"]
+data = {
+"data": PackedByteArray(255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255),
+"size": Vector2i(32, 16)
+}
+
+[resource]
+script = ExtResource("1_ordev")
+name = &"sac_altar"
+size = Vector2(32, 16)
+containing_boxes = Array[Rect2i]([Rect2i(0, 0, 32, 16), Rect2i(0, 0, 32, 16)])
+bitmaps = Array[BitMap]([SubResource("BitMap_ordev"), SubResource("BitMap_fiay8")])

@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://cydb4xmtw5jxh"]
+
+[ext_resource type="Script" uid="uid://dsy5wtugjsusv" path="res://objects/level editor/teleporter_tile/teleporter_tile.gd" id="1_ewmu3"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_8sh2r"]
+[ext_resource type="Texture2D" uid="uid://c8pmrxv1hvbwo" path="res://sprites/level editor/teleporter_tile/teleporter_tile_0.png" id="3_8e6kr"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_py22n"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_v2ww1"]
+[ext_resource type="Resource" uid="uid://dj0h1b4qjjr45" path="res://resources/sprite_info/teleporter_tile.tres" id="6_8e6kr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8e6kr"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_8e6kr")
+}],
+"loop": true,
+"name": &"teleporter_tile",
+"speed": 30.0
+}]
+
+[node name="TeleporterTile" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -100
+script = ExtResource("1_ewmu3")
+animated_sprite_node = NodePath("Sprite")
+object_name = "teleporter_tile"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_8sh2r")]
+sprite_frames = SubResource("SpriteFrames_8e6kr")
+autoplay = "teleporter_tile"
+centered = false
+script = ExtResource("4_py22n")
+sprite_info = Dictionary[StringName, ExtResource("5_v2ww1")]({
+&"teleporter_tile": ExtResource("6_8e6kr")
+})
+default_animation = &"teleporter_tile"

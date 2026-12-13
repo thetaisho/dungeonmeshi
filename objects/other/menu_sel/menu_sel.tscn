@@ -1,0 +1,47 @@
+[gd_scene load_steps=10 format=3 uid="uid://7qltvrfh1u0m"]
+
+[ext_resource type="Script" uid="uid://cq0sh8u0h840i" path="res://objects/other/menu_sel/menu_sel.gd" id="1_v5as4"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_w7uef"]
+[ext_resource type="Texture2D" uid="uid://btckicl1unhj2" path="res://sprites/other/menu_sel_off/menu_sel_off_0.png" id="3_6o8ob"]
+[ext_resource type="Texture2D" uid="uid://dlbls57yhn8u4" path="res://sprites/other/menu_sel_on/menu_sel_on_0.png" id="4_7mppt"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="5_rckby"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="6_p1vwo"]
+[ext_resource type="Resource" uid="uid://dnao1ktpw7omb" path="res://resources/sprite_info/menu_sel_off.tres" id="7_7mppt"]
+[ext_resource type="Resource" uid="uid://l7a6g2t3bsq4" path="res://resources/sprite_info/menu_sel_on.tres" id="8_rckby"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7mppt"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_6o8ob")
+}],
+"loop": true,
+"name": &"menu_sel_off",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_7mppt")
+}],
+"loop": true,
+"name": &"menu_sel_on",
+"speed": 30.0
+}]
+
+[node name="MenuSel" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_v5as4")
+animated_sprite_node = NodePath("Sprite")
+object_name = "menu_sel"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_w7uef")]
+sprite_frames = SubResource("SpriteFrames_7mppt")
+autoplay = "menu_sel_off"
+centered = false
+script = ExtResource("5_rckby")
+sprite_info = Dictionary[StringName, ExtResource("6_p1vwo")]({
+&"menu_sel_off": ExtResource("7_7mppt"),
+&"menu_sel_on": ExtResource("8_rckby")
+})
+default_animation = &"menu_sel_off"

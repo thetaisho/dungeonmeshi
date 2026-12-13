@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpriteInfo" load_steps=3 format=3 uid="uid://c0a1bf1k6heun"]
+
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="1_gn7ui"]
+
+[sub_resource type="BitMap" id="BitMap_gn7ui"]
+data = {
+"data": PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 248, 127, 248, 127, 248, 127, 248, 127, 248, 127, 248, 127, 248, 127, 248, 127, 248, 127, 248, 127),
+"size": Vector2i(16, 16)
+}
+
+[resource]
+script = ExtResource("1_gn7ui")
+name = &"crate"
+size = Vector2(16, 16)
+origin = Vector2(8, 8)
+containing_boxes = Array[Rect2i]([Rect2i(3, 6, 12, 10)])
+precise = true
+bitmaps = Array[BitMap]([SubResource("BitMap_gn7ui")])

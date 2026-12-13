@@ -1,0 +1,87 @@
+[gd_scene load_steps=20 format=3 uid="uid://bevtr0rcamqr"]
+
+[ext_resource type="Script" uid="uid://nlik0igkcry5" path="res://objects/enemies/magma/magma.gd" id="1_wnoy3"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_wptfg"]
+[ext_resource type="Texture2D" uid="uid://dn1taagvjwdtx" path="res://sprites/enemies/magma_man/magma/magma_0.png" id="3_fqruj"]
+[ext_resource type="Texture2D" uid="uid://lqsb70xcrxei" path="res://sprites/enemies/magma_man/magma/magma_1.png" id="4_fjmbp"]
+[ext_resource type="Texture2D" uid="uid://do1wq45oclmst" path="res://sprites/enemies/magma_man/magma/magma_2.png" id="5_tk7wd"]
+[ext_resource type="Texture2D" uid="uid://cxwvovvyoh85" path="res://sprites/enemies/magma_man/magma/magma_3.png" id="6_lqmaq"]
+[ext_resource type="Texture2D" uid="uid://xh5k8af8f48b" path="res://sprites/enemies/magma_man/magma_man_create/magma_man_create_0.png" id="7_8yi15"]
+[ext_resource type="Texture2D" uid="uid://cmf87srhoy8ts" path="res://sprites/enemies/magma_man/magma_man_create/magma_man_create_1.png" id="8_2pyyn"]
+[ext_resource type="Texture2D" uid="uid://bafgbrqa4juqu" path="res://sprites/enemies/magma_man/magma_man_create/magma_man_create_2.png" id="9_r4ve0"]
+[ext_resource type="Texture2D" uid="uid://cwjrbmrdcltqx" path="res://sprites/enemies/magma_man/magma_man_create/magma_man_create_3.png" id="10_x0trr"]
+[ext_resource type="Texture2D" uid="uid://8jf7rl1golbi" path="res://sprites/enemies/magma_man/magma_man_create/magma_man_create_4.png" id="11_5ugp4"]
+[ext_resource type="Texture2D" uid="uid://dmuvo4req8gxs" path="res://sprites/enemies/magma_man/magma_man_create/magma_man_create_5.png" id="12_arcue"]
+[ext_resource type="Texture2D" uid="uid://4ac5oe1fvql6" path="res://sprites/enemies/magma_man/magma_man_create/magma_man_create_6.png" id="13_hlmmv"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="14_nuecn"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="15_ik5vb"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="16_fqruj"]
+[ext_resource type="Resource" uid="uid://cnary6wdrx6kj" path="res://resources/sprite_info/magma.tres" id="16_tk7wd"]
+[ext_resource type="Resource" uid="uid://clbch362oa6m7" path="res://resources/sprite_info/magma_man_create.tres" id="17_lqmaq"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tk7wd"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fqruj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fjmbp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_tk7wd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_lqmaq")
+}],
+"loop": true,
+"name": &"magma",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_8yi15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2pyyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_r4ve0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_x0trr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_5ugp4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_arcue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_hlmmv")
+}],
+"loop": true,
+"name": &"magma_man_create",
+"speed": 30.0
+}]
+
+[node name="Magma" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_wnoy3")
+animated_sprite_node = NodePath("Sprite")
+object_name = "magma"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_wptfg")]
+sprite_frames = SubResource("SpriteFrames_tk7wd")
+autoplay = "magma"
+centered = false
+offset = Vector2(-8, -8)
+script = ExtResource("14_nuecn")
+sprite_info = Dictionary[StringName, ExtResource("15_ik5vb")]({
+&"magma": ExtResource("16_tk7wd"),
+&"magma_man_create": ExtResource("17_lqmaq")
+})
+default_animation = &"magma"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("16_fqruj")]

@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://blvqjgc8dse6m"]
+
+[ext_resource type="Script" uid="uid://w0e4uckjcrxa" path="res://objects/blocks/entrance/entrance.gd" id="1_qx01b"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_x4ecl"]
+[ext_resource type="Texture2D" uid="uid://b5v65hg1oudxs" path="res://sprites/blocks/background/entrance/entrance_0.png" id="3_6ssdv"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_k4033"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_mvq21"]
+[ext_resource type="Resource" uid="uid://cewwhhwistfhs" path="res://resources/sprite_info/entrance.tres" id="6_6ssdv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6ssdv"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_6ssdv")
+}],
+"loop": true,
+"name": &"entrance",
+"speed": 30.0
+}]
+
+[node name="Entrance" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -4093
+script = ExtResource("1_qx01b")
+animated_sprite_node = NodePath("Sprite")
+object_name = "entrance"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_x4ecl")]
+sprite_frames = SubResource("SpriteFrames_6ssdv")
+autoplay = "entrance"
+centered = false
+script = ExtResource("4_k4033")
+sprite_info = Dictionary[StringName, ExtResource("5_mvq21")]({
+&"entrance": ExtResource("6_6ssdv")
+})
+default_animation = &"entrance"

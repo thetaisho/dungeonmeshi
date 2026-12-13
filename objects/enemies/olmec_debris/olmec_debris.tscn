@@ -1,0 +1,98 @@
+[gd_scene load_steps=22 format=3 uid="uid://bf7j7e830gc6x"]
+
+[ext_resource type="Script" uid="uid://c1254sj3nppn5" path="res://objects/enemies/olmec_debris/olmec_debris.gd" id="1_pdhpy"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_q6k65"]
+[ext_resource type="Texture2D" uid="uid://bmtvsac3v6hcr" path="res://sprites/enemies/olmec/olmec_debris/olmec_debris_0.png" id="3_783l3"]
+[ext_resource type="Texture2D" uid="uid://c1bgx1hq7274r" path="res://sprites/enemies/olmec/olmec_debris/olmec_debris_1.png" id="4_ai52h"]
+[ext_resource type="Texture2D" uid="uid://caefbhjltwq2x" path="res://sprites/enemies/olmec/olmec_debris/olmec_debris_2.png" id="5_dm6a4"]
+[ext_resource type="Texture2D" uid="uid://duuigy30hi0c2" path="res://sprites/enemies/olmec/olmec_debris/olmec_debris_3.png" id="6_tsmao"]
+[ext_resource type="Texture2D" uid="uid://us12qy1kpbrh" path="res://sprites/enemies/olmec/olmec_debris2/olmec_debris2_0.png" id="7_b3lct"]
+[ext_resource type="Texture2D" uid="uid://dtp2isdpbk2fm" path="res://sprites/enemies/olmec/olmec_debris2/olmec_debris2_1.png" id="8_s4jmn"]
+[ext_resource type="Texture2D" uid="uid://cw3guv3hgdsff" path="res://sprites/enemies/olmec/olmec_debris2/olmec_debris2_2.png" id="9_h56uk"]
+[ext_resource type="Texture2D" uid="uid://ctkas1q0g5qeh" path="res://sprites/enemies/olmec/olmec_debris2/olmec_debris2_3.png" id="10_655kk"]
+[ext_resource type="Texture2D" uid="uid://2jx8l2bb62rm" path="res://sprites/enemies/olmec/olmec_debris3/olmec_debris3_0.png" id="11_0d0ig"]
+[ext_resource type="Texture2D" uid="uid://dcobo8iqadtnv" path="res://sprites/enemies/olmec/olmec_debris3/olmec_debris3_1.png" id="12_si2og"]
+[ext_resource type="Texture2D" uid="uid://c4slm3j5ex6vt" path="res://sprites/enemies/olmec/olmec_debris3/olmec_debris3_2.png" id="13_jsmr3"]
+[ext_resource type="Texture2D" uid="uid://cg37yuwba33m4" path="res://sprites/enemies/olmec/olmec_debris3/olmec_debris3_3.png" id="14_n0wt4"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="15_i47a5"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="16_0owrk"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="17_783l3"]
+[ext_resource type="Resource" uid="uid://bxgb6x2qk4re4" path="res://resources/sprite_info/olmec_debris.tres" id="17_tsmao"]
+[ext_resource type="Resource" uid="uid://jkrgfxoaksar" path="res://resources/sprite_info/olmec_debris2.tres" id="18_b3lct"]
+[ext_resource type="Resource" uid="uid://cisuqcqweaf2m" path="res://resources/sprite_info/olmec_debris3.tres" id="19_s4jmn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tsmao"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_783l3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ai52h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dm6a4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tsmao")
+}],
+"loop": true,
+"name": &"olmec_debris",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_b3lct")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_s4jmn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_h56uk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_655kk")
+}],
+"loop": true,
+"name": &"olmec_debris2",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_0d0ig")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_si2og")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_jsmr3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_n0wt4")
+}],
+"loop": true,
+"name": &"olmec_debris3",
+"speed": 30.0
+}]
+
+[node name="OlmecDebris" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_pdhpy")
+animated_sprite_node = NodePath("Sprite")
+object_name = "olmec_debris"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_q6k65")]
+sprite_frames = SubResource("SpriteFrames_tsmao")
+autoplay = "olmec_debris"
+centered = false
+offset = Vector2(-6, -6)
+script = ExtResource("15_i47a5")
+sprite_info = Dictionary[StringName, ExtResource("16_0owrk")]({
+&"olmec_debris": ExtResource("17_tsmao"),
+&"olmec_debris2": ExtResource("18_b3lct"),
+&"olmec_debris3": ExtResource("19_s4jmn")
+})
+default_animation = &"olmec_debris"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("17_783l3")]

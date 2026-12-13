@@ -1,0 +1,34 @@
+[gd_scene load_steps=8 format=3 uid="uid://dynaknevhnhvl"]
+
+[ext_resource type="Script" uid="uid://ckudvd4dtx5ls" path="res://objects/load_level/load_level.gd" id="1_jd6lm"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_w03nf"]
+[ext_resource type="Texture2D" uid="uid://btckicl1unhj2" path="res://sprites/other/menu_sel_off/menu_sel_off_0.png" id="3_4b2hy"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="4_eu8hr"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="5_7kynj"]
+[ext_resource type="Resource" uid="uid://dnao1ktpw7omb" path="res://resources/sprite_info/menu_sel_off.tres" id="6_4b2hy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4b2hy"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_4b2hy")
+}],
+"loop": true,
+"name": &"menu_sel_off",
+"speed": 30.0
+}]
+
+[node name="LoadLevel" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+script = ExtResource("1_jd6lm")
+animated_sprite_node = NodePath("Sprite")
+object_name = "load_level"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_w03nf")]
+visible = false
+sprite_frames = SubResource("SpriteFrames_4b2hy")
+centered = false
+script = ExtResource("4_eu8hr")
+sprite_info = Dictionary[StringName, ExtResource("5_7kynj")]({
+&"menu_sel_off": ExtResource("6_4b2hy")
+})

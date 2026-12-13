@@ -1,0 +1,22 @@
+
+extends DrawnSprite
+
+
+func _ready():
+	object_setup()
+
+
+#--- Object functions
+
+
+func destroy():
+	if (not global.clean_solids):
+
+		var enemy = gml.instance_create(position.x, position.y, Objects.caveman, self)
+		enemy.invincible = 20
+		enemy.status = 98
+		enemy.counter = enemy.stun_time
+
+
+func step():
+	if (not gml.collision_point(position.x, position.y, "ice", 0, 0)): gml.instance_destroy(self)

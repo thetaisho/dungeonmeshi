@@ -1,0 +1,62 @@
+[gd_scene load_steps=14 format=3 uid="uid://dm47runmxb0n2"]
+
+[ext_resource type="Script" uid="uid://367g5kpbxeye" path="res://objects/enemies/zombie/zombie.gd" id="1_wdql7"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_hy5wn"]
+[ext_resource type="Texture2D" uid="uid://dbt84e8lwho6e" path="res://sprites/enemies/zombie_jump_l/zombie_jump_l_0.png" id="3_08hh8"]
+[ext_resource type="Texture2D" uid="uid://uaohrc5gitit" path="res://sprites/enemies/zombie_left/zombie_left_0.png" id="4_8kbla"]
+[ext_resource type="Texture2D" uid="uid://b2c8l6iu1r5e7" path="res://sprites/enemies/zombie_left/zombie_left_1.png" id="5_hho48"]
+[ext_resource type="Texture2D" uid="uid://dwfxg3var4sfk" path="res://sprites/enemies/zombie_left/zombie_left_2.png" id="6_1moyw"]
+[ext_resource type="Texture2D" uid="uid://bgx46q74vnh1c" path="res://sprites/enemies/zombie_left/zombie_left_3.png" id="7_uux43"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="8_7ci8v"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="9_2oyon"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="10_08hh8"]
+[ext_resource type="Resource" uid="uid://cmkuehuj8ycja" path="res://resources/sprite_info/zombie_left.tres" id="10_hho48"]
+[ext_resource type="Resource" uid="uid://bmugb8uqeftha" path="res://resources/sprite_info/zombie_jump_l.tres" id="11_1moyw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hho48"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_08hh8")
+}],
+"loop": true,
+"name": &"zombie_jump_l",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_8kbla")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_hho48")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1moyw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_uux43")
+}],
+"loop": true,
+"name": &"zombie_left",
+"speed": 30.0
+}]
+
+[node name="Zombie" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -40
+script = ExtResource("1_wdql7")
+animated_sprite_node = NodePath("Sprite")
+object_name = "zombie"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_hy5wn")]
+sprite_frames = SubResource("SpriteFrames_hho48")
+autoplay = "zombie_left"
+centered = false
+script = ExtResource("8_7ci8v")
+sprite_info = Dictionary[StringName, ExtResource("9_2oyon")]({
+&"zombie_jump_l": ExtResource("11_1moyw"),
+&"zombie_left": ExtResource("10_hho48")
+})
+default_animation = &"zombie_left"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("10_08hh8")]

@@ -1,0 +1,100 @@
+[gd_scene load_steps=24 format=3 uid="uid://ct4uwfoor3n2l"]
+
+[ext_resource type="Script" uid="uid://jnfgalbjb88y" path="res://objects/items/teleporter/teleporter.gd" id="1_7yixg"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_g3fgt"]
+[ext_resource type="Texture2D" uid="uid://diai2vm8oc2rt" path="res://sprites/items/saleable/teleporter/teleporter_0.png" id="3_gyy7j"]
+[ext_resource type="Texture2D" uid="uid://bhgf7uwjrjdd3" path="res://sprites/items/saleable/teleporter/teleporter_1.png" id="4_s7sio"]
+[ext_resource type="Texture2D" uid="uid://dxfh5l85qsxrs" path="res://sprites/items/saleable/teleporter/teleporter_10.png" id="5_1oh3o"]
+[ext_resource type="Texture2D" uid="uid://bacswfkx4ssma" path="res://sprites/items/saleable/teleporter/teleporter_11.png" id="6_edi0b"]
+[ext_resource type="Texture2D" uid="uid://lnx3i1vesvxy" path="res://sprites/items/saleable/teleporter/teleporter_12.png" id="7_jmc7d"]
+[ext_resource type="Texture2D" uid="uid://y8h46rip6mvd" path="res://sprites/items/saleable/teleporter/teleporter_13.png" id="8_26lss"]
+[ext_resource type="Texture2D" uid="uid://bkrcxgtew5bvd" path="res://sprites/items/saleable/teleporter/teleporter_14.png" id="9_mhr10"]
+[ext_resource type="Texture2D" uid="uid://dmwaal5w24yg0" path="res://sprites/items/saleable/teleporter/teleporter_15.png" id="10_kk0uy"]
+[ext_resource type="Texture2D" uid="uid://dx0vwtcukmobr" path="res://sprites/items/saleable/teleporter/teleporter_2.png" id="11_l6wv7"]
+[ext_resource type="Texture2D" uid="uid://ckd7a8bvtulvn" path="res://sprites/items/saleable/teleporter/teleporter_3.png" id="12_4e6x6"]
+[ext_resource type="Texture2D" uid="uid://cyovdl21ou0ow" path="res://sprites/items/saleable/teleporter/teleporter_4.png" id="13_5bf4k"]
+[ext_resource type="Texture2D" uid="uid://npcorssxtwnm" path="res://sprites/items/saleable/teleporter/teleporter_5.png" id="14_ag27q"]
+[ext_resource type="Texture2D" uid="uid://61njxn74fak3" path="res://sprites/items/saleable/teleporter/teleporter_6.png" id="15_6fnk2"]
+[ext_resource type="Texture2D" uid="uid://brtet3a4g2vc7" path="res://sprites/items/saleable/teleporter/teleporter_7.png" id="16_psbag"]
+[ext_resource type="Texture2D" uid="uid://dm213b43r1xov" path="res://sprites/items/saleable/teleporter/teleporter_8.png" id="17_5m36f"]
+[ext_resource type="Texture2D" uid="uid://cirtulj63t1df" path="res://sprites/items/saleable/teleporter/teleporter_9.png" id="18_4g656"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="19_hkbmv"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="20_ukuay"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="21_gyy7j"]
+[ext_resource type="Resource" uid="uid://bey01sxowxnie" path="res://resources/sprite_info/teleporter.tres" id="21_s7sio"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7sio"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_gyy7j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_s7sio")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_l6wv7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_4e6x6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_5bf4k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ag27q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_6fnk2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_psbag")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_5m36f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_4g656")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1oh3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_edi0b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jmc7d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_26lss")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_mhr10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_kk0uy")
+}],
+"loop": true,
+"name": &"teleporter",
+"speed": 30.0
+}]
+
+[node name="Teleporter" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -101
+script = ExtResource("1_7yixg")
+animated_sprite_node = NodePath("Sprite")
+object_name = "teleporter"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_g3fgt")]
+sprite_frames = SubResource("SpriteFrames_s7sio")
+autoplay = "teleporter"
+centered = false
+offset = Vector2(-8, -12)
+script = ExtResource("19_hkbmv")
+sprite_info = Dictionary[StringName, ExtResource("20_ukuay")]({
+&"teleporter": ExtResource("21_s7sio")
+})
+default_animation = &"teleporter"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("21_gyy7j")]

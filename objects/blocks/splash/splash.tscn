@@ -1,0 +1,60 @@
+[gd_scene load_steps=14 format=3 uid="uid://cu3ohdsxe8wm3"]
+
+[ext_resource type="Script" uid="uid://bcdnuoqs5hr61" path="res://objects/blocks/splash/splash.gd" id="1_yih8j"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_f50uy"]
+[ext_resource type="Texture2D" uid="uid://dkay0x8x8b4oi" path="res://sprites/effects/splash/splash_0.png" id="3_5dtmk"]
+[ext_resource type="Texture2D" uid="uid://c0f15yaapxltj" path="res://sprites/effects/splash/splash_1.png" id="4_qwq36"]
+[ext_resource type="Texture2D" uid="uid://3x4vcx5jjmdk" path="res://sprites/effects/splash/splash_2.png" id="5_5gbqu"]
+[ext_resource type="Texture2D" uid="uid://btesyrtuggjb" path="res://sprites/effects/splash/splash_3.png" id="6_ur7y7"]
+[ext_resource type="Texture2D" uid="uid://ldig3k1kj5qw" path="res://sprites/effects/splash/splash_4.png" id="7_836xt"]
+[ext_resource type="Texture2D" uid="uid://c1o308f6hy7k5" path="res://sprites/effects/splash/splash_5.png" id="8_xnhht"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="9_klbjj"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="10_prtyf"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="11_5dtmk"]
+[ext_resource type="Resource" uid="uid://swhqw8owjpu3" path="res://resources/sprite_info/splash.tres" id="11_qwq36"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qwq36"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_5dtmk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qwq36")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5gbqu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ur7y7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_836xt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_xnhht")
+}],
+"loop": true,
+"name": &"splash",
+"speed": 30.0
+}]
+
+[node name="Splash" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_yih8j")
+animated_sprite_node = NodePath("Sprite")
+object_name = "splash"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_f50uy")]
+sprite_frames = SubResource("SpriteFrames_qwq36")
+autoplay = "splash"
+centered = false
+offset = Vector2(-8, -8)
+script = ExtResource("9_klbjj")
+sprite_info = Dictionary[StringName, ExtResource("10_prtyf")]({
+&"splash": ExtResource("11_qwq36")
+})
+default_animation = &"splash"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("11_5dtmk")]

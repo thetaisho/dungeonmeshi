@@ -1,0 +1,50 @@
+[gd_scene load_steps=11 format=3 uid="uid://c865tinmpfncu"]
+
+[ext_resource type="Script" uid="uid://bnt13pxodq1hk" path="res://objects/blocks/push_block/push_block.gd" id="1_tmxo8"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_s461y"]
+[ext_resource type="Texture2D" uid="uid://wayfbximqa8c" path="res://sprites/blocks/mines/block/block_0.png" id="3_ot6fm"]
+[ext_resource type="Texture2D" uid="uid://xr1hu81ymgc1" path="res://sprites/blocks/gold/gold_block/gold_block_0.png" id="4_wsvhp"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="5_tyywr"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="6_7g2po"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="7_ot6fm"]
+[ext_resource type="Resource" uid="uid://dedy8ccspcpqa" path="res://resources/sprite_info/block.tres" id="7_tyywr"]
+[ext_resource type="Resource" uid="uid://bn5ahl2iuolt5" path="res://resources/sprite_info/gold_block.tres" id="8_7g2po"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tyywr"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ot6fm")
+}],
+"loop": true,
+"name": &"block",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_wsvhp")
+}],
+"loop": true,
+"name": &"gold_block",
+"speed": 30.0
+}]
+
+[node name="PushBlock" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -110
+script = ExtResource("1_tmxo8")
+animated_sprite_node = NodePath("Sprite")
+object_name = "push_block"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_s461y")]
+sprite_frames = SubResource("SpriteFrames_tyywr")
+autoplay = "block"
+centered = false
+script = ExtResource("5_tyywr")
+sprite_info = Dictionary[StringName, ExtResource("6_7g2po")]({
+&"block": ExtResource("7_tyywr"),
+&"gold_block": ExtResource("8_7g2po")
+})
+default_animation = &"block"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("7_ot6fm")]

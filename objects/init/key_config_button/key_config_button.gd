@@ -1,0 +1,23 @@
+extends GMObject
+
+
+func _ready():
+	object_setup()
+
+
+#--- Object functions
+
+
+#func mouse leave():
+#    sprite_index = "key_config_button"
+
+	
+
+#func mouse left button pressed():
+#    sprite_index = "key_config_button_pressed"
+
+	
+
+#func mouse left button released():
+#    if (sprite_index == "key_config_button_pressed"): get_tree().change_scene_to_file("res://r_key_config.tscn")
+#    sprite_index = "key_config_button"

@@ -1,0 +1,60 @@
+[gd_scene load_steps=14 format=3 uid="uid://w8dfjx1us3pc"]
+
+[ext_resource type="Script" uid="uid://bjwyo6hlbk1kf" path="res://objects/effects/psychic_create_p/psychic_create_p.gd" id="1_jd3gm"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_5ckw6"]
+[ext_resource type="Texture2D" uid="uid://b7f6e42ac7fyo" path="res://sprites/effects/psychic_create/psychic_create_0.png" id="3_8e0bm"]
+[ext_resource type="Texture2D" uid="uid://dd4xffofpltfv" path="res://sprites/effects/psychic_create/psychic_create_1.png" id="4_cyma1"]
+[ext_resource type="Texture2D" uid="uid://h1sbyge1n5pk" path="res://sprites/effects/psychic_create/psychic_create_2.png" id="5_e0n3u"]
+[ext_resource type="Texture2D" uid="uid://dnduhpbb26h5b" path="res://sprites/effects/psychic_create/psychic_create_3.png" id="6_5cq43"]
+[ext_resource type="Texture2D" uid="uid://d1cxajaroywwy" path="res://sprites/effects/psychic_create/psychic_create_4.png" id="7_wvf0u"]
+[ext_resource type="Texture2D" uid="uid://jqjn82ngf5yq" path="res://sprites/effects/psychic_create/psychic_create_5.png" id="8_ynfjo"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="9_44v1l"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="10_xpls8"]
+[ext_resource type="PackedScene" uid="uid://dd4xpe5r423ry" path="res://components/smooth_motion.tscn" id="11_8e0bm"]
+[ext_resource type="Resource" uid="uid://d80jkd34vrwn" path="res://resources/sprite_info/psychic_create.tres" id="11_cyma1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cyma1"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_8e0bm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cyma1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_e0n3u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5cq43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wvf0u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ynfjo")
+}],
+"loop": true,
+"name": &"psychic_create",
+"speed": 30.0
+}]
+
+[node name="PsychicCreateP" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -1
+script = ExtResource("1_jd3gm")
+animated_sprite_node = NodePath("Sprite")
+object_name = "psychic_create_p"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_5ckw6")]
+sprite_frames = SubResource("SpriteFrames_cyma1")
+autoplay = "psychic_create"
+centered = false
+offset = Vector2(-8, -8)
+script = ExtResource("9_44v1l")
+sprite_info = Dictionary[StringName, ExtResource("10_xpls8")]({
+&"psychic_create": ExtResource("11_cyma1")
+})
+default_animation = &"psychic_create"
+
+[node name="SmoothMotion" type="Node" parent="." instance=ExtResource("11_8e0bm")]

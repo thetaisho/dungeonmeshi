@@ -1,0 +1,93 @@
+[gd_scene load_steps=19 format=3 uid="uid://d0cddnabifriw"]
+
+[ext_resource type="Script" uid="uid://chn4k5g56yfaq" path="res://objects/blocks/lush/lush.gd" id="1_0xr0n"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_nftbi"]
+[ext_resource type="Texture2D" uid="uid://dt68ucfndoa60" path="res://sprites/blocks/lush/lush/lush_0.png" id="3_1treg"]
+[ext_resource type="Texture2D" uid="uid://cyfd0d6qsya62" path="res://sprites/blocks/lush/lush_gold/lush_gold_0.png" id="4_vxk5l"]
+[ext_resource type="Texture2D" uid="uid://con58ewvocjkq" path="res://sprites/blocks/lush/lush_gold_big/lush_gold_big_0.png" id="5_tjptl"]
+[ext_resource type="PackedScene" uid="uid://oy6m7b600a1u" path="res://components/cave_top.tscn" id="7_1treg"]
+[ext_resource type="Script" uid="uid://2k27oh8opgdx" path="res://resources/sprite_info.gd" id="7_13d7s"]
+[ext_resource type="Texture2D" uid="uid://7qm07l6m5w5l" path="res://sprites/blocks/lush/lush_down/lush_down_0.png" id="7_fmb6i"]
+[ext_resource type="Texture2D" uid="uid://b3krne6bxxl8w" path="res://backgrounds/bg_cave_top2.png" id="8_vxk5l"]
+[ext_resource type="Texture2D" uid="uid://duigcv0jkb0ss" path="res://sprites/blocks/lush/lush_up/lush_up_0.png" id="9_qna4y"]
+[ext_resource type="Texture2D" uid="uid://bdtlixyytxxq2" path="res://sprites/blocks/lush/lush_up2/lush_up2_0.png" id="10_nq5bd"]
+[ext_resource type="Resource" uid="uid://bew8667kng2yu" path="res://resources/sprite_info/lush.tres" id="11_jf15e"]
+[ext_resource type="Resource" uid="uid://vsnjbjqh48nr" path="res://resources/sprite_info/lush_gold.tres" id="12_n1o00"]
+[ext_resource type="Resource" uid="uid://d0sm6khn2j0hh" path="res://resources/sprite_info/lush_gold_big.tres" id="13_qna4y"]
+[ext_resource type="Resource" uid="uid://bgoeivpkpe1x2" path="res://resources/sprite_info/lush_up.tres" id="15_bo2ui"]
+[ext_resource type="Resource" uid="uid://diqpab8faxcvy" path="res://resources/sprite_info/lush_up2.tres" id="17_43x25"]
+[ext_resource type="Resource" uid="uid://cve0ysxt6bcpo" path="res://resources/sprite_info/lush_down.tres" id="19_cveea"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ujl7k"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1treg")
+}],
+"loop": true,
+"name": &"lush",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_fmb6i")
+}],
+"loop": true,
+"name": &"lush_down",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_vxk5l")
+}],
+"loop": true,
+"name": &"lush_gold",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_tjptl")
+}],
+"loop": true,
+"name": &"lush_gold_big",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_qna4y")
+}],
+"loop": true,
+"name": &"lush_up",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_nq5bd")
+}],
+"loop": true,
+"name": &"lush_up2",
+"speed": 30.0
+}]
+
+[node name="Lush" type="StaticBody2D" node_paths=PackedStringArray("animated_sprite_node")]
+z_index = -100
+script = ExtResource("1_0xr0n")
+animated_sprite_node = NodePath("Sprite")
+object_name = "lush"
+
+[node name="CaveTop" parent="." instance=ExtResource("7_1treg")]
+texture = ExtResource("8_vxk5l")
+
+[node name="Sprite" parent="." instance=ExtResource("2_nftbi")]
+sprite_frames = SubResource("SpriteFrames_ujl7k")
+autoplay = "lush"
+sprite_info = Dictionary[StringName, ExtResource("7_13d7s")]({
+&"lush": ExtResource("11_jf15e"),
+&"lush_down": ExtResource("19_cveea"),
+&"lush_gold": ExtResource("12_n1o00"),
+&"lush_gold_big": ExtResource("13_qna4y"),
+&"lush_up": ExtResource("15_bo2ui"),
+&"lush_up2": ExtResource("17_43x25")
+})
+default_animation = &"lush"
