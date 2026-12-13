@@ -17,3 +17,33 @@ Open the folder in Godot 4.7 and press Play.
 
 ## Project structure
 See the [Project Overview](/docs/overview.md).
+
+## How a run works
+
+- The hub has a door down into the dungeon and a rope up to the town.
+- Four heroes always travel together: Laios (sword), Senshi (axe), Chilchuck (dagger and bow) and Marcille (fireballs, limited by mana). Player 1 uses the keyboard or the first controller. Press **Back/Select** on another controller to take over the next companion, and again to hand it back. Heroes nobody is playing follow the leader and fight for themselves.
+- Monsters you kill leave ingredients. At the end of every floor the party cooks them in a short rhythm game (press Attack as each note reaches the ring), eats, and recovers before the next floor.
+- Gold is kept between runs. Spend it in town on permanent upgrades.
+- When a hero falls you can press Pay to call the revival team: half your gold for the first call of a run, all of it for later calls. If the whole party is lost, getting everyone back on their feet costs a fifth of your gold.
+- The pause screen shows the dungeon map and the credits.
+
+## Where things live
+
+| What | File |
+|---|---|
+| Hero stats and weapons | `scripts/party/hero_classes.gd` |
+| Party, upgrades, revival prices | `scripts/party/party.gd` |
+| Companion behaviour | `scripts/party/companion_ai.gd` |
+| Monster to ingredient table | `scripts/party/pantry.gd` |
+| Cooking game | `objects/cooking/cooking.gd` |
+| Town | `objects/town/town.gd` |
+| Map positions and area names | `scripts/party/dungeon_map.gd` |
+| Credits text | `resources/credits_data.gd` |
+
+## Testing aids
+
+Run the game with arguments after `--`:
+
+- `--autostart [--level=N]` skips the hub; `--town` and `--cook` jump to those rooms.
+- `--demo` makes player 1 play by itself and never touches the real save; `--demo-revive` runs a scripted check of the revival prices.
+- `--shot=TICK,PATH` saves a screenshot, `--quit-at=TICK` exits, `--perf-log` prints tick timings, `--pause-at=TICK[,credits]` opens the pause screen.
