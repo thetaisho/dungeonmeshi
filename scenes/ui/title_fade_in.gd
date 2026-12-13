@@ -15,12 +15,6 @@ func _draw_title() -> void: #--- moved this code from screen object
 	gml.draw_set_color(gml.c_black)
 
 	draw_rectangle.draw_rectangle(0, 0, 320, 240, false) #--- changed screen variables to pixel counts
-	if (title.state == 1):
-	
-		gml.draw_set_font(global.my_font_small)
-		gml.draw_set_color(gml.c_white)
-		draw_text.draw_text(88, 48, "DEREK YU PRESENTS")
-
 	#---
 	if gml.draw_alpha == 0:
 		print("disconnect")

@@ -1,7 +1,6 @@
 # Godot 4+ specific ignores
 .godot/
 *.tmp
-<<<<<<< HEAD
 
 # Godot-specific ignores
 .import/
@@ -15,8 +14,6 @@ export_presets.cfg
 .mono/
 data_*/
 mono_crash.*.json
-=======
->>>>>>> 2970fa8 (First commit. Ported the LevelGen script to Godot)
 
 godot.exe.exe
 startup_benchmark.tscn

@@ -2,7 +2,7 @@ extends Node
 
 var base_text: String = \
 "+---------------------------+
-|  SPELUNKY EXTENDED STATS  |
+|  DUNGEON EXTENDED STATS   |
 +---------------------------+
 
 CRATES OPENED:      {crates_opened}

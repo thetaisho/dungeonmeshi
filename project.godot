@@ -8,23 +8,25 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
-config/name="GDSpelunky"
-config/version="0.2.3"
-run/main_scene="uid://80vmcciuh4l3"
-config/features=PackedStringArray("4.5", "Forward Plus")
+config/name="Dungeon Meshi Fan Game"
+config/version="0.1.0"
+run/main_scene="res://rooms/title/title.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=30
 boot_splash/bg_color=Color(0, 0, 0, 0)
-boot_splash/fullsize=false
+boot_splash/stretch_mode=0
 boot_splash/use_filter=false
 boot_splash/image="uid://g374vqyliw08"
 config/icon="uid://dc4sg8xk0ur2i"
 
 [autoload]
 
-ModLoaderStore="*res://addons/mod_loader/mod_loader_store.gd"
-ModLoader="*res://addons/mod_loader/mod_loader.gd"
 GameInitialization="*res://scripts/game_initialization.gd"
 global="*res://resources/global.tscn"
 gml="*res://resources/gml.tscn"

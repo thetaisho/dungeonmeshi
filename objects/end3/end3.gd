@@ -168,7 +168,11 @@ func step():
 	
 			if (Gamepad.attack_pressed): Gamepad.attack_pressed = false
 			if (Gamepad.start_pressed): Gamepad.start_pressed = false
-			gml.room_goto("credits2")
+			#--- the old credits scroll is gone; a finished run returns to the hub
+			Audio.stop_all_music()
+			MiscScripts.scr_clear_globals()
+			global.game_start = false
+			gml.room_goto("title")
 	
 
 

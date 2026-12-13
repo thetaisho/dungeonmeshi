@@ -6,6 +6,12 @@ var objects = ObjectDatabase.new()
 
 var all_objects = {}
 
+#--- objects that still sit in the converted room data but are no longer part of the game
+const RETIRED_ROOM_OBJECTS: Dictionary = {
+	"title": ["title_bg", "title_logo", "copy", "x_scores", "scores_sign", "x_tutorial",
+		"tutorial_sign", "x_shortcut5", "level5_sign", "quit_sign"],
+}
+
 func generate_room(room_name: String):
 	set_up_background()
 	set_up_tiles()
@@ -19,6 +25,7 @@ func generate_room(room_name: String):
 	for instance in room_instances:
 		x+=1
 		var object = instance['object']
+		if RETIRED_ROOM_OBJECTS.get(room_name, []).has(object): continue
 		var position = instance['position']
 		var object_position = Vector2(int(position['x']), int(position['y']))
 		var object_folder_path = objects.object_database[object]['folder_path']

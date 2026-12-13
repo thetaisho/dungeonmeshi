@@ -1,35 +1,19 @@
-# GDSpelunky
+# Dungeon Meshi Fan Game
 
-## Overview
-GDSpelunky is a fan-made port of Spelunky Classic to the Godot game engine. The purpose of the project is to provide a modern and flexible version of the original game while prioritizing accuracy, ensuring that the overall experience is as close to the original as possible.
+An unofficial, free, non-commercial fan game: a party of four delves a dungeon, cooks what it defeats, and spends its gold in town.
 
-The original game and source code can be found [here](https://spelunkyworld.com/original.html).
+This project is not affiliated with or endorsed by the creators or publishers of Dungeon Meshi (Delicious in Dungeon).
 
-## Features
-- Frame rate settings (including uncapped)
-- Variable aspect ratio support (including ultrawide)
-- Controller rumble
-- In-game control remapping
-- Modding support
+## Status
+Early overhaul in progress. See the in-game Credits page for everyone whose work this builds on.
 
-## Modding
-GDSpelunky makes use of [Godot Mod Loader](https://github.com/GodotModding/godot-mod-loader) to provide modding support. This allows for running multiple mods at the same time. A few sample mods are included within the project.
+## Built on
+- The Spelunky Classic source by Derek Yu / Mossmouth, used under the Spelunky User License (non-commercial). Licence notices are kept in the source files.
+- GDSpelunky, the Godot port of that source, which this repository was forked from.
+- Godot Engine 4.7.
 
-## Current State
-With this being the initial release of the project, note that there are some missing features and unresolved bugs. Some of the things I would like to work on going forward are:
+## Running
+Open the folder in Godot 4.7 and press Play.
 
-- Level Editor (not yet implemented)
-- Increased collision accuracy (collision system is currently a bit simplified)
-- Classic pause menu setting + other accuracy settings
-- Code documentation
-- Better modding support and modding tutorials
-- Further optimization to prevent drops in performance
-- General bug and inaccuracy fixes
-
-## Documentation
-See the [Project Overview](/docs/overview.md) document to learn about the project structure.
-
-## Download
-Visit the [itch.io page](https://cranzor.itch.io/gdspelunky) to download the latest version.
-
-Happy Spelunky-ing!
+## Project structure
+See the [Project Overview](/docs/overview.md).

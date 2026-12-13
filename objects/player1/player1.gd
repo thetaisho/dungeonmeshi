@@ -1275,10 +1275,7 @@ func game_over() -> void:
 			else:
 			
 				MiscScripts.scr_clear_globals()
-				if (InLevel.is_room("sun")): global.scores_start = 1
-				if (InLevel.is_room("moon")): global.scores_start = 2
-				if (InLevel.is_room("stars")): global.scores_start = 3
-				gml.room_goto("highscores")
+				gml.room_goto("title") #--- game over returns to the dungeon-entrance hub
 
 
 func set_in_game_status() -> void:
@@ -4446,9 +4443,6 @@ func animation_end() -> void:
 				MiscScripts.scr_clear_globals()
 				gml.room_goto("level_editor")
 			
-			elif (global.curr_level == 5): gml.room_goto("transition1x")
-			elif (global.curr_level == 9): gml.room_goto("transition2x")
-			elif (global.curr_level == 13): gml.room_goto("transition3x")
 			elif (global.level_type == 1): gml.room_goto("transition2")
 			elif (global.level_type == 2): gml.room_goto("transition3")
 			elif (global.level_type == 3): gml.room_goto("transition4")

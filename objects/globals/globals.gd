@@ -76,6 +76,6 @@ func create():
 		gml.highscore_value(9) <= 1000000):
 
 		MiscScripts.scr_reset_highscores()
-		global.first_time = true
+		global.first_time = false #--- tutorial retired
 
 	#DY: get_tree().change_scene("res://rooms/level/level.tscn")
