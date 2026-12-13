@@ -18,6 +18,7 @@ func _ready() -> void:
 	if parent.object_name == "arrow": #--- making an exception so that rotation works properly
 		update_rotation = false
 
+	set_process(false)
 	set_sprite()
 	set_initial_position()
 	
@@ -25,7 +26,7 @@ func _ready() -> void:
 
 
 func update_sprite_during_tick() -> void: #--- called in gm_loop once per tick
-	if tween: tween.kill()
+	set_process(false)
 	if GameSettings.smooth_motion:
 		if sprite.scale.x == -1:
 			scale.x = -1
@@ -46,9 +47,26 @@ func update_sprite_during_tick() -> void: #--- called in gm_loop once per tick
 		waiting_for_reset = false
 
 
+#--- glide from where the sprite is now to the object's new position over one tick.
+#--- (this used to create a new Tween per moving object per tick)
+var glide_from: Vector2
+var glide_elapsed: float = 0.0
+
+
 func start_sprite_movement_tween() -> void:
-	tween = create_tween()
-	tween.tween_property(self, "position", current_pos, fixed_delta)
+	glide_from = position
+	glide_elapsed = 0.0
+	set_process(true)
+
+
+func _process(delta: float) -> void:
+	if paused: return
+	glide_elapsed += delta
+	if glide_elapsed >= fixed_delta:
+		position = current_pos
+		set_process(false)
+	else:
+		position = glide_from.lerp(current_pos, glide_elapsed / fixed_delta)
 
 
 func set_sprite():

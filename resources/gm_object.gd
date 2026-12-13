@@ -4,8 +4,9 @@ class_name GMObject
 
 #---TODO: add simple "object setup" and "clear object setup" functions with buttons to make this easier in the editor
 
-var object_database: ObjectDatabase = ObjectDatabase.new()
-var sprites: Sprites = Sprites.new()
+#--- shared by every object: these only wrap const dictionaries, so one instance is enough
+static var object_database: ObjectDatabase = ObjectDatabase.new()
+static var sprites: Sprites = Sprites.new()
 #var new_collision: NewCollision = NewCollision.new()
 var custom_collision = preload("res://collision/custom_collision.gd").new()
 
@@ -19,6 +20,7 @@ var solid = false
 
 var parent
 var groups: PackedStringArray
+var registered_groups: Array[StringName] #--- groups this object is listed under in gml.instances_by_group
 
 var dir #---[FLAG] not exactly sure what this does
 var status: int #--- declaring this here for objects that use it but don't have drawn_sprite as their parent
@@ -68,7 +70,10 @@ var down: bool
 var left: bool
 var right: bool
 var timer: int
-var reset_interpolation_this_frame: bool = false
+var reset_interpolation_this_frame: bool = false:
+	set(value):
+		if value and !reset_interpolation_this_frame: gml.interpolation_resets.append(self) #--- handled by gm_loop at the end of the tick
+		reset_interpolation_this_frame = value
 
 #--- want access to these for all objects, so defining here
 var collision_bounds_offset_left_x
@@ -135,9 +140,14 @@ var other #--- this keyword appears to mistakenly be used in step events and not
 var animation_to_frame_per_tick: Dictionary
 var sprite_index: String:
 	set(new_sprite):
+		#--- setting the sprite that is already playing changes nothing, and steps do it every tick
+		if new_sprite == sprite_index_name and animated_sprite_node.animation == new_sprite \
+				and (animated_sprite_node.is_playing() or animated_sprite_node.sprite_frames.get_frame_count(new_sprite) <= 1):
+			return
 		var frame: int = animated_sprite_node.get_frame()
 		var progress: float = animated_sprite_node.get_frame_progress()
 		var frame_and_progress: Array = [frame, progress]
+		if animation_to_frame_per_tick.is_empty(): gml.animation_history_dirty.append(self) #--- cleared by gm_loop at the end of the tick
 		animation_to_frame_per_tick[sprite_index_name] = frame_and_progress
 		
 		if new_sprite in animation_to_frame_per_tick: set_animation(new_sprite, animated_sprite_node, animation_to_frame_per_tick[new_sprite])
@@ -246,6 +256,17 @@ func set_animation(new_sprite, sprite_node, frame_and_progress: Array = []) -> v
 		animated_sprite.sprite_frames = sprite_animation_setup(new_sprite, animated_sprite.sprite_frames)
 		assert(animated_sprite.sprite_frames.has_animation(new_sprite))
 		animated_sprite.play(new_sprite)
+	rest_if_single_frame(animated_sprite)
+
+
+#--- a one-frame animation has nothing to advance, but a "playing" AnimatedSprite2D is still processed every
+#--- rendered frame. Most of a level is static tiles, so those are parked. (animation_end is polled from
+#--- image_index, so it does not depend on the sprite playing.)
+func rest_if_single_frame(animated_sprite: AnimatedSprite2D) -> void:
+	if animated_sprite.sprite_frames == null: return
+	var animation: StringName = animated_sprite.animation
+	if animated_sprite.sprite_frames.has_animation(animation) and animated_sprite.sprite_frames.get_frame_count(animation) <= 1:
+		animated_sprite.pause()
 
 func get_animation():
 	var animated_sprite: AnimatedSprite2D = get_animated_sprite_2d()
@@ -414,6 +435,8 @@ func object_setup() -> void:
 	
 	for group in get_groups():
 		groups.append(group)
+	gml.register_instance(self)
+	if animated_sprite_node: rest_if_single_frame.call_deferred(animated_sprite_node) #--- deferred: autoplay starts after _ready
 	
 func run_create_function(obj) -> void:
 	if obj.has_method("create"):
@@ -559,7 +582,6 @@ func sprite_animation_setup(sprite_name, sprite_frames) -> SpriteFrames:
 var tick_start_position1
 var tick_end_position1: Vector2
 
-var smooth_motion = SmoothMotion.new()
 
 
 func alarms_setup(object_entry) -> void:
@@ -573,7 +595,6 @@ func alarms_setup(object_entry) -> void:
 			var alarm_countdown_instance: String = event + "_countdown"
 			var alarm_function = Callable(self, event)
 			var new_alarm: Node = Alarm.new()
-			new_alarm.add_to_group("alarm")
 			set(alarm_countdown_instance, new_alarm)
 			new_alarm.set_physics_process(true)
 			new_alarm.timeout.connect(alarm_function)
@@ -733,6 +754,7 @@ func pause_animation() -> void:
 func resume_animation() -> void:
 	if animated_sprite_node and animated_sprite_node.animation != "default": #--- some objects have a sprite but no animations set up, which would cause an error
 		animated_sprite_node.play()
+		rest_if_single_frame(animated_sprite_node)
 
 
 func run_speed_position_update() -> void: #--- original engine runs speed * direction on objects to make them move. only is used for caveman, hawkman, and yeti in Spelunky

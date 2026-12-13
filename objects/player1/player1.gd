@@ -391,6 +391,7 @@ func hide_player_on_death() -> void:
 		bounced = true
 	
 func find_nearest_light_source() -> void:
+	if !global.dark_level: return #--- the result is only read by the darkness effect
 	# find distance to nearest light source, used for dark rooms
 	# aka longest variable name ever
 	dist_to_nearest_light_source = 999

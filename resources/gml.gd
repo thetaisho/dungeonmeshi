@@ -144,18 +144,51 @@ func string_insert(substr: String, passed_string: String, index: int) -> String:
 	passed_string = passed_string.insert(adjusted_index, substr)
 	return passed_string
 	
+#--- Instance registry: group name -> {instance id : object}, kept in creation order.
+#--- GameMaker-style lookups (instance_exists, instance_nearest, "with" loops...) are called thousands of times
+#--- per tick, and asking the SceneTree for a group copies the whole group each time. Every GMObject registers
+#--- itself in object_setup() and unregisters when it leaves the tree.
+var instances_by_group: Dictionary = {}
+var scene_cache: Dictionary = {} #--- scene path -> PackedScene, filled by instance_create
+var animation_history_dirty: Array = [] #--- objects whose sprite_index changed this tick
+var interpolation_resets: Array = [] #--- objects that asked for an interpolation reset this tick
+
+
+func register_instance(obj: GMObject) -> void:
+	if obj.registered_groups.size() > 0: return
+	for group: StringName in obj.get_groups():
+		var members = instances_by_group.get(group)
+		if members == null:
+			members = {}
+			instances_by_group[group] = members
+		members[obj.get_instance_id()] = obj
+		obj.registered_groups.append(group)
+	if !obj.tree_exiting.is_connected(unregister_instance):
+		obj.tree_exiting.connect(unregister_instance.bind(obj))
+
+
+func unregister_instance(obj: GMObject) -> void:
+	var id: int = obj.get_instance_id()
+	for group: StringName in obj.registered_groups:
+		var members = instances_by_group.get(group)
+		if members != null: members.erase(id)
+	obj.registered_groups.clear()
+
+
 func instance_exists(obj: String) -> bool: #--- FLAG. if enforcing this as a string, it sometimes breaks
-	var existence = get_tree().get_nodes_in_group(str(obj))
-	if existence == []:
-		return false
-	else:
-		return true
+	var members = instances_by_group.get(obj)
+	if members != null: return !members.is_empty()
+	return get_tree().get_node_count_in_group(obj) > 0
 
 #-----------------------Have to work on
 func instance_create(x,y,obj,calling_object: GMObject = null,run_create = true) -> GMObject: #---[FLAG] make this so that obj is forced to be type GMObject
 	if obj is String:
-		assert(obj is String, "String was passed into instance_create")
-		obj = load(obj)
+		#--- keep every scene that has been spawned once, so later spawns skip the resource loader entirely
+		var cached = scene_cache.get(obj)
+		if cached == null:
+			cached = load(obj)
+			scene_cache[obj] = cached
+		obj = cached
 	var instance: GMObject = obj.instantiate()
 	instance.position = Vector2(x, y)
 	#if calling_object: #--- for collision purposes, getting collision data of the calling object so that newly instantiated objects check for collisions the same frame they are created
@@ -335,19 +368,22 @@ func point_distance(x1,y1,x2,y2) -> float: #"Returns the distance between point 
 
 func instance_nearest(x,y,obj: String) -> GMObject: #"Returns the id of the instance of type obj nearest to (x,y). obj can be an object or the keyword all."
 	#var tester_rect = Rect2(Vector2(x, y), Vector2(1, 1)) --- appears to be unnecessary
-	var nodes_to_check = collision_handling.get_all_nodes_in_group(obj)
-	var closest_distance
-	var closest_node
-	
-	if nodes_to_check == null:
-		return null
-	
-	for node in nodes_to_check:
-		if closest_distance == null:
-			closest_node = node
-		
-		var current_distance = point_distance(x, y, node.position.x, node.position.y)
-		if closest_distance == null or current_distance < closest_distance:
+	var closest_distance: float = INF
+	var closest_node: GMObject = null
+	var from: Vector2 = Vector2(x, y)
+	var members = instances_by_group.get(obj)
+	if members != null:
+		for id in members:
+			var node: GMObject = members[id]
+			var current_distance: float = from.distance_squared_to(node.position)
+			if current_distance < closest_distance:
+				closest_distance = current_distance
+				closest_node = node
+		return closest_node
+
+	for node in get_tree().get_nodes_in_group(obj):
+		var current_distance: float = from.distance_squared_to(node.position)
+		if current_distance < closest_distance:
 			closest_distance = current_distance
 			closest_node = node
 	return closest_node
@@ -372,9 +408,9 @@ func sqr(number) -> float:
 	return number * number
 	
 func instance_number(obj: String) -> int:
-	var all_instances = collision_handling.get_all_nodes_in_group(obj)
-	var number_of_instances = all_instances.size()
-	return number_of_instances
+	var members = instances_by_group.get(obj)
+	if members != null: return members.size()
+	return get_tree().get_node_count_in_group(obj)
 
 func collision_line(x1:int,y1:int,x2:int,y2:int,obj,_prec,notme,calling_object: GMObject = null) -> GMObject:
 	return custom_collision.group_collision_query(Rect2(x1, y1, abs(x2 - x1) + 1, abs(y2 - y1) + 1), obj, calling_object, notme)
@@ -508,11 +544,20 @@ func surface_reset_target() -> void:
 
 #---------------------------------------
 func get_all_instances(group: String) -> Array: #Replacement for 'with' keyword
-	var all_instances = get_tree().get_nodes_in_group(group)
 	var all_instances_non_queued: Array = []
-	for instance in all_instances:
+	var skip_lake: bool = group == "water" and global.lake #--- this is an exception so that lake is not returned when water instances are grabbed
+	var members = instances_by_group.get(group)
+	if members != null:
+		for id in members:
+			var instance: GMObject = members[id]
+			if instance.is_queued_for_deletion(): continue
+			if skip_lake and instance.is_in_group("lake"): continue
+			all_instances_non_queued.append(instance)
+		return all_instances_non_queued
+
+	for instance in get_tree().get_nodes_in_group(group):
 		if !instance.is_queued_for_deletion():
-			if group == "water" and global.lake: #--- this is an exception so that lake is not returned when water instances are grabbed
+			if skip_lake:
 				if !instance.is_in_group("lake"): all_instances_non_queued.append(instance)
 			else: all_instances_non_queued.append(instance)
 
@@ -588,10 +633,12 @@ func singleton_test() -> void:
 
 #-------Support functions
 func get_instance(obj: String) -> GMObject: #Support function for when GML handles this by itself. Only should be used for objects that exist once per level
-	if instance_exists(obj):
-		var instance = get_tree().get_first_node_in_group(str(obj))
-		return instance
-	return null
+	var members = instances_by_group.get(obj)
+	if members != null:
+		for id in members:
+			return members[id]
+		return null
+	return get_tree().get_first_node_in_group(obj)
 
 func generate_random_hash() -> String:
 	var characters = '1234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYS'

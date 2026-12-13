@@ -1,13 +1,18 @@
-extends Node2D
+extends RefCounted
+#--- Spatial-hash collision. One instance lives on every GMObject (holding that object's last rect and occupied
+#--- cells) and the grid itself is shared through the static cell_to_objects.
+#--- This is the hottest code in the game: keep it free of per-call allocations.
 
 static var cell_to_objects: Dictionary
 static var cell_size: int = 32 # double the size of most common object size
+static var query_count: int = 0 #--- read and reset by the debug overlay
 var prior_occupied_cells: PackedVector2Array
-var potential_collision_objects: Array[GMObject]
-var debug_highlighting = preload("res://collision/debug/broad_phase_highlighting.gd").new()
-var debug_highlighting_on: bool = false
-var sprites = Sprites.new()
 var rect: Rect2
+var last_position: Vector2 = Vector2.INF
+var last_animation: StringName
+var last_frame: int = -1
+
+const RECT_EXCEPTIONS: Dictionary = {&"arrow_trap_test": true, &"lake": true, &"arrow": true, &"spears_left": true, &"spikes": true}
 
 
 func get_hash(position: Vector2) -> Vector2:
@@ -15,41 +20,34 @@ func get_hash(position: Vector2) -> Vector2:
 
 
 func get_object_grid_cells(object: GMObject) -> PackedVector2Array:
-	var rect: Rect2 = get_object_rect(object) #---TODO: just get a simple rectangle for this step. can check the more accurate rect later
-	return get_grid_cells_from_rect(rect)
+	return get_grid_cells_from_rect(get_object_rect(object))
 
 
-var rect_to_grid_cells: Dictionary[Rect2, PackedVector2Array]
 func get_grid_cells_from_rect(rect: Rect2) -> PackedVector2Array:
-	if rect in rect_to_grid_cells:
-		return rect_to_grid_cells[rect]
 	var grid_cells: PackedVector2Array
-	var min_point: Vector2 = rect.position
-	var max_point: Vector2 = rect.end
-	var min: Vector2 = get_hash(min_point)
-	var max: Vector2 = get_hash(max_point)
-	for i in range(min.x, max.x+1):
-		for j in range(min.y, max.y+1):
+	var min_x: int = floori(rect.position.x / cell_size)
+	var min_y: int = floori(rect.position.y / cell_size)
+	var max_x: int = floori(rect.end.x / cell_size)
+	var max_y: int = floori(rect.end.y / cell_size)
+	for i in range(min_x, max_x+1):
+		for j in range(min_y, max_y+1):
 			grid_cells.append(Vector2(i, j))
-	rect_to_grid_cells[rect] = grid_cells
 	return grid_cells
 
 
 func get_object_rect(object: GMObject, get_base_rect: bool = false) -> Rect2:
-	#var default_animation: StringName = object.animated_sprite_node.default_animation #--- for accurate updated sprite, change to object.sprite_index_name
-	var default_animation: StringName = object.animated_sprite_node.animation
-	if default_animation == "":
-		default_animation = object.animated_sprite_node.default_animation
-	if sprites.sprite_database.has(default_animation):
-		#var origin = sprites.sprite_database[default_animation]["origin"]
-		#var size = sprites.sprite_database[default_animation]["mask"]["bounding_box"][1]
+	var sprite_node = object.animated_sprite_node
+	var default_animation: StringName = sprite_node.animation
+	if default_animation == &"":
+		default_animation = sprite_node.default_animation
+	if Sprites.sprite_database.has(default_animation):
 		var sprite_info: SpriteInfo = object.get_sprite_info_resource(default_animation)
 		var origin = sprite_info.origin
 		var pos: Vector2 = object.position - origin #--- was using collision_shape's global position, but can't rely on this for things that spawn in instantly (like explosion)
-		#var returned_rect: Rect2 = Rect2(pos, size)
-		var returned_rect: Rect2 = sprite_info.containing_boxes[object.animated_sprite_node.frame]
+		var returned_rect: Rect2 = sprite_info.containing_boxes[sprite_node.frame]
 		returned_rect.position += pos
-		returned_rect = get_object_rect_exception(object, returned_rect)
+		if RECT_EXCEPTIONS.has(object.object_name):
+			returned_rect = get_object_rect_exception(object, returned_rect)
 		rect = returned_rect
 		if get_base_rect: returned_rect.position = -origin
 		return returned_rect
@@ -58,54 +56,56 @@ func get_object_rect(object: GMObject, get_base_rect: bool = false) -> Rect2:
 
 func get_object_rect_exception(object: GMObject, object_rect: Rect2) -> Rect2:
 	var object_name = object.object_name
-	var exceptions: PackedStringArray = ["arrow_trap_test", "lake", "arrow", "spears_left", "spikes"]
-	if object_name not in exceptions: return object_rect
-	else:
-		if object_name == "arrow_trap_test": #--- making an exception for arrow_trap_test due to how its image_xscale value affects its collision size
-			var alt_pos = object.position
-			var alt_size = Vector2(16 * object.image_xscale, 16)
-			object_rect = Rect2(alt_pos, alt_size)
-		elif object_name == "lake":
-			var alt_size = object.size
-			object_rect = Rect2(object.position, alt_size)
-		elif object_name == "arrow": #--- quick fix until collision system is updated
-			var alt_pos = object.position + Vector2(0, 3)
-			var alt_size = Vector2(8, 5)
-			object_rect = Rect2(alt_pos, alt_size)
-		elif object_name == "spears_left": #--- quick fix until collision system is updated
-			var alt_pos = object.position + Vector2(7, 0)
-			var alt_size = Vector2(9, 15)
-			object_rect = Rect2(alt_pos, alt_size)
-		elif object_name == "spikes": #--- quick fix until collision system is updated
-			var alt_pos = object.position + Vector2(0, 3)
-			var alt_size = Vector2(16, 13)
-			object_rect = Rect2(alt_pos, alt_size)
-		return object_rect
+	if object_name == "arrow_trap_test": #--- making an exception for arrow_trap_test due to how its image_xscale value affects its collision size
+		var alt_pos = object.position
+		var alt_size = Vector2(16 * object.image_xscale, 16)
+		object_rect = Rect2(alt_pos, alt_size)
+	elif object_name == "lake":
+		var alt_size = object.size
+		object_rect = Rect2(object.position, alt_size)
+	elif object_name == "arrow": #--- quick fix until collision system is updated
+		var alt_pos = object.position + Vector2(0, 3)
+		var alt_size = Vector2(8, 5)
+		object_rect = Rect2(alt_pos, alt_size)
+	elif object_name == "spears_left": #--- quick fix until collision system is updated
+		var alt_pos = object.position + Vector2(7, 0)
+		var alt_size = Vector2(9, 15)
+		object_rect = Rect2(alt_pos, alt_size)
+	elif object_name == "spikes": #--- quick fix until collision system is updated
+		var alt_pos = object.position + Vector2(0, 3)
+		var alt_size = Vector2(16, 13)
+		object_rect = Rect2(alt_pos, alt_size)
+	return object_rect
 
 
+#--- only used by the debug grid drawer now; queries walk the cells directly
 func find_objects_in_grid_cells(cells: PackedVector2Array) -> Array[GMObject]:
 	var all_objects: Array[GMObject]
-	var name_to_object: Dictionary[StringName, GMObject]
 	for cell: Vector2 in cells:
 		if cell_to_objects.has(cell):
 			var cell_objects: Dictionary = cell_to_objects[cell]
-			name_to_object.merge(cell_objects)
-			#for object in cell_objects:
-				#if is_instance_valid(object): #TODO: find out why there are null objects coming back in cell_objects
-					#name_to_object[object.name] = object
-	all_objects = name_to_object.values()
+			for key in cell_objects:
+				var object: GMObject = cell_objects[key]
+				if is_instance_valid(object) and not all_objects.has(object):
+					all_objects.append(object)
 	return all_objects
 
 
 func check_rect_collision(checking_rect: Rect2, checked_rect: Rect2) -> bool:
-	if checking_rect.intersects(checked_rect):
-		return true
-	return false
+	return checking_rect.intersects(checked_rect)
 
 
 func update_object_collision(object: GMObject, first_time: bool = false) -> void:
 	if object.is_queued_for_deletion():
 		return
+	#--- nothing to do for an object that has not moved or changed frame since the last update
+	var sprite_node = object.animated_sprite_node
+	if !first_time and object.position == last_position and sprite_node.frame == last_frame and sprite_node.animation == last_animation \
+			and !RECT_EXCEPTIONS.has(object.object_name):
+		return
+	last_position = object.position
+	last_frame = sprite_node.frame
+	last_animation = sprite_node.animation
 	var cells: PackedVector2Array = get_object_grid_cells(object)
 	if cells != prior_occupied_cells:
 		if !first_time: remove_object_from_cells(object, prior_occupied_cells)
@@ -114,54 +114,43 @@ func update_object_collision(object: GMObject, first_time: bool = false) -> void
 
 
 func set_object_to_cells(object: GMObject, cells: PackedVector2Array) -> void:
+	var key: int = object.get_instance_id()
 	for cell: Vector2 in cells:
 		if !cell_to_objects.has(cell):
 			cell_to_objects[cell] = {}
-		cell_to_objects[cell][object.name] = object
+		cell_to_objects[cell][key] = object
 
 
 func remove_object_from_cells(object: GMObject, cells: PackedVector2Array) -> void:
+	var key: int = object.get_instance_id()
 	for cell: Vector2 in cells:
-		cell_to_objects[cell].erase(object.name)
+		if cell_to_objects.has(cell):
+			cell_to_objects[cell].erase(key)
 
 
 func group_collision_query(checking_rect: Rect2, group: StringName, calling_object: GMObject = null, notme: bool = false, all_candidates: bool = false):
-	var grid_cells: PackedVector2Array = get_grid_cells_from_rect(checking_rect)
-	var candidate_objects: Array[GMObject] = find_objects_in_grid_cells(grid_cells)
+	query_count += 1
 	var matched_objects: Array[GMObject]
-	for object in candidate_objects:
-		if object.get_groups().has(group): #TODO: adding groups at the start may be faster. but have to account for moving_solid objects that pass in unique_id
-			var colliding: bool = check_rect_collision(checking_rect, object.custom_collision.rect)
-			if colliding:
-				if !check_notme(calling_object, object, notme):
-					matched_objects.append(object)
+	var min_x: int = floori(checking_rect.position.x / cell_size)
+	var min_y: int = floori(checking_rect.position.y / cell_size)
+	var max_x: int = floori(checking_rect.end.x / cell_size)
+	var max_y: int = floori(checking_rect.end.y / cell_size)
+	if notme and calling_object == null:
+		push_error("notme was called but no comparison object was passed in")
+	for i in range(min_x, max_x+1):
+		for j in range(min_y, max_y+1):
+			var cell_objects = cell_to_objects.get(Vector2(i, j))
+			if cell_objects == null: continue
+			for key in cell_objects:
+				var object: GMObject = cell_objects[key]
+				if !is_instance_valid(object): continue
+				if !object.is_in_group(group): continue
+				if !checking_rect.intersects(object.custom_collision.rect): continue
+				if notme and calling_object == object: continue
+				if !all_candidates: return object
+				if !matched_objects.has(object): matched_objects.append(object)
 	if all_candidates: return matched_objects
-	if matched_objects:
-		return matched_objects[0]
 	return null
-
-
-#--- not sure what this was for but it's not used anywhere
-func check_rect_sides_for_collision_with_group(object_rect: Rect2, collision_checks: Dictionary[int, PackedStringArray], candidate_objects: Array[GMObject], grow_size: int):
-	var collision_results: Dictionary
-	var left_side: Rect2 = Rect2(object_rect.position.x - grow_size, object_rect.position.y, 1, object_rect.size.y)
-	var right_side: Rect2 = Rect2(object_rect.position.x + grow_size, object_rect.position.y, 1, object_rect.size.y)
-	var top_side: Rect2 = Rect2(object_rect.position.x, object_rect.position.y - grow_size, object_rect.size.x, 1)
-	var bottom_side: Rect2 = Rect2(object_rect.position.x, object_rect.position.y + grow_size, object_rect.size.x, 1)
-	var int_to_side: Dictionary[int, Rect2] = {0 : left_side, 1 : top_side, 2 : right_side, 3 : bottom_side}
-	for side in collision_checks:
-		if side not in collision_results:
-			collision_results[side] = {}
-		var groups: PackedStringArray = collision_checks[side]
-		for group in groups:
-			for obj: GMObject in candidate_objects:
-				if group in obj.groups:
-					var colliding: bool = check_rect_collision(int_to_side[side], obj.custom_collision.rect)
-					if colliding:
-						collision_results[side][group] = true
-						break
-				collision_results[side][group] = false
-	return collision_results
 
 
 func check_notme(calling_object: GMObject, comparison_object: GMObject, notme: bool) -> bool:

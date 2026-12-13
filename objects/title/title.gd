@@ -45,6 +45,14 @@ func create():
 	Screen.can_pause = true
 	Audio.play_music(global.mus_title, true)
 
+	#--- testing aid: "-- --autostart" (optionally "--level=N") skips the hub and drops straight into a level
+	var user_args: PackedStringArray = OS.get_cmdline_user_args()
+	if "--autostart" in user_args and !global.game_start:
+		for arg: String in user_args:
+			if arg.begins_with("--level="): global.curr_level = int(arg.trim_prefix("--level="))
+		global.game_start = true
+		gml.room_goto.call_deferred("level2" if global.curr_level >= 9 and global.curr_level <= 12 else "level")
+
 func step():
 	if (gml.instance_exists("player1")):
 		var player1 = gml.get_instance("player1") #---[FLAG] may have to change for multiplayer

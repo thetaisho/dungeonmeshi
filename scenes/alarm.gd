@@ -8,6 +8,10 @@ var ready_to_emit
 @onready var parent = get_parent()
 
 
+#--- alarms that are currently counting, in the order they were started. gm_loop only visits these.
+static var running: Dictionary = {}
+
+
 func count_down() -> void:
 	if frames_to_count_down != -1:
 		frames_to_count_down -= 1
@@ -19,6 +23,11 @@ func count_down() -> void:
 func start(frames: int) -> void:
 	frames_to_count_down = frames
 	started = true
+	running[get_instance_id()] = self
+
+
+func _exit_tree() -> void:
+	running.erase(get_instance_id())
 
 
 func is_stopped() -> bool:

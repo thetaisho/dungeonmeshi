@@ -17,7 +17,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="Dungeon Meshi Fan Game"
 config/version="0.1.0"
 run/main_scene="res://rooms/title/title.tscn"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=30
 boot_splash/bg_color=Color(0, 0, 0, 0)
 boot_splash/stretch_mode=0
@@ -51,12 +51,12 @@ SignalBus="*res://resources/signal_bus.gd"
 
 window/size/viewport_width=320
 window/size/viewport_height=240
-window/size/borderless=true
-window/size/transparent=true
+window/size/borderless=false
+window/size/transparent=false
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 window/stretch/scale_mode="integer"
-window/per_pixel_transparency/allowed=true
+window/per_pixel_transparency/allowed=false
 window/vsync/vsync_mode=0
 
 [editor_plugins]
@@ -262,8 +262,11 @@ stick_down={
 
 common/physics_ticks_per_second=30
 common/physics_jitter_fix=0.0
+common/max_physics_steps_per_frame=3
 
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)

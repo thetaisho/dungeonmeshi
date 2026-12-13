@@ -1,4 +1,4 @@
-extends Node
+extends RefCounted #--- was a Node, which leaked one orphan node per InLevel.new()
 class_name InLevel
 
 static func get_kiss_value():
