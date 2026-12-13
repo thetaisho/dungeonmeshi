@@ -102,7 +102,7 @@ func generate_texture(textures_to_use: Array[Texture2D]):
 
 
 func set_size(multipier: int, room_name: StringName, both_displayed: bool = false):
-	var room_height: int = int(Rooms.room_database[room_name]["room"]["size"]["height"])
+	var room_height: int = int(RoomData.get_room(room_name)["room"]["size"]["height"])
 	var pixels: int = multipier * default_region_size.x
 	background1.offset.x = -pixels
 	if not both_displayed:

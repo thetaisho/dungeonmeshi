@@ -1,6 +1,20 @@
 class_name ObjectDatabase
 
 const object_database = {
+	"cooking" : {
+		"object_id" : 9001,
+		"sprite" : null,
+		"solid" : false,
+		"visible" : true,
+		"depth" : 0,
+		"persistent" : false,
+		"parent" : null,
+		"mask" : null,
+		"groups" : ['cooking'],
+		"static" : true,
+		"events" : ['create', 'step'],
+		"folder_path" : "res://objects/cooking/cooking.tscn",
+		},
 	"bricks" : {
 		"object_id" : 578,
 		"sprite" : null,

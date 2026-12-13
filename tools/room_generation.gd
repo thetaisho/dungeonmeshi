@@ -16,8 +16,7 @@ func generate_room(room_name: String):
 	set_up_background()
 	set_up_tiles()
 	
-	var room_database = rooms.room_database
-	var room_data = room_database[room_name]
+	var room_data = RoomData.get_room(room_name)
 	var room_instances = room_data['room']['instances']['instance']
 	var objects_in_level: Array
 	
@@ -68,14 +67,14 @@ func set_up_view() -> void:
 
 	var object_following = ""
 	var delayed_object_setup: bool = false
-	var entry = rooms.room_database[current_room]["room"]["views"]["view"][0]["object_following"]
+	var entry = RoomData.get_room(current_room)["room"]["views"]["view"][0]["object_following"]
 	if entry.has("#text"):
 		object_following = entry["#text"]
 	var border = Vector2(int(entry["h_border"]), int(entry["v_border"]))
 	if current_room == "intro":
 		border.x = 128 #--- view in intro seems to have a bug/quirk where the player starting at -32 offsets the border somehow.
 					   #--- so having it at 160 was done to offset this. correcting this manually as we don't have this issue
-	var room_size = rooms.room_database[current_room]["room"]["size"]
+	var room_size = RoomData.get_room(current_room)["room"]["size"]
 	var level_boundaries = Vector2(int(room_size["width"]), int(room_size["height"]))
 	var view: View = Engine.get_main_loop().get_first_node_in_group("view")
 	var centered: bool = true
@@ -89,8 +88,8 @@ func set_up_view() -> void:
 func set_up_background() -> void:
 	var rooms = Rooms.new()
 	var current_room = gml.room_get_name()
-	var background_name = rooms.room_database[current_room]["room"]["backgrounds"]["background_def"][0]["background_image"]
-	var room_size = rooms.room_database[current_room]["room"]["size"]
+	var background_name = RoomData.get_room(current_room)["room"]["backgrounds"]["background_def"][0]["background_image"]
+	var room_size = RoomData.get_room(current_room)["room"]["size"]
 	var level_boundaries = Vector2(int(room_size["width"]), int(room_size["height"]))
 	
 	var background_node: TextureRect = Engine.get_main_loop().get_first_node_in_group("background")
@@ -106,7 +105,7 @@ func set_up_background() -> void:
 func set_up_tiles() -> void:
 	var rooms = Rooms.new()
 	var current_room = gml.room_get_name()
-	var tiles = rooms.room_database[current_room]["room"]["tiles"]
+	var tiles = RoomData.get_room(current_room)["room"]["tiles"]
 	if tiles != null:
 		var tiles_entry = tiles["tile"]
 		if tiles_entry is Dictionary:

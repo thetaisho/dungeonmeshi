@@ -4534,11 +4534,7 @@ func animation_end() -> void:
 				MiscScripts.scr_clear_globals()
 				gml.room_goto("level_editor")
 			
-			elif (global.level_type == 1): gml.room_goto("transition2")
-			elif (global.level_type == 2): gml.room_goto("transition3")
-			elif (global.level_type == 3): gml.room_goto("transition4")
-			elif (global.level_type == 4): gml.room_goto("transition4")
-			else: gml.room_goto("transition1")
+			else: gml.room_goto("cooking") #--- every floor ends with a meal now (this replaced the stats screens)
 		
 		elif (p_exit == x_start):
 		

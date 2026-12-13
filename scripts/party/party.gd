@@ -98,6 +98,12 @@ var demo_tick: int = 0
 
 func run_demo_input() -> void:
 	demo_tick += 1
+	if InLevel.is_room("cooking"):
+		#--- in the kitchen: tap roughly on the beat
+		keyboard_input.is_ai = true
+		keyboard_input.ai_held.clear()
+		if demo_tick % 15 == 0: keyboard_input.ai_held[&"attack"] = true
+		return
 	keyboard_input.is_ai = true
 	var keys: Dictionary = keyboard_input.ai_held
 	keys.clear()
@@ -278,6 +284,16 @@ func resource_text(member: Dictionary) -> String:
 	if member.has("mana"): return str(member["mana"])
 	if HeroClasses.CLASSES[member["class_id"]].has("quiver"): return str(global.arrows)
 	return ""
+
+
+var cooking_bonus: int = 0 #--- extra health per meal, bought in town
+
+
+func eat(amount: int) -> void:
+	#--- everyone still standing recovers; class resources are topped up
+	for member in members:
+		if member["hp"] > 0: member["hp"] = min(member["hp"] + amount, member["max_hp"])
+	refill_resources()
 
 
 func hp_of(hero: Object) -> int:

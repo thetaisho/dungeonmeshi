@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://objects/cooking/cooking.gd" id="1_cook"]
+[ext_resource type="PackedScene" uid="uid://dicegcuj450ms" path="res://scenes/sprite.tscn" id="2_cook"]
+[ext_resource type="Script" uid="uid://c1neobjpni3hf" path="res://scenes/sprite.gd" id="3_cook"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cook"]
+resource_local_to_scene = true
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="Cooking" type="Node2D" node_paths=PackedStringArray("animated_sprite_node")]
+script = ExtResource("1_cook")
+animated_sprite_node = NodePath("Sprite")
+object_name = "cooking"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["animated_sprite"] instance=ExtResource("2_cook")]
+visible = false
+sprite_frames = SubResource("SpriteFrames_cook")
+centered = false
+script = ExtResource("3_cook")

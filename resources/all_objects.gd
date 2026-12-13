@@ -31,6 +31,7 @@ const stars_room = 'res://objects/stars_room/stars_room.tscn' # DONE
 const sun_room = 'res://objects/sun_room/sun_room.tscn' # DONE
 const title = 'res://objects/title/title.tscn' # PROGRESS
 const transition = 'res://objects/transition/transition.tscn' # DONE
+const cooking = 'res://objects/cooking/cooking.tscn'
 
 
 #basis

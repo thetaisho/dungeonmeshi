@@ -51,6 +51,12 @@ func create():
 		for arg: String in user_args:
 			if arg.begins_with("--level="): global.curr_level = int(arg.trim_prefix("--level="))
 		global.game_start = true
+		if "--cook" in user_args: #--- straight to the kitchen with a stocked pantry
+			for monster in [&"bat", &"bat", &"snake", &"spider", &"frog"]: Pantry.add_from_monster(monster)
+			Party.members[0]["hp"] = 1
+			global.curr_level += 1
+			gml.room_goto.call_deferred("cooking")
+			return
 		gml.room_goto.call_deferred("level2" if global.curr_level >= 9 and global.curr_level <= 12 else "level")
 
 func step():

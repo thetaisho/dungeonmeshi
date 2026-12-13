@@ -162,6 +162,7 @@ func create():
 
 
 func destroy():
+	if hp < 1 and InLevel.is_level(): Pantry.add_from_monster(object_name) #--- killed (not just removed off-screen): the party keeps what is edible
 	if (bomb_id):
 
 		bomb_id.enemy_id = 0
