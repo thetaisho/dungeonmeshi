@@ -7,6 +7,7 @@ extends RefCounted
 #--- new room -> the database room it borrows its size, view and background from, and its own objects
 const EXTRA_ROOMS: Dictionary = {
 	"cooking": {"shell": "transition1", "objects": [["cooking", 0, 0]]},
+	"town": {"shell": "title", "objects": [["town", 0, 0]], "background": ""},
 }
 
 static var built: Dictionary = {}
@@ -28,6 +29,6 @@ static func get_room(room_name: String) -> Dictionary:
 	room["room"]["instances"]["instance"] = instances
 	if extra.has("background"):
 		room["room"]["backgrounds"]["background_def"][0]["background_image"] = extra["background"]
-	if extra.has("tiles"): room["room"]["tiles"] = extra["tiles"]
+	room["room"]["tiles"] = extra.get("tiles", null) #--- the shell's decoration tiles are not wanted
 	built[room_name] = room
 	return room

@@ -3,10 +3,12 @@ class_name SavingLoading
 
 
 static func save_game() -> void:
+	if Party.demo: return #--- self-playing test runs never touch the real save
 	var handle_stats = load("res://scripts/saving_loading/stats/handle_stats.gd").new()
 	var saved_data: Dictionary = handle_stats.generate_dictionary()
 	for highscore in global.highscore:
 		saved_data["highscore" + str(highscore)] = global.highscore[highscore]
+	saved_data["party"] = Party.save_data()
 	var file: FileAccess = FileAccess.open("user://save.json", FileAccess.WRITE)
 	var json = JSON.stringify(saved_data)
 	file.store_string(json)
@@ -24,6 +26,7 @@ static func load_game() -> void:
 	handle_stats.set_values_from_stats(saved_data)
 	for highscore in global.highscore:
 		global.highscore[highscore] = saved_data["highscore" + str(highscore)]
+	if !Party.demo: Party.load_data(saved_data.get("party", {}))
 
 
 static func save_settings() -> void:

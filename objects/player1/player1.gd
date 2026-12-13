@@ -176,6 +176,24 @@ var test: bool = true
 var swing_recover: int = 0 #--- ticks until this hero may attack again
 
 
+func revive_at(spot: Vector2, health: int) -> void: #--- brought back by the revival team
+	member["hp"] = health
+	position = spot
+	x_vel = 0
+	y_vel = 0
+	blink = 60
+	invincible = 60
+	fall_timer = 0
+	stunned = false
+	stun_timer = 0
+	visible = true
+	active = true
+	dead = false
+	state = STANDING
+	reset_interpolation_this_frame = true
+	gml.instance_create(position.x, position.y, Objects.poof, self)
+
+
 func can_use_ranged_attack() -> bool:
 	if hero_class["attack"] == "fireball": return member.get("mana", 0) > 0
 	return true
@@ -389,10 +407,8 @@ func step_function_1() -> void:
 
 func prevent_player_death() -> void:
 	# prevent player from dying on title screen
-	if (InLevel.is_room("title") or InLevel.is_room("highscores")):
-
-		if (global.is_tunnel_man): global.plife = 2
-		else: global.plife = 4
+	if (InLevel.is_room("title") or InLevel.is_room("town")):
+		member["hp"] = member["max_hp"]
 	
 func cap_hud_values() -> void:
 	if (global.plife > 99): global.plife = 99
@@ -814,7 +830,7 @@ func check_attack_button_on_death() -> void:
 		k_attack_pressed = input.check_attack_pressed()
 	
 func check_bomb_pressed() -> void:
-	if (global.plife > 0): k_bomb_pressed = input.check_bomb_pressed()
+	if (global.plife > 0 and !InLevel.is_room("town")): k_bomb_pressed = input.check_bomb_pressed() #--- no bombs in town
 	else: k_bomb_pressed = false
 	
 func check_rope_pressed() -> void:
@@ -1351,7 +1367,9 @@ func game_over() -> void:
 			
 			else:
 			
+				Party.settle_failed_run()
 				MiscScripts.scr_clear_globals()
+				SavingLoading.save_game()
 				gml.room_goto("title") #--- game over returns to the dungeon-entrance hub
 
 
@@ -2333,6 +2351,7 @@ func handle_ankh_revival() -> void:
 				global.plife = 0
 				dead = true #--- this hero is down; the run only ends when the whole party is
 				Audio.play_sound(global.snd_die)
+				Party.hero_fell(member_index)
 				if !Party.all_dead():
 					global.message = hero_class["name"] + " HAS FALLEN!"
 					global.message2 = ""

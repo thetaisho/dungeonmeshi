@@ -188,7 +188,7 @@ var mini2: int
 var mini3: int
 var misc_deaths: Dictionary[int, int] = {0 : 0, 1 : 0, 2 : 0, 3 : 0, 4 : 0, 5 : 0, \
 				6 : 0, 7 : 0, 8 : 0, 9 : 0, 10 : 0, 11 : 0}
-var money
+var money = 0 #--- the party's gold: kept between runs, loaded from the save
 var monkeys
 var murderer = false
 var mus_boss

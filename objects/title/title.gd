@@ -39,6 +39,12 @@ func create():
 	gml.instance_create(320, 96, Objects.brick, self)
 	gml.instance_create(336, 96, Objects.brick, self)
 
+	if Party.last_run_fee >= 0:
+		global.message = "THE PARTY WAS CARRIED BACK UP."
+		global.message2 = "REVIVAL FEE: " + str(Party.last_run_fee) + " GOLD"
+		global.message_timer = 200
+		Party.last_run_fee = -1
+
 	var player = gml.instance_create(320+280, 184, Objects.player1, self)
 	player.facing = 18
 	gml.instance_create(320+280, 188, Objects.flare, self)
@@ -51,6 +57,11 @@ func create():
 		for arg: String in user_args:
 			if arg.begins_with("--level="): global.curr_level = int(arg.trim_prefix("--level="))
 		global.game_start = true
+		if "--town" in user_args:
+			global.game_start = false
+			global.money = 9000
+			gml.room_goto.call_deferred("town")
+			return
 		if "--cook" in user_args: #--- straight to the kitchen with a stocked pantry
 			for monster in [&"bat", &"bat", &"snake", &"spider", &"frog"]: Pantry.add_from_monster(monster)
 			Party.members[0]["hp"] = 1
@@ -80,9 +91,8 @@ func step():
 
 
 func leave_by_rope() -> void:
-	#--- the rope used to lead to the credits and then quit; the town replaces it in a later phase
-	global.title_start = 2
-	gml.room_restart()
+	#--- the rope used to lead to the credits and then quit; now it climbs up to the town
+	gml.room_goto("town")
 
 
 func draw():

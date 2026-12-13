@@ -20,12 +20,20 @@ func draw_game_over_screen() -> void: #--- moved from game object draw function
 					gml.draw_set_font(global.my_font)
 					gml.draw_set_color(gml.c_yellow)
 					draw_text.draw_text(88, 32+16, "GAME OVER")
+
+				if (Party.revival_offer_ticks > 0 and game.draw_status > 0):
+					#--- a wiped-out party can still pay to be brought back
+					gml.draw_set_font(global.my_font_small)
+					gml.draw_set_color(gml.c_white)
+					draw_text.draw_text(64, 144, "CALL THE REVIVAL TEAM?", "revival_offer")
+					gml.draw_set_color(gml.c_yellow)
+					draw_text.draw_text(64, 156, "PRESS " + Party.pay_button_name() + ": " + str(Party.revival_price()) + " GOLD", "revival_price")
 				
 				if (game.draw_status > 1):
 				
 					gml.draw_set_font(global.my_font_small)
 					gml.draw_set_color(gml.c_yellow)
-					draw_text.draw_text(88, 64+16, "FINAL SCORE:")
+					draw_text.draw_text(88, 64+16, "GOLD:")
 				
 				if (game.draw_status > 2):
 				
@@ -53,8 +61,8 @@ func draw_game_over_screen() -> void: #--- moved from game object draw function
 					
 					else:
 					
-						if (global.gamepad_on): str = "PRESS " + MiscScripts.scr_get_joy(global.joy_attack_val) + " FOR HIGH SCORES."
-						else: str = "PRESS " + MiscScripts.scr_get_key(global.key_attack_val) + " FOR HIGH SCORES."
+						if (global.gamepad_on): str = "PRESS " + MiscScripts.scr_get_joy(global.joy_attack_val) + " TO RETURN TO THE SURFACE."
+						else: str = "PRESS " + MiscScripts.scr_get_key(global.key_attack_val) + " TO RETURN TO THE SURFACE."
 						str_len = gml.string_length(str)*8
 						n = 320 - str_len
 						n = ceil(n / 2)

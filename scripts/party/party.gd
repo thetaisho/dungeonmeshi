@@ -61,13 +61,167 @@ func set_ai(index: int) -> void:
 	members[index]["human"] = false
 
 
+#--- town upgrades -------------------------------------------------------------------------------
+#--- Permanent, saved with the game. "level" is how many times each has been bought.
+const UPGRADES: Dictionary = {
+	&"smithy": {"name": "SMITHY", "sign": "SMITH", "effect": "+1 MAX HEALTH FOR EVERYONE", "price": 4000, "max_level": 4},
+	&"fletcher": {"name": "FLETCHER", "sign": "ARROW", "effect": "+4 ARROWS IN THE QUIVER", "price": 2000, "max_level": 4},
+	&"magic": {"name": "MAGIC SCHOOL", "sign": "MAGIC", "effect": "+2 MANA", "price": 3000, "max_level": 4},
+	&"outfitter": {"name": "OUTFITTER", "sign": "PACKS", "effect": "+1 STARTING BOMB AND ROPE", "price": 2500, "max_level": 4},
+	&"kitchen": {"name": "KITCHENWARE", "sign": "POTS", "effect": "MEALS HEAL +1", "price": 5000, "max_level": 2},
+}
+var upgrades: Dictionary = {&"smithy": 0, &"fletcher": 0, &"magic": 0, &"outfitter": 0, &"kitchen": 0}
+
+
+func upgrade_price(id: StringName) -> int: #--- each level costs more than the last
+	return UPGRADES[id]["price"] * (upgrades[id] + 1)
+
+
+func can_buy_upgrade(id: StringName) -> bool:
+	return upgrades[id] < UPGRADES[id]["max_level"] and global.money >= upgrade_price(id)
+
+
+func buy_upgrade(id: StringName) -> bool:
+	if !can_buy_upgrade(id): return false
+	global.money -= upgrade_price(id)
+	upgrades[id] += 1
+	reset_run() #--- in town everyone is rested, so the new maximums apply at once
+	refill_resources()
+	SavingLoading.save_game()
+	return true
+
+
+func save_data() -> Dictionary:
+	var saved: Dictionary = {"gold": global.money}
+	for id in upgrades: saved[String(id)] = upgrades[id]
+	return saved
+
+
+func load_data(saved: Dictionary) -> void: #--- tolerant of older saves that have none of this
+	global.money = int(saved.get("gold", 0))
+	for id in upgrades: upgrades[id] = int(saved.get(String(id), 0))
+	reset_run()
+
+
+#--- revival -------------------------------------------------------------------------------------
+#--- During a run the party can pay a revival team to bring back everyone who has fallen. The price is counted
+#--- per run for the whole party: half the gold for the first call, all of it for every call after that.
+#--- When a run ends with the party wiped out, getting everyone back on their feet costs a fifth of the gold.
+const REVIVAL_OFFER_TICKS: int = 300 #--- the offer stays open for ten seconds after a death
+const END_OF_RUN_FEE: float = 0.2
+var revival_calls_this_run: int = 0
+var revival_offer_ticks: int = 0
+var last_run_fee: int = -1 #--- shown once on the hub after a failed run
+
+
+func revival_price() -> int:
+	if revival_calls_this_run == 0: return int(ceil(global.money * 0.5))
+	return global.money
+
+
+func hero_fell(index: int) -> void: #--- called by a hero as it dies
+	if global.money > 0: revival_offer_ticks = REVIVAL_OFFER_TICKS
+	#--- a player whose hero is down takes over a companion who is still standing
+	if !members[index]["human"]: return
+	for other in members:
+		if other["human"] or !hero_alive(other["index"]): continue
+		move_control(index, other["index"])
+		if !borrowed_from.has(members[other["index"]]["input"]): borrowed_from[members[other["index"]]["input"]] = index
+		return
+
+
+var borrowed_from: Dictionary = {} #--- a player's input -> the member index of the hero they chose and lost
+
+
+func move_control(from_index: int, to_index: int) -> void:
+	var input: HeroInput = members[from_index]["input"]
+	for pad in claimed_pads:
+		if claimed_pads[pad] == from_index: claimed_pads[pad] = to_index
+	set_ai(from_index)
+	set_human(to_index, input)
+
+
+func return_borrowed_heroes() -> void: #--- after a revival everyone goes back to their own hero
+	for member in members:
+		if !member["human"] or !borrowed_from.has(member["input"]): continue
+		var home: int = borrowed_from[member["input"]]
+		if home != member["index"] and !members[home]["human"]: move_control(member["index"], home)
+	borrowed_from.clear()
+
+
+func update_revival_offer() -> void:
+	if revival_offer_ticks <= 0: return
+	if !all_dead(): revival_offer_ticks -= 1 #--- a wiped-out party keeps the offer until the game-over screen is left
+	if !InLevel.is_level() or global.money <= 0 or fallen_heroes().is_empty():
+		revival_offer_ticks = 0
+		return
+	global.message = "CALL THE REVIVAL TEAM?"
+	global.message2 = "PRESS " + pay_button_name() + ": " + str(revival_price()) + " GOLD"
+	global.message_timer = 2
+	for member in members:
+		if member["human"] and member["input"].check_pay_pressed():
+			member["input"].consume(&"pay")
+			call_revival()
+			return
+
+
+func pay_button_name() -> String:
+	if global.gamepad_on: return str(MiscScripts.scr_get_joy(global.joy_pay_val))
+	return str(MiscScripts.scr_get_key(global.key_pay_val))
+
+
+func fallen_heroes() -> Array:
+	var fallen: Array = []
+	for hero in heroes:
+		if is_instance_valid(hero) and !hero.is_queued_for_deletion() and hero.dead: fallen.append(hero)
+	return fallen
+
+
+func call_revival() -> void:
+	var fallen: Array = fallen_heroes()
+	if fallen.is_empty(): return
+	var wiped_out: bool = all_dead()
+	global.money -= revival_price()
+	revival_calls_this_run += 1
+	revival_offer_ticks = 0
+	var lead: GMObject = leader()
+	for hero in fallen:
+		#--- back beside a hero who is still standing, or where they fell if nobody is
+		var spot: Vector2 = hero.position if wiped_out else lead.position
+		hero.revive_at(spot, int(ceil(hero.member["max_hp"] / 2.0)))
+	return_borrowed_heroes()
+	if wiped_out:
+		#--- the game-over screen had started: put the level back on its feet
+		global.draw_hud = true
+		var game = gml.get_instance("game")
+		if game != null:
+			game.draw_status = 0
+			game.money_count = 0
+		Audio.start_music()
+	global.message = "THE REVIVAL TEAM ARRIVES!"
+	global.message2 = "GOLD LEFT: " + str(global.money)
+	global.message_timer = 120
+	Audio.play_sound(global.snd_teleport)
+
+
+func settle_failed_run() -> void:
+	#--- the whole party went down and nobody was called: reviving them back in town costs a share of the gold
+	last_run_fee = int(ceil(global.money * END_OF_RUN_FEE))
+	global.money -= last_run_fee
+	if demo: print("[demo] run failed: fee=", last_run_fee, " gold left=", global.money)
+
+
 func reset_run() -> void: #--- a new run starts: everyone back to full health
+	return_borrowed_heroes()
+	revival_calls_this_run = 0
+	revival_offer_ticks = 0
+	cooking_bonus = upgrades[&"kitchen"]
 	for member in members:
 		var hero_class: Dictionary = HeroClasses.CLASSES[member["class_id"]]
-		member["max_hp"] = hero_class["max_hp"]
+		member["max_hp"] = hero_class["max_hp"] + upgrades[&"smithy"]
 		member["hp"] = member["max_hp"]
 		if hero_class.has("max_mana"):
-			member["max_mana"] = hero_class["max_mana"]
+			member["max_mana"] = hero_class["max_mana"] + 2 * upgrades[&"magic"]
 			member["mana"] = member["max_mana"]
 
 
@@ -75,7 +229,7 @@ func refill_resources() -> void: #--- start of a run and after every meal
 	for member in members:
 		var hero_class: Dictionary = HeroClasses.CLASSES[member["class_id"]]
 		if member.has("max_mana"): member["mana"] = member["max_mana"]
-		if hero_class.has("quiver"): global.arrows = max(global.arrows, hero_class["quiver"])
+		if hero_class.has("quiver"): global.arrows = max(global.arrows, hero_class["quiver"] + 4 * upgrades[&"fletcher"])
 
 
 const MANA_TRICKLE_TICKS: int = 300 #--- one point of mana back every ten seconds
@@ -98,6 +252,29 @@ var demo_tick: int = 0
 
 func run_demo_input() -> void:
 	demo_tick += 1
+	if InLevel.is_room("town"):
+		#--- walk the street and try every door
+		keyboard_input.is_ai = true
+		keyboard_input.ai_held.clear()
+		keyboard_input.ai_held[&"right"] = true
+		if demo_tick % 6 == 0: keyboard_input.ai_held[&"up"] = true
+		return
+	if "--demo-revive" in OS.get_cmdline_user_args() and InLevel.is_level():
+		#--- scripted check of the revival prices: one hero falls, call; everyone falls, call; everyone falls, give up
+		keyboard_input.is_ai = true
+		keyboard_input.ai_held.clear()
+		if demo_tick == 60: global.money = 1000
+		if demo_tick == 100: members[1]["hp"] = 0
+		if demo_tick == 260: for member in members: member["hp"] = 0
+		if demo_tick == 400: global.money = 2000
+		if demo_tick == 420: for member in members: member["hp"] = 0
+		if demo_tick == 440: revival_offer_ticks = 0 #--- (pretend the player declined)
+		if demo_tick in [160, 330]: keyboard_input.ai_held[&"pay"] = true
+		if demo_tick in [99, 159, 162, 329, 332, 419, 425]:
+			print("[demo] tick=", demo_tick, " gold=", global.money, " hp=", members.map(func(m): return m["hp"]), " dead=", heroes.map(func(h): return is_instance_valid(h) and h.dead), " humans=", members.map(func(m): return m["human"]))
+		if demo_tick > 500 and demo_tick % 10 == 0: keyboard_input.ai_held[&"attack"] = true
+		if demo_tick % 50 == 0 and demo_tick > 500: print("[demo] tick=", demo_tick, " room=", gml.room_get_name(), " gold=", global.money)
+		return
 	if InLevel.is_room("cooking"):
 		#--- in the kitchen: tap roughly on the beat
 		keyboard_input.is_ai = true
@@ -130,6 +307,7 @@ func step() -> void: #--- once per tick, before any object steps
 				member["brain"].think(hero, member, lead, rank)
 				rank += 1
 		member["input"].poll()
+	update_revival_offer()
 
 
 func update_controllers() -> void:

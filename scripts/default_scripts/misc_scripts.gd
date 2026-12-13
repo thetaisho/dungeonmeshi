@@ -121,7 +121,9 @@ func scr_clear_globals():
 	global.flares = 3 # not used any more
 	global.arrows = 0
 
-	global.money = 0
+	#--- (gold is no longer reset here: it is kept between runs and spent in town)
+	global.bombs += Party.upgrades[&"outfitter"]
+	global.rope += Party.upgrades[&"outfitter"]
 	global.time = 0
 	global.kills = 0
 	global.damsels = 0

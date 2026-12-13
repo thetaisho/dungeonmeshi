@@ -1,6 +1,20 @@
 class_name ObjectDatabase
 
 const object_database = {
+	"town" : {
+		"object_id" : 9002,
+		"sprite" : null,
+		"solid" : false,
+		"visible" : true,
+		"depth" : 0,
+		"persistent" : false,
+		"parent" : null,
+		"mask" : null,
+		"groups" : ['town'],
+		"static" : true,
+		"events" : ['create', 'step'],
+		"folder_path" : "res://objects/town/town.tscn",
+		},
 	"cooking" : {
 		"object_id" : 9001,
 		"sprite" : null,
