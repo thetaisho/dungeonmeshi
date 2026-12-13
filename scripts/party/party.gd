@@ -85,6 +85,9 @@ func buy_upgrade(id: StringName) -> bool:
 	if !can_buy_upgrade(id): return false
 	global.money -= upgrade_price(id)
 	upgrades[id] += 1
+	if id == &"outfitter": #--- supplies for the run about to start
+		global.bombs += 1
+		global.rope += 1
 	reset_run() #--- in town everyone is rested, so the new maximums apply at once
 	refill_resources()
 	SavingLoading.save_game()
@@ -266,6 +269,27 @@ func run_demo_input() -> void:
 		if demo_tick == 200 and is_instance_valid(heroes[2]) and is_instance_valid(heroes[0]):
 			heroes[2].position = heroes[0].position + Vector2(-120, 330 if heroes[0].position.y < 270 else -330) #--- put them well out of view to show the arrow
 			heroes[2].invincible = 600
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if demo_tick % 15 == 0 and "--demo-door" in args:
+		var h = heroes[0]
+		print("[demo] tick=", demo_tick, " room=", gml.room_get_name(), " hero=", h.position if is_instance_valid(h) else null, " sprite=", h.sprite_index if is_instance_valid(h) else "", " game_start=", global.game_start, " level=", global.curr_level)
+	if "--demo-door" in args and InLevel.is_room("title"):
+		keyboard_input.is_ai = true
+		keyboard_input.ai_held.clear()
+		var hub_hero = heroes[0]
+		if is_instance_valid(hub_hero):
+			if hub_hero.position.x > 394: keyboard_input.ai_held[&"left"] = true
+			else: keyboard_input.ai_held[&"enter_door"] = true
+		return
+	if "--demo-door" in args and InLevel.is_room("town"):
+		#--- walk left into the crypt door and go in
+		keyboard_input.is_ai = true
+		keyboard_input.ai_held.clear()
+		if demo_tick > 60:
+			var h = heroes[0]
+			if is_instance_valid(h) and h.position.x > 66: keyboard_input.ai_held[&"left"] = true
+			else: keyboard_input.ai_held[&"enter_door"] = true
+		return
 	if InLevel.is_room("town"):
 		#--- walk the street and try every door
 		keyboard_input.is_ai = true
@@ -354,7 +378,8 @@ func update_camera() -> void:
 	if focus == null:
 		View.target_zoom = 1.0
 		return
-	if View.object_following != focus and is_hero(View.object_following): View.object_following = focus
+	var follows_party: bool = is_hero(View.object_following) or (View.object_following == null and InLevel.is_room("town"))
+	if View.object_following != focus and follows_party: View.object_following = focus
 	#--- pull back just enough to keep the other players in view, up to a limit
 	var half_screen: Vector2 = Vector2(160 + View.half_offset, 120)
 	var wanted: float = 1.0

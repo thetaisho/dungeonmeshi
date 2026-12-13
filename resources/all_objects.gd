@@ -33,6 +33,7 @@ const title = 'res://objects/title/title.tscn' # PROGRESS
 const transition = 'res://objects/transition/transition.tscn' # DONE
 const cooking = 'res://objects/cooking/cooking.tscn'
 const town = 'res://objects/town/town.tscn'
+const villager = 'res://objects/town/villager/villager.tscn'
 
 
 #basis

@@ -105,16 +105,18 @@ func follow(hero: GMObject, leader: GMObject, to_leader: Vector2, rank: int, key
 	var climbing: bool = hero.state == CLIMBING
 
 	#--- ladders and ropes: line up with the leader's rope and climb the same way
-	if leader.state == CLIMBING or climbing:
+	if climbing and leader.state != CLIMBING:
+		#--- on a rope or ladder the leader is not using: climb down to their level, then let go toward them
+		if to_leader.y > 6: keys[&"down"] = true
+		else:
+			keys[&"jump"] = true
+			keys[&"left" if to_leader.x < 0 else &"right"] = true
+		return
+	if leader.state == CLIMBING:
 		if abs(to_leader.x) > 3 and !climbing:
 			keys[&"left" if to_leader.x < 0 else &"right"] = true
-		if to_leader.y < -6:
-			keys[&"up"] = true
-		elif to_leader.y > 6:
-			if climbing: keys[&"down"] = true
-		elif climbing and leader.state != CLIMBING:
-			keys[&"jump"] = true #--- the leader stepped off: hop off too
-			keys[&"left" if to_leader.x < 0 else &"right"] = true
+		if to_leader.y < -6: keys[&"up"] = true
+		elif to_leader.y > 6 and climbing: keys[&"down"] = true
 		if climbing or abs(to_leader.x) <= 3: return
 
 	var direction: int = 0

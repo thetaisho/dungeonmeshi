@@ -10,6 +10,8 @@ const ACTIONS: Array[StringName] = [&"left", &"right", &"up", &"down", &"jump", 
 	&"item", &"flare", &"pay", &"run", &"start", &"enter_door"]
 #--- analogue stick directions count as the matching d-pad direction
 const STICK_ALIASES: Dictionary = {&"left": &"stick_left", &"right": &"stick_right", &"up": &"stick_up", &"down": &"stick_down"}
+#--- doors open with the "enter door" button, the stick pushed up (as the original input code allowed), or d-pad up
+const DOOR_ALIASES: Array[StringName] = [&"stick_up", &"up"]
 
 var use_keyboard: bool = false
 var pads: Array[int] = [] #--- joypad device ids this player owns
@@ -49,6 +51,9 @@ func read(action: StringName) -> bool:
 		return ai_held.get(action, false)
 	if read_action(action): return true
 	if STICK_ALIASES.has(action) and read_action(STICK_ALIASES[action]): return true
+	if action == &"enter_door":
+		for alias in DOOR_ALIASES:
+			if read(alias): return true
 	return false
 
 

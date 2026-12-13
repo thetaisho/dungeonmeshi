@@ -9,11 +9,26 @@ func _ready():
 var darkness
 var need_dark
 var state
+static var autostart_used: bool = false #--- testing aid below fires once per launch
+static var booted: bool = false
 @onready var draw_text: Node2D = $DrawText
 
 
 func create():
-	#--- this room is now the dungeon-entrance hub: one door down into the dungeon and a rope up to town
+	#--- this room is the dungeon-entrance hub: reached through the crypt door in town, with the door down into
+	#--- the dungeon and the rope back up to town. The game boots here but goes straight up to town first.
+	var boot_args: PackedStringArray = OS.get_cmdline_user_args()
+	if !booted:
+		booted = true
+		if !("--autostart" in boot_args):
+			darkness = 0 #--- read by the screen fade even on the frame this room hands over to town
+			need_dark = false
+			state = 0
+			fade_out = false
+			global.title_start = 2
+			gml.room_goto.call_deferred("town")
+			return
+
 	global.lake = false
 	global.cemetary = false
 
@@ -39,12 +54,6 @@ func create():
 	gml.instance_create(320, 96, Objects.brick, self)
 	gml.instance_create(336, 96, Objects.brick, self)
 
-	if Party.last_run_fee >= 0:
-		global.message = "THE PARTY WAS CARRIED BACK UP."
-		global.message2 = "REVIVAL FEE: " + str(Party.last_run_fee) + " GOLD"
-		global.message_timer = 200
-		Party.last_run_fee = -1
-
 	var player = gml.instance_create(320+280, 184, Objects.player1, self)
 	player.facing = 18
 	gml.instance_create(320+280, 188, Objects.flare, self)
@@ -53,7 +62,8 @@ func create():
 
 	#--- testing aid: "-- --autostart" (optionally "--level=N") skips the hub and drops straight into a level
 	var user_args: PackedStringArray = OS.get_cmdline_user_args()
-	if "--autostart" in user_args and !global.game_start:
+	if "--autostart" in user_args and !global.game_start and !autostart_used:
+		autostart_used = true
 		for arg: String in user_args:
 			if arg.begins_with("--level="): global.curr_level = int(arg.trim_prefix("--level="))
 		global.game_start = true

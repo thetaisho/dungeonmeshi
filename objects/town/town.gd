@@ -1,9 +1,9 @@
 extends GMObject
-#--- The town above the dungeon. The party walks along one street; each building sells a permanent upgrade
-#--- paid for with the gold brought back from runs. The stairwell at the far end leads back down to the
-#--- dungeon entrance.
+#--- The town above the dungeon, where every run starts and ends. The party appears beside the crypt door, which
+#--- leads down to the dungeon entrance; along the street each building sells a permanent upgrade paid for with
+#--- the gold brought back from runs. Townsfolk wander about.
 #---
-#--- Stand in front of a door to see what it sells, press UP to buy.
+#--- Stand in front of a shop door to see what it sells, press UP to buy. Enter the crypt door to go down.
 
 const FONT_THEME: Theme = preload("res://scenes/font.tres")
 const STREET_Y: int = 192 #--- top of the ground
@@ -11,12 +11,16 @@ const ROOM_WIDTH: int = 640
 const SHOP_ORDER: Array[StringName] = [&"smithy", &"fletcher", &"magic", &"outfitter", &"kitchen"]
 const SHOP_COLOURS: Array[Color] = [Color(0.62, 0.35, 0.3), Color(0.42, 0.55, 0.34), Color(0.45, 0.4, 0.66),
 	Color(0.66, 0.52, 0.3), Color(0.35, 0.52, 0.6)]
-const FIRST_SHOP_X: int = 96
+const FIRST_SHOP_X: int = 152
 const SHOP_SPACING: int = 88
 const SHOP_WIDTH: int = 56
-const EXIT_X: int = 568 #--- left edge of the stairwell down to the dungeon
+const CRYPT_DOOR: Vector2 = Vector2(56, 176) #--- the crypt door (a 16x16 door object, placed by its top-left)
+const SPAWN_X: int = 104
+const VILLAGER_COUNT: int = 6
+const SKY_Z: int = -4095 #--- behind the crypt door object, which draws very far back
+const BUILDING_Z: int = -4094
 
-var doors: Array = [] #--- {x: door centre, id: upgrade id or &"exit"}
+var doors: Array = [] #--- {x: door centre, id: upgrade id}
 var info_title: Label
 var info_detail: Label
 var gold_label: Label
@@ -31,12 +35,23 @@ func create():
 	global.message2 = ""
 	global.message_timer = 0
 	Screen.can_pause = true
-	Party.reset_run() #--- everyone is rested in town
+	MiscScripts.scr_clear_globals() #--- town is always between runs: fresh supplies, back to level 1, everyone rested
+	global.title_start = 2
 	build_street()
 	build_scenery()
 	build_panel()
-	var player: GMObject = gml.instance_create(40, STREET_Y - 8, Objects.player1, self)
+	gml.instance_create(CRYPT_DOOR.x, CRYPT_DOOR.y, Objects.x_title, self) #--- the door type that walks the party to the entrance hub
+	for i in VILLAGER_COUNT:
+		gml.instance_create(randf_range(140, ROOM_WIDTH - 40), STREET_Y - 8, Objects.villager, self)
+	var player: GMObject = gml.instance_create(SPAWN_X, STREET_Y - 8, Objects.player1, self)
 	player.facing = 19
+	if Party.last_run_fee >= 0:
+		global.message = "THE PARTY WAS CARRIED BACK UP."
+		global.message2 = "REVIVAL FEE: " + str(Party.last_run_fee) + " GOLD"
+		global.message_timer = 200
+		Party.last_run_fee = -1
+	View.border = Vector2(150, 96) #--- the street scrolls with the party (the borrowed room shell had no camera)
+	View.object_following = player
 	Audio.play_music(global.mus_title, true)
 
 
@@ -77,13 +92,19 @@ func make_label(text: String, at: Vector2, parent: Node, colour: Color = Color.W
 
 
 func build_scenery() -> void:
-	#--- everything here is drawn behind the heroes, in room coordinates
+	#--- everything here is drawn behind the heroes and the crypt door, in room coordinates
+	var sky: Node2D = Node2D.new()
+	sky.z_index = SKY_Z
+	sky.z_as_relative = false
+	add_child(sky)
+	make_rect(Vector2(-200, -200), Vector2(ROOM_WIDTH + 400, 200 + STREET_Y), Color(0.45, 0.66, 0.86), sky) #--- sky
+	make_rect(Vector2(-200, STREET_Y - 40), Vector2(ROOM_WIDTH + 400, 40), Color(0.5, 0.7, 0.5), sky) #--- far hills
+	for i in 4: make_rect(Vector2(60 + i * 170, 30 + (i % 2) * 18), Vector2(44, 10), Color(1, 1, 1, 0.8), sky) #--- clouds
 	var scenery: Node2D = Node2D.new()
-	scenery.z_index = -50
+	scenery.z_index = BUILDING_Z
+	scenery.z_as_relative = false
 	add_child(scenery)
-	make_rect(Vector2(-200, -200), Vector2(ROOM_WIDTH + 400, 200 + STREET_Y), Color(0.45, 0.66, 0.86), scenery) #--- sky
-	make_rect(Vector2(-200, STREET_Y - 40), Vector2(ROOM_WIDTH + 400, 40), Color(0.5, 0.7, 0.5), scenery) #--- far hills
-	for i in 4: make_rect(Vector2(60 + i * 170, 30 + (i % 2) * 18), Vector2(44, 10), Color(1, 1, 1, 0.8), scenery) #--- clouds
+	build_crypt(scenery)
 
 	for i in SHOP_ORDER.size():
 		var id: StringName = SHOP_ORDER[i]
@@ -96,11 +117,23 @@ func build_scenery() -> void:
 		make_label(Party.UPGRADES[id]["sign"], Vector2(left + 8, STREET_Y - 78), scenery)
 		doors.append({"x": left + SHOP_WIDTH - 15, "id": id})
 
-	#--- the stairwell down to the dungeon
-	make_rect(Vector2(EXIT_X - 6, STREET_Y - 40), Vector2(44, 40), Color(0.4, 0.38, 0.36), scenery)
-	make_rect(Vector2(EXIT_X, STREET_Y - 32), Vector2(32, 32), Color(0.08, 0.06, 0.08), scenery)
-	make_label("DUNGEON", Vector2(EXIT_X - 12, STREET_Y - 52), scenery, Color(1, 0.9, 0.5))
-	doors.append({"x": EXIT_X + 16, "id": &"exit"})
+
+
+func build_crypt(scenery: Node2D) -> void:
+	#--- an old stone crypt around the dungeon door: two pillars, a lintel and a stepped roof, leaving the door clear
+	var stone: Color = Color(0.52, 0.5, 0.5)
+	var dark: Color = stone.darkened(0.35)
+	var door: Vector2 = CRYPT_DOOR
+	make_rect(door + Vector2(-14, -8), Vector2(14, 24), stone, scenery) #--- left pillar
+	make_rect(door + Vector2(16, -8), Vector2(14, 24), stone, scenery) #--- right pillar
+	make_rect(door + Vector2(-18, -16), Vector2(52, 8), dark, scenery) #--- lintel
+	make_rect(door + Vector2(-12, -24), Vector2(40, 8), stone, scenery) #--- roof steps
+	make_rect(door + Vector2(-4, -32), Vector2(24, 8), dark, scenery)
+	make_rect(door + Vector2(2, -38), Vector2(12, 6), stone, scenery)
+	for y in [-4, 4]: #--- worn stone joints
+		make_rect(door + Vector2(-14, y), Vector2(14, 1), dark, scenery)
+		make_rect(door + Vector2(16, y), Vector2(14, 1), dark, scenery)
+	make_label("CRYPT", door + Vector2(-12, -54), scenery, Color(1, 0.9, 0.5))
 
 
 func build_panel() -> void:
@@ -123,7 +156,7 @@ func door_near(hero: GMObject) -> Dictionary:
 
 func step():
 	gold_label.text = "GOLD " + str(global.money)
-	info_title.text = "WALK TO A DOOR. THE DUNGEON IS TO THE RIGHT."
+	info_title.text = "THE CRYPT LEADS DOWN. SHOPS ARE TO THE RIGHT."
 	info_detail.text = Party.hero_select_hint()
 	for member in Party.members:
 		if !member["human"]: continue
@@ -132,14 +165,6 @@ func step():
 		var door: Dictionary = door_near(hero)
 		if door.is_empty(): continue
 		var pressed: bool = member["input"].check_up_pressed()
-		if door["id"] == &"exit":
-			info_title.text = "THE WAY DOWN TO THE DUNGEON"
-			info_detail.text = "PRESS UP TO GO"
-			if pressed:
-				global.title_start = 2
-				gml.room_goto("title")
-				return
-			continue
 		show_shop(door["id"])
 		if pressed:
 			if Party.buy_upgrade(door["id"]): Audio.play_sound(global.snd_coin)

@@ -1370,7 +1370,7 @@ func game_over() -> void:
 				Party.settle_failed_run()
 				MiscScripts.scr_clear_globals()
 				SavingLoading.save_game()
-				gml.room_goto("title") #--- game over returns to the dungeon-entrance hub
+				gml.room_goto("town") #--- game over returns to town
 
 
 func set_in_game_status() -> void:

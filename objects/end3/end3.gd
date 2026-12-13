@@ -172,7 +172,7 @@ func step():
 			Audio.stop_all_music()
 			MiscScripts.scr_clear_globals()
 			global.game_start = false
-			gml.room_goto("title")
+			gml.room_goto("town")
 	
 
 
