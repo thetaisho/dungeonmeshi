@@ -7,6 +7,7 @@ func _ready():
 
 
 func _process(_delta):
+	if !visible: return
 	var fps: int = Engine.get_frames_per_second()
 	text = str(fps)
 

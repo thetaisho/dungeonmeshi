@@ -58,6 +58,9 @@ func _physics_process(delta: float) -> void:
 		var parts: String = ""
 		for section in perf_sections: parts += " %s=%.2f" % [section, perf_sections[section] / 150.0 / 1000.0]
 		print("[perf]   ms per tick:" + parts)
+		print("[perf]   fps=%d max_fps=%d process=%.2fms static=%.1fMB" % [Performance.get_monitor(Performance.TIME_FPS),
+			Engine.max_fps, Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+			Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0])
 		perf_sections.clear()
 		perf_usec_total = 0
 		perf_usec_worst = 0

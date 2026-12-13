@@ -200,6 +200,13 @@ func instance_create(x,y,obj,calling_object: GMObject = null,run_create = true) 
 		#instance.groups_in_bb = calling_object.groups_in_bb.duplicate()
 		#instance.first_time_entered = true
 
+	if !is_instance_valid(objects_holder) or !objects_holder.is_inside_tree():
+		#--- the room is being torn down (e.g. a hero dying as the room changes): its holder has already left the tree, so
+		#--- the new object would never get _ready (no alarms, no sprite setup) and would only leave stale entries in
+		#--- the collision grid. Hand back the bare instance so the caller can still set fields on it, and free it.
+		instance.queue_free()
+		return instance
+
 	if objects_holder:
 		objects_holder.add_child(instance)
 	

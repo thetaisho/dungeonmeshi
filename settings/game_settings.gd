@@ -7,7 +7,7 @@ static var default_setting_values: Dictionary = {
 	"high_detail" : true,
 	"vsync" : true,
 	"fullscreen" : true,
-	"frame_rate" : 0,
+	"frame_rate" : 60, #--- 0 (uncapped) used to be the default and let a 320x240 game render 1000+ fps when vsync was not applied
 	"show_fps" : false,
 	"force_integer_scaling" : false,
 	
@@ -66,6 +66,7 @@ static var vsync: bool = false:
 			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
 		else:
 			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+		apply_frame_rate_cap() #--- "uncapped" is only safe while vsync limits it
 		
 static var fullscreen: bool = false:
 	set(value):
@@ -76,14 +77,32 @@ static var fullscreen: bool = false:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 			GameInitialization.initalize_window()
 
-static var frame_rate: int = 0:
+static var frame_rate: int = 60:
 	set(value):
 		frame_rate = value
-		Engine.max_fps = value
-		
+		apply_frame_rate_cap()
+
 		if value == 30: smooth_motion = false
 		else: smooth_motion = true
 		SignalBus.emit_signal("fps_setting_changed")
+
+
+#--- the game only simulates 30 ticks a second, so drawing far beyond the screen's refresh rate is wasted work.
+#--- "uncapped" (0) is left to vsync; when vsync is off (or not applied, e.g. when the game is embedded in the
+#--- editor) it is held to the screen's refresh rate instead of being truly unlimited.
+static var window_focused: bool = true
+
+
+static func effective_max_fps() -> int:
+	if !window_focused: return 30 #--- in the background: keep the machine free for whatever has focus
+	if frame_rate > 0: return frame_rate
+	if vsync: return 0
+	var refresh: float = DisplayServer.screen_get_refresh_rate()
+	return int(round(refresh)) if refresh > 0 else 144
+
+
+static func apply_frame_rate_cap() -> void:
+	Engine.max_fps = effective_max_fps()
 
 
 static var window_scale: int = 5:

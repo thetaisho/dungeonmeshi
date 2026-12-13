@@ -11,6 +11,13 @@ func _ready() -> void:
 	load_all_objects()
 
 
+func _notification(what: int) -> void:
+	#--- drop to a low frame rate while another window (the editor, a browser...) has focus
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		GameSettings.window_focused = what == NOTIFICATION_APPLICATION_FOCUS_IN
+		GameSettings.apply_frame_rate_cap()
+
+
 func initalize_window() -> void: #--- gets called upon window scale being set when settings are loaded
 	window.transparent = false
 	window.borderless = false

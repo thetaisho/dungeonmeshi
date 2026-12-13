@@ -8,13 +8,21 @@ const ARROW_LENGTH: float = 9.0
 const ARROW_HALF_WIDTH: float = 6.0
 const FONT: Font = preload("res://fonts/small_font.png")
 
+#--- what was drawn last: [shape, tint, letter, letter position] per arrow. The canvas is only redrawn when this
+#--- changes, instead of every rendered frame.
+var arrows: Array = []
+
 
 func _process(_delta: float) -> void:
-	queue_redraw()
+	var now: Array = build_arrows()
+	if now != arrows:
+		arrows = now
+		queue_redraw()
 
 
-func _draw() -> void:
-	if View.viewport == null: return
+func build_arrows() -> Array:
+	var result: Array = []
+	if View.viewport == null: return result
 	var screen: Vector2 = View.viewport.get_visible_rect().size
 	var centre: Vector2 = screen / 2
 	for member in Party.members:
@@ -28,8 +36,15 @@ func _draw() -> void:
 		var back: Vector2 = tip - direction * ARROW_LENGTH
 		var side: Vector2 = direction.orthogonal() * ARROW_HALF_WIDTH
 		var shape: PackedVector2Array = [tip + direction * 3, back + side, back - side]
-		draw_colored_polygon(shape, hero_class["tint"])
-		draw_polyline([shape[0], shape[1], shape[2], shape[0]], Color.BLACK, 1.0)
 		#--- the hero's initial sits just behind the arrow
 		var letter_at: Vector2 = (back - direction * 8).clamp(Vector2(4, 10), screen - Vector2(10, 4))
-		draw_string(FONT, letter_at + Vector2(-3, 3), hero_class["name"].left(1), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, hero_class["tint"])
+		result.append([shape, hero_class["tint"], hero_class["name"].left(1), letter_at])
+	return result
+
+
+func _draw() -> void:
+	for arrow in arrows:
+		var shape: PackedVector2Array = arrow[0]
+		draw_colored_polygon(shape, arrow[1])
+		draw_polyline([shape[0], shape[1], shape[2], shape[0]], Color.BLACK, 1.0)
+		draw_string(FONT, arrow[3] + Vector2(-3, 3), arrow[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, arrow[1])
