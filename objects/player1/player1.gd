@@ -4567,8 +4567,10 @@ func animation_end() -> void:
 				global.first_time = false
 				gml.room_goto("tutorial") #---[FLAG] check if this is what the actual code is
 			
-			elif (global.level_type == 2): gml.room_goto("level2")
-			else: gml.room_goto("level")
+			else:
+				Party.use_bought_supplies() #--- the run has them now; a failed run doesn't hand them back
+				if (global.level_type == 2): gml.room_goto("level2")
+				else: gml.room_goto("level")
 		
 		elif (p_exit == x_tutorial):
 		

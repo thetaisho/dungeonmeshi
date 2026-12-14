@@ -124,6 +124,8 @@ func scr_clear_globals():
 	#--- (gold is no longer reset here: it is kept between runs and spent in town)
 	global.bombs += Party.upgrades[&"outfitter"]
 	global.rope += Party.upgrades[&"outfitter"]
+	global.bombs += Party.supplies_bought[&"bombs"] #--- bought in town for this run
+	global.rope += Party.supplies_bought[&"ropes"]
 	global.time = 0
 	global.kills = 0
 	global.damsels = 0

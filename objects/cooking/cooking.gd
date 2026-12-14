@@ -46,7 +46,7 @@ const INGREDIENT_COLOURS: Dictionary = {
 	"MAN-EATING PLANT": Color(0.3, 0.7, 0.32), "FISH": Color(0.56, 0.72, 0.88), "BIG FISH": Color(0.4, 0.56, 0.82),
 	"SCARAB": Color(0.26, 0.58, 0.58), "YETI MEAT": Color(0.92, 0.88, 0.82), "MYSTERY MEAT": Color(0.72, 0.42, 0.82),
 	"TREE NUTS": Color(0.68, 0.47, 0.26), "HERBS": Color(0.36, 0.66, 0.3), "MUSHROOM": Color(0.88, 0.78, 0.62),
-	"ROOT": Color(0.82, 0.62, 0.36),
+	"ROOT": Color(0.82, 0.62, 0.36), "GRAVE MOSS": Color(0.4, 0.52, 0.3),
 }
 const STEW_COLOUR: Color = Color(0.84, 0.58, 0.24)
 

@@ -1,8 +1,10 @@
 extends GMObject
 #--- The town above the dungeon, where every run starts and ends. The whole scene is one painted backdrop: a market
-#--- arcade high above the rooftops, under the city wall. The party walks along the arcade's ledge. Four of its arches
-#--- and one round the corner on the shaded side hold the upgrade stalls; the low dark doorway in the fifth arch is
-#--- the crypt door down to the dungeon entrance. Townsfolk keep the stalls and wander the ledge.
+#--- arcade high above the rooftops, under the city wall. The party walks along the arcade's ledge, inside the
+#--- arcade: the painted pillars are copied onto a layer in front of everyone, so people pass behind them. Four of its
+#--- arches and one round the corner on the shaded side hold the upgrade stalls, and the other two on that side sell
+#--- ropes and bombs outright; the low dark doorway in the fifth arch is the crypt door down to the dungeon entrance.
+#--- Townsfolk keep the stalls and wander the ledge.
 #---
 #--- Scale: the painting is laid into the world at ART_SCALE, so a 16-pixel hero stands as tall as the people the
 #--- painter put in its arches. The camera then pulls back until the painting fills the screen, so everyone looks
@@ -23,8 +25,13 @@ const STALLS: Array[Dictionary] = [
 	{"id": &"magic", "left": 649.0, "right": 703.0, "top": 562.0, "shaded": false},
 	{"id": &"outfitter", "left": 724.0, "right": 780.0, "top": 561.0, "shaded": false},
 	{"id": &"kitchen", "left": 927.5, "right": 971.0, "top": 559.0, "shaded": true},
+	{"id": &"ropes", "left": 997.5, "right": 1041.0, "top": 562.0, "shaded": true},
+	{"id": &"bombs", "left": 1065.0, "right": 1106.0, "top": 565.0, "shaded": true},
 ]
 const CRYPT_ART: Rect2 = Rect2(834.5, 597.5, 22.5, 55.0) #--- the low doorway in the fifth arch
+const CRYPT_ARCH: Dictionary = {"left": 802.0, "right": 857.0, "top": 560.0} #--- the fifth arch itself
+const FACADE_ART: Rect2i = Rect2i(440, 500, 720, 160) #--- the arcade front, from the roof line to below the ledge
+const PILLAR_Z: int = 3000 #--- in front of every character
 const SPAWN_ART_X: float = 792.0
 const WANDERER_COUNT: int = 3
 const BACKDROP_Z: int = -4095
@@ -42,7 +49,10 @@ const STEEL: Color = Color(0.76, 0.79, 0.82)
 const STEEL_DARK: Color = Color(0.46, 0.49, 0.54)
 const LEATHER: Color = Color(0.52, 0.35, 0.23)
 const STALL_COLOURS: Dictionary = {&"smithy": Color(0.70, 0.34, 0.26), &"fletcher": Color(0.44, 0.56, 0.37),
-	&"magic": Color(0.48, 0.37, 0.60), &"outfitter": Color(0.80, 0.61, 0.30), &"kitchen": Color(0.36, 0.52, 0.64)}
+	&"magic": Color(0.48, 0.37, 0.60), &"outfitter": Color(0.80, 0.61, 0.30), &"kitchen": Color(0.36, 0.52, 0.64),
+	&"ropes": Color(0.30, 0.55, 0.50), &"bombs": Color(0.88, 0.48, 0.20)}
+const ROPE: Color = Color(0.78, 0.66, 0.45)
+const BOMB: Color = Color(0.2, 0.2, 0.24)
 const HIGHLIGHT: Color = Color(1.2, 1.15, 1.05) #--- a stall someone is standing at brightens a little
 
 var floor_y: int
@@ -76,6 +86,7 @@ func create():
 	build_backdrop()
 	build_panel()
 	for stall in STALLS: build_stall(stall)
+	build_pillars()
 	crypt_prompt = make_prompt(Vector2(crypt_x, (CRYPT_ART.position.y - 40) * ART_SCALE))
 
 	var door: GMObject = gml.instance_create(roundi(crypt_x) - 8, floor_y - 16, Objects.x_title, self) #--- walks the party to the entrance hub
@@ -147,6 +158,46 @@ func build_backdrop() -> void:
 	add_child(art)
 
 
+func build_pillars() -> void:
+	#--- the arcade front again, with every arch opening cut out, drawn over the people walking along the ledge
+	var painting: Image = BACKDROP.get_image()
+	if painting.is_compressed(): painting.decompress()
+	var facade: Image = painting.get_region(FACADE_ART)
+	facade.clear_mipmaps()
+	facade.convert(Image.FORMAT_RGBA8)
+	var openings: Array[Dictionary] = [CRYPT_ARCH]
+	openings.append_array(STALLS)
+	for arch in openings: cut_arch(facade, arch)
+	facade.generate_mipmaps()
+	var pillars: Sprite2D = Sprite2D.new()
+	pillars.texture = ImageTexture.create_from_image(facade)
+	pillars.centered = false
+	pillars.position = Vector2(FACADE_ART.position) * ART_SCALE
+	pillars.scale = Vector2(ART_SCALE, ART_SCALE)
+	pillars.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	pillars.z_index = PILLAR_Z
+	pillars.z_as_relative = false
+	add_child(pillars)
+
+
+func cut_arch(facade: Image, arch: Dictionary) -> void:
+	#--- a round-headed opening: straight sides up to a half circle whose crown is the arch's top. Only the alpha is
+	#--- cleared, so linear filtering at the edges blends with the painting's own colours rather than black.
+	var left: float = arch["left"]
+	var right: float = arch["right"]
+	var radius: float = (right - left) / 2
+	var centre: Vector2 = Vector2(left + radius, arch["top"] + radius)
+	for y in range(int(arch["top"]), FACADE_ART.end.y):
+		for x in range(floori(left), ceili(right)):
+			var at: Vector2 = Vector2(x + 0.5, y + 0.5)
+			if at.x < left or at.x > right: continue
+			if at.y < centre.y and at.distance_to(centre) > radius: continue
+			var pixel: Vector2i = Vector2i(x, y) - FACADE_ART.position
+			var colour: Color = facade.get_pixelv(pixel)
+			colour.a = 0.0
+			facade.set_pixelv(pixel, colour)
+
+
 #--- stalls -------------------------------------------------------------------------------------------------------
 #--- Each stall is drawn in backdrop pixels, from the floor of its arch (y up is negative): an awning across the
 #--- arch, a counter with a cloth in the stall's colour, its wares, and a keeper standing behind the counter.
@@ -168,6 +219,8 @@ func build_stall(stall: Dictionary) -> void:
 		&"magic": magic_wall(width)
 		&"outfitter": outfitter_wall(width)
 		&"kitchen": kitchen_wall(width)
+		&"ropes": ropes_wall(width)
+		&"bombs": bombs_wall(width)
 
 	var front: Node2D = stall_layer(origin, STALL_FRONT_Z)
 	pen = front
@@ -179,6 +232,8 @@ func build_stall(stall: Dictionary) -> void:
 		&"magic": magic_wares(width)
 		&"outfitter": outfitter_wares(width, colour)
 		&"kitchen": kitchen_wares(width)
+		&"ropes": ropes_wares(width)
+		&"bombs": bombs_wares(width)
 	awning(width, colour)
 
 	var centre_x: float = (stall["left"] + stall["right"]) / 2 * ART_SCALE
@@ -367,6 +422,58 @@ func kitchen_wares(w: float) -> void:
 		stroke(PackedVector2Array([loaf + Vector2(-1.2, -1), loaf + Vector2(0.2, -1.6)]), 0.5, Color(0.95, 0.78, 0.5))
 
 
+func ropes_wall(w: float) -> void:
+	for x in [8.0, w - 8.0]: #--- two coils hung on pegs
+		box(x - 0.8, -52, 1.6, 2.5, WOOD_DARK)
+		rope_coil(Vector2(x, -42), Vector2(4.6, 6.5), 3)
+
+
+func ropes_wares(w: float) -> void:
+	for i in 3: #--- a pile of coils, the top one smaller
+		rope_coil(Vector2(w * 0.3 + (i % 2) * 1.2, -21.6 - i * 2.4), Vector2(6.5 - i * 0.9, 1.9), 2)
+	var cx: float = w * 0.76 #--- a spool lying on its side
+	box(cx - 4, -27, 8, 7.5, ROPE)
+	for i in 4: box(cx - 4, -26 + i * 1.8, 8, 0.5, ROPE.darkened(0.3))
+	box(cx - 5.2, -28, 1.4, 9.5, WOOD_DARK)
+	box(cx + 3.8, -28, 1.4, 9.5, WOOD_DARK)
+
+
+func rope_coil(centre: Vector2, radius: Vector2, rings: int) -> void:
+	for r in rings:
+		var shrink: float = 1.0 - r * 0.22
+		var ring: PackedVector2Array = []
+		for i in 21: ring.append(centre + Vector2(cos(i * TAU / 20) * radius.x, sin(i * TAU / 20) * radius.y) * shrink)
+		stroke(ring, 1.2, ROPE if r % 2 == 0 else ROPE.darkened(0.15))
+
+
+func bombs_wall(w: float) -> void:
+	box(3, -44, w - 6, 1.6, WOOD_DARK) #--- a shelf of bombs
+	for i in 3: bomb(Vector2(8 + i * (w - 16) / 2, -46.8), 2.6)
+	var sx: float = w / 2 #--- a warning sign: a bomb on a cream board
+	box(sx - 5, -40, 10, 8, CREAM)
+	box(sx - 5, -40, 10, 0.8, WOOD_DARK)
+	bomb(Vector2(sx, -35.2), 2.2)
+
+
+func bombs_wares(w: float) -> void:
+	var cx: float = w * 0.3 #--- a stack: three on the counter, two on top
+	for i in 3: bomb(Vector2(cx - 5.4 + i * 5.4, -22.2), 2.7)
+	for i in 2: bomb(Vector2(cx - 2.7 + i * 5.4, -27), 2.7)
+	cx = w * 0.76 #--- a crate of fuse cord, one end lit
+	box(cx - 5, -28, 10, 8.5, WOOD)
+	box(cx - 5, -28, 10, 1.2, WOOD_DARK)
+	box(cx - 5, -23.6, 10, 0.7, WOOD_DARK)
+	stroke(PackedVector2Array([Vector2(cx - 2, -28), Vector2(cx - 1, -31), Vector2(cx + 1.5, -32)]), 0.6, CREAM)
+	glow(Vector2(cx + 1.8, -32.2), 3, Color(1.0, 0.7, 0.3, 0.5))
+
+
+func bomb(at: Vector2, radius: float) -> void:
+	stroke(PackedVector2Array([at + Vector2(0, -radius - 0.8), at + Vector2(0.9, -radius - 2.4)]), 0.5, CREAM) #--- fuse
+	box(at.x - 0.8, at.y - radius - 1.1, 1.6, 1.3, STEEL_DARK) #--- cap
+	disc(at, Vector2(radius, radius), BOMB)
+	disc(at + Vector2(-radius, -radius) * 0.35, Vector2(radius, radius) * 0.3, Color(1, 1, 1, 0.3)) #--- shine
+
+
 #--- drawing helpers, in backdrop pixels on the current pen ---------------------------------------------------------
 func shaded(colour: Color) -> Color:
 	var result: Color = colour.lerp(SHADOW, pen_shade)
@@ -521,14 +628,14 @@ func step():
 		var id: StringName = stalls[index]["id"]
 		var pressed: bool = member["input"].check_up_pressed()
 		if pressed:
-			if Party.buy_upgrade(id): Audio.play_sound(global.snd_coin)
-			else: Audio.play_sound(global.snd_thud)
+			var bought: bool = Party.buy_supply(id) if Party.SUPPLIES.has(id) else Party.buy_upgrade(id)
+			Audio.play_sound(global.snd_coin if bought else global.snd_thud)
 		show_shop(id)
 
 	for i in stalls.size():
 		var stall: Dictionary = stalls[i]
 		for layer in stall["layers"]: layer.modulate = HIGHLIGHT if visited.has(i) else Color.WHITE
-		if visited.has(i): show_prompt(stall["prompt"], Party.UPGRADES[stall["id"]]["name"], price_text(stall["id"]))
+		if visited.has(i): show_prompt(stall["prompt"], stall_name(stall["id"]), price_text(stall["id"]))
 		else: stall["prompt"]["box"].visible = false
 	if at_crypt:
 		show_prompt(crypt_prompt, "THE CRYPT", "PRESS UP TO GO DOWN")
@@ -536,12 +643,27 @@ func step():
 	else: crypt_prompt["box"].visible = false
 
 
+func stall_name(id: StringName) -> String:
+	return Party.SUPPLIES[id]["name"] if Party.SUPPLIES.has(id) else Party.UPGRADES[id]["name"]
+
+
 func price_text(id: StringName) -> String:
+	if Party.SUPPLIES.has(id):
+		var supply: Dictionary = Party.SUPPLIES[id]
+		if Party.supply_count(id) + supply["amount"] > Party.SUPPLY_CAP: return "YOUR PACKS ARE FULL"
+		return "UP: " + str(supply["amount"]) + " " + supply["item"] + " FOR " + str(supply["price"]) + " GOLD"
 	if Party.upgrades[id] >= Party.UPGRADES[id]["max_level"]: return "SOLD OUT"
 	return "UP: BUY FOR " + str(Party.upgrade_price(id)) + " GOLD"
 
 
 func show_shop(id: StringName) -> void:
+	if Party.SUPPLIES.has(id):
+		var supply: Dictionary = Party.SUPPLIES[id]
+		info_title.text = supply["name"] + ": " + str(supply["amount"]) + " MORE " + supply["item"] + "  (HAVE " + str(Party.supply_count(id)) + ")"
+		if Party.supply_count(id) + supply["amount"] > Party.SUPPLY_CAP: info_detail.text = "YOU CAN'T CARRY ANY MORE"
+		elif global.money < supply["price"]: info_detail.text = "COSTS " + str(supply["price"]) + " GOLD - NOT ENOUGH"
+		else: info_detail.text = "PRESS UP TO BUY FOR " + str(supply["price"]) + " GOLD"
+		return
 	var shop: Dictionary = Party.UPGRADES[id]
 	var level: int = Party.upgrades[id]
 	info_title.text = shop["name"] + ": " + shop["effect"] + "  (" + str(level) + "/" + str(shop["max_level"]) + ")"

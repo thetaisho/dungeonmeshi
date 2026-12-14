@@ -68,19 +68,22 @@ func set_ai(index: int) -> void:
 
 
 #--- town upgrades -------------------------------------------------------------------------------
-#--- Permanent, saved with the game. "level" is how many times each has been bought.
+#--- Permanent, saved with the game. "level" is how many times each has been bought. Prices climb steeply: level n
+#--- costs price * (1 + 2 + ... + n), so the first level of anything is affordable after a good run or two and the
+#--- last one is a long-term goal.
 const UPGRADES: Dictionary = {
-	&"smithy": {"name": "SMITHY", "sign": "SMITH", "effect": "+1 MAX HEALTH FOR EVERYONE", "price": 4000, "max_level": 4},
-	&"fletcher": {"name": "FLETCHER", "sign": "ARROW", "effect": "+4 ARROWS IN THE QUIVER", "price": 2000, "max_level": 4},
-	&"magic": {"name": "MAGIC SCHOOL", "sign": "MAGIC", "effect": "+2 MANA", "price": 3000, "max_level": 4},
-	&"outfitter": {"name": "OUTFITTER", "sign": "PACKS", "effect": "+1 STARTING BOMB AND ROPE", "price": 2500, "max_level": 4},
-	&"kitchen": {"name": "KITCHENWARE", "sign": "POTS", "effect": "MEALS HEAL +1", "price": 5000, "max_level": 2},
+	&"smithy": {"name": "SMITHY", "sign": "SMITH", "effect": "+1 MAX HEALTH FOR EVERYONE", "price": 10000, "max_level": 4},
+	&"fletcher": {"name": "FLETCHER", "sign": "ARROW", "effect": "+4 ARROWS IN THE QUIVER", "price": 5000, "max_level": 4},
+	&"magic": {"name": "MAGIC SCHOOL", "sign": "MAGIC", "effect": "+2 MANA", "price": 8000, "max_level": 4},
+	&"outfitter": {"name": "OUTFITTER", "sign": "PACKS", "effect": "+1 STARTING BOMB AND ROPE", "price": 6000, "max_level": 4},
+	&"kitchen": {"name": "KITCHENWARE", "sign": "POTS", "effect": "MEALS HEAL +1", "price": 15000, "max_level": 2},
 }
 var upgrades: Dictionary = {&"smithy": 0, &"fletcher": 0, &"magic": 0, &"outfitter": 0, &"kitchen": 0}
 
 
-func upgrade_price(id: StringName) -> int: #--- each level costs more than the last
-	return UPGRADES[id]["price"] * (upgrades[id] + 1)
+func upgrade_price(id: StringName) -> int: #--- 1x, 3x, 6x, 10x the base price
+	var level: int = upgrades[id] + 1
+	return UPGRADES[id]["price"] * level * (level + 1) / 2
 
 
 func can_buy_upgrade(id: StringName) -> bool:
@@ -100,15 +103,69 @@ func buy_upgrade(id: StringName) -> bool:
 	return true
 
 
+#--- town supplies: bought outright for the next run only, a bundle at a time ---------------------
+const SUPPLIES: Dictionary = {
+	&"ropes": {"name": "ROPE MAKER", "item": "ROPES", "amount": 3, "price": 1500},
+	&"bombs": {"name": "BOMB SHOP", "item": "BOMBS", "amount": 3, "price": 2500},
+}
+const SUPPLY_CAP: int = 99 #--- the most a hero can carry (see player1)
+var supplies_bought: Dictionary = {&"ropes": 0, &"bombs": 0} #--- extra for the next run; added by scr_clear_globals
+
+
+func supply_count(id: StringName) -> int: #--- how many the party will set off with
+	return global.rope if id == &"ropes" else global.bombs
+
+
+func can_buy_supply(id: StringName) -> bool:
+	return global.money >= SUPPLIES[id]["price"] and supply_count(id) + SUPPLIES[id]["amount"] <= SUPPLY_CAP
+
+
+func buy_supply(id: StringName) -> bool:
+	if !can_buy_supply(id): return false
+	var amount: int = SUPPLIES[id]["amount"]
+	global.money -= SUPPLIES[id]["price"]
+	supplies_bought[id] += amount
+	if id == &"ropes": global.rope += amount
+	else: global.bombs += amount
+	SavingLoading.save_game()
+	return true
+
+
+func use_bought_supplies() -> void: #--- a run has started with them: the next one starts without
+	for id in supplies_bought: supplies_bought[id] = 0
+
+
+#--- saving --------------------------------------------------------------------------------------
+#--- Gold is saved a second after it last changed, as well as on quit: when the game runs from the editor, stopping
+#--- it kills the process without a quit notification, so saving only on close would lose a run's takings.
+const AUTOSAVE_DELAY: int = 30
+var saved_money: int = 0 #--- the gold in the save file
+var unsaved_ticks: int = 0
+var autosave: bool = !("--autostart" in OS.get_cmdline_user_args()) #--- test launches leave the real save alone
+
+
+func autosave_gold() -> void:
+	if !autosave or global.money == saved_money:
+		unsaved_ticks = 0
+		return
+	unsaved_ticks += 1
+	if unsaved_ticks >= AUTOSAVE_DELAY: SavingLoading.save_game()
+
+
 func save_data() -> Dictionary:
+	saved_money = global.money
+	unsaved_ticks = 0
 	var saved: Dictionary = {"gold": global.money}
 	for id in upgrades: saved[String(id)] = upgrades[id]
+	for id in supplies_bought: saved["bought_" + String(id)] = supplies_bought[id]
 	return saved
 
 
 func load_data(saved: Dictionary) -> void: #--- tolerant of older saves that have none of this
 	global.money = int(saved.get("gold", 0))
+	saved_money = global.money
 	for id in upgrades: upgrades[id] = int(saved.get(String(id), 0))
+	for id in supplies_bought: supplies_bought[id] = int(saved.get("bought_" + String(id), 0))
 	reset_run()
 
 
@@ -374,6 +431,7 @@ func step() -> void: #--- once per tick, before any object steps
 		member["input"].poll()
 	update_revival_offer()
 	if InLevel.is_room("title") or InLevel.is_room("town"): update_hero_select()
+	autosave_gold()
 
 
 #--- camera ------------------------------------------------------------------------------------------

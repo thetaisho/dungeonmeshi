@@ -22,6 +22,7 @@ const INGREDIENTS: Dictionary = {
 	&"yeti_king": "YETI MEAT",
 	&"alien": "MYSTERY MEAT",
 	&"monkey": "TREE NUTS",
+	&"zombie": "GRAVE MOSS", #--- Senshi won't cook the zombie itself, but the moss growing on it is fair game
 }
 
 static var contents: Dictionary = {} #--- ingredient name -> how many
