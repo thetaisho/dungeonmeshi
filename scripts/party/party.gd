@@ -270,9 +270,13 @@ func call_revival() -> void:
 	Audio.play_sound(global.snd_teleport)
 
 
+func return_fee() -> int: #--- what settle_failed_run will take; shown on the game-over screen
+	return int(ceil(global.money * END_OF_RUN_FEE))
+
+
 func settle_failed_run() -> void:
 	#--- the whole party went down and nobody was called: reviving them back in town costs a share of the gold
-	last_run_fee = int(ceil(global.money * END_OF_RUN_FEE))
+	last_run_fee = return_fee()
 	global.money -= last_run_fee
 	if demo: print("[demo] run failed: fee=", last_run_fee, " gold left=", global.money)
 

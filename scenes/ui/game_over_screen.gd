@@ -67,6 +67,11 @@ func draw_game_over_screen() -> void: #--- moved from game object draw function
 						n = 320 - str_len
 						n = ceil(n / 2)
 						draw_text.draw_text(n, 120, str)
+						#--- what being carried back up will take from the party's gold (see Party.settle_failed_run)
+						str = "COST: " + str(Party.return_fee()) + " GOLD"
+						n = ceil((320 - gml.string_length(str)*8) / 2)
+						gml.draw_set_color(gml.c_white)
+						draw_text.draw_text(n, 132, str, "return_fee")
 			
 			
 			elif (InLevel.is_room("sun")):
