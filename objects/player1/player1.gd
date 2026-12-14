@@ -231,12 +231,16 @@ func try_cast_fireball() -> bool:
 	return true
 
 
+const STARTING_GEAR: Dictionary = {"bow": Objects.bow, "mattock": Objects.mattock} #--- a hero class's "starts_with" -> its object
+
+
 func give_starting_gear() -> void:
-	if hero_class.get("starts_with", "") == "bow" and hold_item == null:
-		hold_item = gml.instance_create(position.x, position.y, Objects.bow, self)
-		hold_item.held = true
-		hold_item.cost = 0
-		pickup_item_type = "bow"
+	var gear: String = hero_class.get("starts_with", "")
+	if !STARTING_GEAR.has(gear) or hold_item != null: return
+	hold_item = gml.instance_create(position.x, position.y, STARTING_GEAR[gear], self)
+	hold_item.held = true
+	hold_item.cost = 0
+	pickup_item_type = gear
 
 
 #--- party membership: which of the four heroes this object is, and where its input comes from

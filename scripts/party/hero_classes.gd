@@ -22,6 +22,7 @@ const CLASSES: Dictionary = {
 		"walk_speed": 2.5, "run_speed": 5.0,
 		"attack": "axe", #--- a wide overhead arc: hits in front and above, harder but slower
 		"swing_reach": 16.0, "swing_damage": 2, "swing_recover": 12,
+		"starts_with": "mattock", #--- a pickaxe in hand: attack digs; drop it to swing the axe
 	},
 	&"chilchuck": {
 		"name": "CHILCHUCK",

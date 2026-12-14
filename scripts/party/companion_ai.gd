@@ -12,8 +12,8 @@ const TELEPORT_DISTANCE: float = 220.0
 const LOST_TICKS: int = 75 #--- about 2.5 seconds off-screen or stuck before catching up
 
 #--- how close a monster must be (pixels, same row) before each attack style swings
-const ATTACK_REACH: Dictionary = {"sword": 28.0, "axe": 30.0, "dagger": 18.0, "fireball": 110.0, "bow": 110.0}
-const ATTACK_COOLDOWN: Dictionary = {"sword": 14, "axe": 22, "dagger": 9, "fireball": 26, "bow": 24}
+const ATTACK_REACH: Dictionary = {"sword": 28.0, "axe": 30.0, "dagger": 18.0, "fireball": 110.0, "bow": 110.0, "mattock": 24.0}
+const ATTACK_COOLDOWN: Dictionary = {"sword": 14, "axe": 22, "dagger": 9, "fireball": 26, "bow": 24, "mattock": 22}
 const BOW_DRAW_TICKS: int = 9 #--- how long a companion holds the bow drawn before loosing
 
 var lost_ticks: int = 0
@@ -78,6 +78,7 @@ func fight(hero: GMObject, keys: Dictionary) -> bool:
 	var style: String = hero.hero_class["attack"]
 	if !hero.can_use_ranged_attack() and style == "fireball": style = "dagger" #--- out of mana: fall back to the staff poke
 	if is_instance_valid(hero.hold_item) and hero.hold_item.type == "bow" and global.arrows > 0: style = "bow"
+	if is_instance_valid(hero.hold_item) and hero.hold_item.type == "mattock": style = "mattock" #--- a held pickaxe replaces the class swing
 	if abs(offset.y) > 14 or abs(offset.x) > ATTACK_REACH[style]: return false
 
 	var wants_left: bool = offset.x < 0
