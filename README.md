@@ -21,7 +21,7 @@ See the [Project Overview](/docs/overview.md).
 ## How a run works
 
 - Runs start in town, beside the crypt. The crypt leads down to the dungeon entrance, whose door opens onto level 1; its rope climbs back up to town. Runs end back in town. Doors open with Up, the stick pushed up, or the enter-door button.
-- Townsfolk wander the street (placeholder sprites).
+- Town is one painted backdrop (`backgrounds/town_market.png`): the party walks the ledge of a market arcade, the upgrade stalls sit in its arches, and the low doorway in the fifth arch is the crypt door. Everyone is drawn at the size of the people in the painting, so the camera pulls back to fit the whole picture; stall names pop up when you stand at one. Townsfolk keep the stalls and wander the ledge (placeholder sprites).
 - Four heroes always travel together: Laios (sword), Senshi (axe), Chilchuck (dagger and bow) and Marcille (fireballs, limited by mana). Player 1 uses the keyboard or the first controller. Press **Back/Select** on another controller to take over the next companion, and again to hand it back. Heroes nobody is playing follow the leader and fight for themselves.
 - In the hub or in town, press **Item** to switch to another hero nobody is playing.
 - The camera stays on whoever plays Laios (or the first player if nobody does). It zooms out a little when other players spread out; anyone further away shows as a coloured arrow at the edge of the screen.

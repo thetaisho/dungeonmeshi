@@ -294,12 +294,15 @@ func run_demo_input() -> void:
 			else: keyboard_input.ai_held[&"enter_door"] = true
 		return
 	if "--demo-door" in args and InLevel.is_room("town"):
-		#--- walk left into the crypt door and go in
+		#--- walk to the crypt door and go in
 		keyboard_input.is_ai = true
 		keyboard_input.ai_held.clear()
-		if demo_tick > 60:
+		var town = gml.get_instance("town")
+		if demo_tick > 60 and town != null:
 			var h = heroes[0]
-			if is_instance_valid(h) and h.position.x > 66: keyboard_input.ai_held[&"left"] = true
+			if !is_instance_valid(h): return
+			if h.position.x > town.crypt_x + 3: keyboard_input.ai_held[&"left"] = true
+			elif h.position.x < town.crypt_x - 3: keyboard_input.ai_held[&"right"] = true
 			else: keyboard_input.ai_held[&"enter_door"] = true
 		return
 	if InLevel.is_room("town"):
@@ -388,10 +391,13 @@ func camera_hero() -> GMObject:
 func update_camera() -> void:
 	var focus: GMObject = camera_hero()
 	if focus == null:
-		View.target_zoom = 1.0
+		View.target_zoom = View.room_zoom
 		return
 	var follows_party: bool = is_hero(View.object_following) or (View.object_following == null and InLevel.is_room("town"))
 	if View.object_following != focus and follows_party: View.object_following = focus
+	if View.room_zoom < 1.0: #--- the room has set its own zoom
+		View.target_zoom = View.room_zoom
+		return
 	#--- pull back just enough to keep the other players in view, up to a limit
 	var half_screen: Vector2 = Vector2(160 + View.half_offset, 120)
 	var wanted: float = 1.0

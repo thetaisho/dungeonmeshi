@@ -1,5 +1,6 @@
 extends DrawnSprite
-#--- A townsperson strolling up and down the street. Pure scenery: no collisions, no health, nothing to pick up.
+#--- A townsperson strolling up and down the street, or keeping a stall (keeper: stands still behind the counter).
+#--- Pure scenery: no collisions, no health, nothing to pick up.
 #--- Placeholder look: the old game's townsfolk sprites in a random colour, until real villager art exists.
 
 const LOOKS: Array[Dictionary] = [
@@ -15,6 +16,7 @@ var min_x: float = 24.0
 var max_x: float = 600.0
 var pause_ticks: int = 0
 var heading: int = 1 #--- -1 left, 1 right
+var keeper: bool = false
 
 
 func _ready():
@@ -37,6 +39,7 @@ func set_standing() -> void:
 
 
 func step():
+	if keeper: return
 	if pause_ticks > 0:
 		pause_ticks -= 1
 		if pause_ticks == 0:

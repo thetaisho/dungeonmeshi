@@ -28,6 +28,7 @@ static var screen_centered: bool = true
 const ZOOM_SPEED: float = 0.5 #--- zoom change per second
 static var zoom: float = 1.0
 static var target_zoom: float = 1.0
+static var room_zoom: float = 1.0 #--- a room can fix the zoom for itself (the town fits its painting to the screen)
 
 
 func _process(delta: float) -> void:
@@ -110,7 +111,7 @@ static func apply_updated_view() -> void:
 		return
 
 	#--- zoomed out: scale about the middle of the screen, and keep the wider view inside the level where it fits
-	var screen: Vector2 = Vector2(320 + offset, 240)
+	var screen: Vector2 = viewport.get_visible_rect().size
 	var centre: Vector2 = new_pos + screen / 2
 	var seen: Vector2 = screen / zoom
 	var inside: Vector2 = centre
