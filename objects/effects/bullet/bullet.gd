@@ -12,7 +12,7 @@ func alarm_0():
 	safe = false
 
 
-var shot_damage: int = 4 #--- the mage's fireball uses this object with a lower value
+var shot_damage: int = 4
 
 
 func collision_with_character():

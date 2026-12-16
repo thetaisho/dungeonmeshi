@@ -436,7 +436,7 @@ func step():
 					
 					if (type == "arrow" and sprite_index == "bomb_arrow_right"): #---[FLAG] make sure this sprite is set for relevant object
 					
-						gml.instance_create(position.x, position.y, "explosion", self)
+						gml.instance_create(position.x, position.y, Objects.explosion, self)
 						if (global.graphics_high): MiscScripts.scr_create_flame(position.x, position.y, 3)
 									
 

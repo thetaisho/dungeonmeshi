@@ -107,7 +107,7 @@ func scr_fire_bow():
 			if (player1.hold_arrow == player1.ARROW_BOMB):
 			
 				obj.sprite_index = "bomb_arrow_right"
-				obj.alarm_1(player1.bomb_arrow_counter)
+				obj.alarm_1_countdown.start(player1.bomb_arrow_counter)
 				player1.bomb_arrow_counter = 80
 			
 			

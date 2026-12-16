@@ -12,8 +12,8 @@ const TELEPORT_DISTANCE: float = 220.0
 const LOST_TICKS: int = 75 #--- about 2.5 seconds off-screen or stuck before catching up
 
 #--- how close a monster must be (pixels, same row) before each attack style swings
-const ATTACK_REACH: Dictionary = {"sword": 28.0, "axe": 30.0, "dagger": 18.0, "fireball": 110.0, "bow": 110.0, "mattock": 24.0}
-const ATTACK_COOLDOWN: Dictionary = {"sword": 14, "axe": 22, "dagger": 9, "fireball": 26, "bow": 24, "mattock": 22}
+const ATTACK_REACH: Dictionary = {"sword": 28.0, "axe": 30.0, "dagger": 18.0, "staff": 18.0, "bow": 110.0, "mattock": 24.0, "machete": 26.0}
+const ATTACK_COOLDOWN: Dictionary = {"sword": 14, "axe": 22, "dagger": 9, "staff": 16, "bow": 24, "mattock": 22, "machete": 14}
 const BOW_DRAW_TICKS: int = 9 #--- how long a companion holds the bow drawn before loosing
 
 var lost_ticks: int = 0
@@ -71,14 +71,12 @@ func catch_up(hero: GMObject, leader: GMObject) -> void:
 
 func fight(hero: GMObject, keys: Dictionary) -> bool:
 	#--- returns true when this tick was spent on a monster
-	if !gml.instance_exists("enemy"): return false
-	var enemy: GMObject = gml.instance_nearest(hero.position.x, hero.position.y, "enemy")
-	if enemy == null or enemy.is_queued_for_deletion() or !enemy.visible: return false
+	var enemy: GMObject = nearest_foe(hero)
+	if enemy == null: return false
 	var offset: Vector2 = (enemy.position + Vector2(8, 8)) - hero.position
 	var style: String = hero.hero_class["attack"]
-	if !hero.can_use_ranged_attack() and style == "fireball": style = "dagger" #--- out of mana: fall back to the staff poke
 	if is_instance_valid(hero.hold_item) and hero.hold_item.type == "bow" and global.arrows > 0: style = "bow"
-	if is_instance_valid(hero.hold_item) and hero.hold_item.type == "mattock": style = "mattock" #--- a held pickaxe replaces the class swing
+	if is_instance_valid(hero.hold_item) and hero.hold_item.type in ["mattock", "machete"]: style = hero.hold_item.type #--- a held tool replaces the class swing
 	if abs(offset.y) > 14 or abs(offset.x) > ATTACK_REACH[style]: return false
 
 	var wants_left: bool = offset.x < 0
@@ -98,6 +96,21 @@ func fight(hero: GMObject, keys: Dictionary) -> bool:
 		keys[&"attack"] = true
 		attack_cooldown = ATTACK_COOLDOWN[style]
 	return true
+
+
+func nearest_foe(hero: GMObject) -> GMObject:
+	#--- the nearest monster worth hitting. Shopkeepers share the "enemy" group, but one who has not been angered
+	#--- is left alone: a single swing at him would turn the whole shop on the party.
+	var nearest: GMObject = null
+	var nearest_distance: float = INF
+	for enemy in gml.get_all_instances("enemy"):
+		if !enemy.visible: continue
+		if enemy.is_in_group("shopkeeper") and !enemy.angered: continue
+		var distance: float = hero.position.distance_squared_to(enemy.position)
+		if distance < nearest_distance:
+			nearest_distance = distance
+			nearest = enemy
+	return nearest
 
 
 func follow(hero: GMObject, leader: GMObject, to_leader: Vector2, rank: int, keys: Dictionary) -> void:

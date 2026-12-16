@@ -14,6 +14,7 @@ const CLASSES: Dictionary = {
 		"walk_speed": 3.0, "run_speed": 6.0,
 		"attack": "sword",
 		"swing_reach": 16.0, "swing_damage": 1, "swing_recover": 0,
+		"starts_with": "machete", #--- a machete in hand in place of the plain swing; drop it to swing bare
 	},
 	&"senshi": {
 		"name": "SENSHI",
@@ -26,20 +27,22 @@ const CLASSES: Dictionary = {
 	},
 	&"chilchuck": {
 		"name": "CHILCHUCK",
-		"max_hp": 3,
+		"max_hp": 2, #--- the frailest of the four, paid for by the spring shoes and the key
 		"tint": Color(0.62, 0.92, 0.60), #--- green
 		"walk_speed": 4.0, "run_speed": 7.5,
 		"attack": "dagger", #--- shortest reach in the party, quickest to swing again
 		"swing_reach": 8.0, "swing_damage": 1, "swing_recover": 0,
 		"starts_with": "bow", "quiver": 12,
+		"spring_shoes": true, #--- jumps higher, as if wearing spring shoes
+		"carries_key": true, #--- a key on his belt each level: the first locked chest he touches opens
 	},
 	&"marcille": {
 		"name": "MARCILLE",
 		"max_hp": 3,
 		"tint": Color(0.98, 0.90, 0.50), #--- gold
 		"walk_speed": 3.0, "run_speed": 6.0,
-		"attack": "fireball", #--- ranged, but each cast spends mana; with none left she pokes with the staff
+		"attack": "staff", #--- a short poke; her real weapon is the party's bombs, which stick when she throws them
 		"swing_reach": 8.0, "swing_damage": 1, "swing_recover": 6,
-		"max_mana": 6, "fireball_damage": 2, "fireball_speed": 7.0, "cast_recover": 14,
+		"sticky_bombs": true,
 	},
 }

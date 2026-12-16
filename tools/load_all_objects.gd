@@ -26,7 +26,13 @@ func _process(delta: float) -> void:
 		else:
 			object_counter += 1
 	else:
-		if ResourceLoader.load_threaded_get_status(object_loading) == ResourceLoader.ThreadLoadStatus.THREAD_LOAD_LOADED:
+		var status := ResourceLoader.load_threaded_get_status(object_loading)
+		if status == ResourceLoader.ThreadLoadStatus.THREAD_LOAD_LOADED:
+			object_finished_loading = true
+			object_counter += 1
+		elif status == ResourceLoader.ThreadLoadStatus.THREAD_LOAD_FAILED or status == ResourceLoader.ThreadLoadStatus.THREAD_LOAD_INVALID_RESOURCE:
+			#--- skip it instead of waiting on it forever, so the rest of the objects still get preloaded
+			push_error("LoadObjects: could not preload " + object_loading)
 			object_finished_loading = true
 			object_counter += 1
 

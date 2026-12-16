@@ -43,9 +43,6 @@ func _ready() -> void:
 			"human": false,
 			"brain": CompanionAI.new(),
 		})
-		if hero_class.has("max_mana"):
-			members[i]["max_mana"] = hero_class["max_mana"]
-			members[i]["mana"] = hero_class["max_mana"]
 	set_human(0, keyboard_input)
 
 
@@ -74,7 +71,7 @@ func set_ai(index: int) -> void:
 const UPGRADES: Dictionary = {
 	&"smithy": {"name": "SMITHY", "sign": "SMITH", "effect": "+1 MAX HEALTH FOR EVERYONE", "price": 10000, "max_level": 4},
 	&"fletcher": {"name": "FLETCHER", "sign": "ARROW", "effect": "+4 ARROWS IN THE QUIVER", "price": 5000, "max_level": 4},
-	&"magic": {"name": "MAGIC SCHOOL", "sign": "MAGIC", "effect": "+2 MANA", "price": 8000, "max_level": 4},
+	&"magic": {"name": "MAGIC SCHOOL", "sign": "MAGIC", "effect": "+2 STARTING BOMBS", "price": 8000, "max_level": 4},
 	&"outfitter": {"name": "OUTFITTER", "sign": "PACKS", "effect": "+1 STARTING BOMB AND ROPE", "price": 6000, "max_level": 4},
 	&"kitchen": {"name": "KITCHENWARE", "sign": "POTS", "effect": "MEALS HEAL +1", "price": 15000, "max_level": 2},
 }
@@ -97,6 +94,7 @@ func buy_upgrade(id: StringName) -> bool:
 	if id == &"outfitter": #--- supplies for the run about to start
 		global.bombs += 1
 		global.rope += 1
+	if id == &"magic": global.bombs += 2 #--- likewise; Marcille's throws make them sticky
 	reset_run() #--- in town everyone is rested, so the new maximums apply at once
 	refill_resources()
 	SavingLoading.save_game()
@@ -290,28 +288,12 @@ func reset_run() -> void: #--- a new run starts: everyone back to full health
 		var hero_class: Dictionary = HeroClasses.CLASSES[member["class_id"]]
 		member["max_hp"] = hero_class["max_hp"] + upgrades[&"smithy"]
 		member["hp"] = member["max_hp"]
-		if hero_class.has("max_mana"):
-			member["max_mana"] = hero_class["max_mana"] + 2 * upgrades[&"magic"]
-			member["mana"] = member["max_mana"]
 
 
 func refill_resources() -> void: #--- start of a run and after every meal
 	for member in members:
 		var hero_class: Dictionary = HeroClasses.CLASSES[member["class_id"]]
-		if member.has("max_mana"): member["mana"] = member["max_mana"]
 		if hero_class.has("quiver"): global.arrows = max(global.arrows, hero_class["quiver"] + 4 * upgrades[&"fletcher"])
-
-
-const MANA_TRICKLE_TICKS: int = 300 #--- one point of mana back every ten seconds
-var mana_tick: int = 0
-
-
-func trickle_mana() -> void:
-	mana_tick += 1
-	if mana_tick < MANA_TRICKLE_TICKS: return
-	mana_tick = 0
-	for member in members:
-		if member.has("mana") and member["mana"] < member["max_mana"] and hero_alive(member["index"]): member["mana"] += 1
 
 
 #--- Testing aid: "-- --demo" makes player 1 wander, jump and attack by itself so a headless/unattended run
@@ -343,6 +325,9 @@ func run_demo_input() -> void:
 			heroes[2].position = heroes[0].position + Vector2(-120, 330 if heroes[0].position.y < 270 else -330) #--- put them well out of view to show the arrow
 			heroes[2].invincible = 600
 	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if "--demo-soak" in args:
+		run_soak()
+		return
 	if demo_tick % 15 == 0 and "--demo-door" in args:
 		var h = heroes[0]
 		print("[demo] tick=", demo_tick, " room=", gml.room_get_name(), " hero=", h.position if is_instance_valid(h) else null, " sprite=", h.sprite_index if is_instance_valid(h) else "", " game_start=", global.game_start, " level=", global.curr_level)
@@ -405,6 +390,94 @@ func run_demo_input() -> void:
 	if demo_tick % 20 == 0: keys[&"attack"] = true
 
 
+#--- "-- --demo --demo-soak": an unattended run through many floors to shake out errors. In each level the
+#--- leader wanders and fights for a while, then is put at the exit (on some floors carrying a gold idol) and
+#--- walks out; every fourth floor nobody is protected, so deaths, game over and the town get covered too.
+var soak_room: String = ""
+var soak_room_tick: int = 0
+var soak_floors: int = 0
+var soak_dead_seen: Array = [false, false, false, false]
+
+
+func run_soak() -> void:
+	keyboard_input.is_ai = true
+	var keys: Dictionary = keyboard_input.ai_held
+	keys.clear()
+	if global.current_room != soak_room:
+		soak_room = global.current_room
+		soak_room_tick = 0
+		if InLevel.is_level(): soak_floors += 1
+		print("[soak] tick=", demo_tick, " room=", soak_room, " level=", global.curr_level, " floors=", soak_floors, " gold=", global.money)
+	soak_room_tick += 1
+	var hero = leader()
+	if InLevel.is_room("title"):
+		if is_instance_valid(hero):
+			if hero.position.x > 394: keys[&"left"] = true
+			else: keys[&"enter_door"] = true
+		return
+	if InLevel.is_room("town"):
+		var town = gml.get_instance("town")
+		if soak_room_tick > 60 and town != null and is_instance_valid(hero):
+			if hero.position.x > town.crypt_x + 3: keys[&"left"] = true
+			elif hero.position.x < town.crypt_x - 3: keys[&"right"] = true
+			else: keys[&"enter_door"] = true
+		return
+	if InLevel.is_room("cooking"):
+		var cooking = gml.get_instance("cooking")
+		for arg in OS.get_cmdline_user_args(): #--- "--soak-start=N": after the first meal, skip ahead to floor N
+			if arg.begins_with("--soak-start=") and soak_floors == 1 and global.curr_level < int(arg.trim_prefix("--soak-start=")):
+				global.curr_level = int(arg.trim_prefix("--soak-start="))
+		if cooking != null:
+			#--- the song follows the wall clock, but a --fixed-fps run is faster than real time: tie it to ticks
+			if cooking.phase == cooking.PLAYING: cooking.song_start_usec = Time.get_ticks_usec() - int(cooking.tick * 1000000.0 / 30.0)
+			cooking.demo_play(keys)
+			if cooking.phase == cooking.RESULT and soak_room_tick % 10 == 0: keys[&"attack"] = true
+		return
+	if !InLevel.is_level():
+		if soak_room_tick % 30 == 0: keys[&"attack"] = true #--- press through any other screen
+		return
+	for i in MEMBER_COUNT:
+		var h = heroes[i]
+		if is_instance_valid(h) and h.dead and !soak_dead_seen[i]:
+			print("[soak] hero ", i, " died: level=", global.curr_level, " pos=", h.position, " room_h=", gml.room_height, " sprite=", h.sprite_index, " leader=", h == hero)
+		soak_dead_seen[i] = is_instance_valid(h) and h.dead
+	var protect: bool = soak_floors % 4 != 0
+	if protect:
+		for h in heroes:
+			if is_instance_valid(h): h.invincible = max(h.invincible, 30)
+	if soak_room_tick % 600 == 0:
+		print("[soak] level status: level=", global.curr_level, " hero=", hero.position if is_instance_valid(hero) else null, " dead=", hero.dead if is_instance_valid(hero) else null, " all_dead=", all_dead(), " hp=", members.map(func(m): return m["hp"]), " exit=", gml.get_instance("exit") != null)
+	if all_dead():
+		if soak_room_tick % 20 == 0: keys[&"attack"] = true #--- through the game-over screen
+		return
+	if !is_instance_valid(hero) or hero.dead: return
+	var wander_ticks: int = 300 if protect else 900
+	if soak_room_tick < wander_ticks:
+		var phase: int = (soak_room_tick / 70) % 4
+		if phase < 2: keys[&"right"] = true
+		elif phase == 2: keys[&"left"] = true
+		if soak_room_tick % 37 < 8: keys[&"jump"] = true
+		if soak_room_tick % 13 == 0: keys[&"attack"] = true
+		if soak_room_tick % 157 == 0: keys[&"bomb"] = true
+		if soak_room_tick % 211 == 0: keys[&"rope"] = true
+		return
+	var exit = gml.get_instance("exit")
+	if exit == null: return
+	if soak_room_tick == wander_ticks:
+		hero.position = exit.position + Vector2(8, 8)
+		hero.x_vel = 0
+		hero.y_vel = 0
+		if soak_floors % 2 == 0 and hero.hold_item == null:
+			var idol = gml.instance_create(hero.position.x, hero.position.y, Objects.gold_idol, hero)
+			idol.trigger = false
+			idol.held = true
+			hero.hold_item = idol
+			hero.pickup_item_type = idol.type
+	if soak_room_tick % 4 < 2: keys[&"enter_door"] = true
+	if soak_room_tick == wander_ticks + 150:
+		print("[soak] stuck at exit: level=", global.curr_level, " hero=", hero.position, " exit=", exit.position, " sprite=", hero.sprite_index, " state=", hero.state)
+
+
 func run_pause_aid() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if !arg.begins_with("--pause-at="): continue
@@ -422,7 +495,6 @@ func step() -> void: #--- once per tick, before any object steps
 	update_controllers()
 	if demo: run_pause_aid()
 	if demo: run_demo_input()
-	if InLevel.is_level(): trickle_mana()
 	var lead: GMObject = leader()
 	update_camera()
 	var rank: int = 0
@@ -653,8 +725,7 @@ func set_context_hp(value: int) -> void:
 
 
 func resource_text(member: Dictionary) -> String:
-	#--- the class resource shown on the HUD (arrows for the archer, mana for the mage); empty for the others
-	if member.has("mana"): return str(member["mana"])
+	#--- the class resource shown on the HUD (arrows for the archer); empty for the others
 	if HeroClasses.CLASSES[member["class_id"]].has("quiver"): return str(global.arrows)
 	return ""
 

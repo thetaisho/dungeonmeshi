@@ -1,6 +1,5 @@
 extends GMObject
 
-@onready var dark_surf = $BackBufferCopy/DarkSurf
 
 
 func _ready():

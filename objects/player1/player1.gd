@@ -194,9 +194,23 @@ func revive_at(spot: Vector2, health: int) -> void: #--- brought back by the rev
 	gml.instance_create(position.x, position.y, Objects.poof, self)
 
 
-func can_use_ranged_attack() -> bool:
-	if hero_class["attack"] == "fireball": return member.get("mana", 0) > 0
-	return true
+func has_sticky_bombs() -> bool: #--- paste picked up by anyone, or a hero who always throws them sticky (Marcille)
+	return global.has_sticky_bombs or hero_class.get("sticky_bombs", false)
+
+
+func has_spring_shoes() -> bool: #--- shoes picked up by anyone, or a hero who always jumps as if wearing them (Chilchuck)
+	return global.has_spring_shoes or hero_class.get("spring_shoes", false)
+
+
+var carries_key: bool = false #--- a key on the belt: the first locked chest this hero touches opens
+
+
+func open_locked_chest_with_carried_key() -> void:
+	if !carries_key: return
+	var chest = gml.instance_place(position.x, position.y, 'locked_chest', self)
+	if chest == null or chest.sprite_index != "locked_chest": return
+	carries_key = false
+	chest.open()
 
 
 func setup_class_swing(hitbox: GMObject, back_swing: bool = false) -> void:
@@ -215,26 +229,12 @@ func setup_class_swing(hitbox: GMObject, back_swing: bool = false) -> void:
 			extra.animated_sprite_node.self_modulate = hero_class["tint"]
 
 
-func try_cast_fireball() -> bool:
-	if hero_class["attack"] != "fireball": return false
-	if member.get("mana", 0) <= 0: return false #--- out of mana: the caller falls through to the staff poke
-	member["mana"] -= 1
-	swing_recover = hero_class["cast_recover"]
-	var direction: int = -1 if facing == LEFT else 1
-	var fireball: GMObject = gml.instance_create(position.x + direction * 10, position.y - 2, Objects.bullet, self)
-	fireball.x_vel = direction * hero_class["fireball_speed"]
-	fireball.y_vel = 0
-	fireball.shot_damage = hero_class["fireball_damage"]
-	fireball.animated_sprite_node.self_modulate = Color(1.0, 0.45, 0.1)
-	fireball.animated_sprite_node.scale = Vector2(1.5, 1.5)
-	Audio.play_sound(global.snd_ignite)
-	return true
-
-
-const STARTING_GEAR: Dictionary = {"bow": Objects.bow, "mattock": Objects.mattock} #--- a hero class's "starts_with" -> its object
+const STARTING_GEAR: Dictionary = {"bow": Objects.bow, "mattock": Objects.mattock, "machete": Objects.machete} #--- a hero class's "starts_with" -> its object
 
 
 func give_starting_gear() -> void:
+	if !InLevel.is_level(): return #--- not in town or on the title screen: a tool dropped there falls with no game object to move it
+	carries_key = hero_class.get("carries_key", false) #--- a fresh key every level, like the gear in hand
 	var gear: String = hero_class.get("starts_with", "")
 	if !STARTING_GEAR.has(gear) or hold_item != null: return
 	hold_item = gml.instance_create(position.x, position.y, STARTING_GEAR[gear], self)
@@ -373,6 +373,7 @@ func step() -> void: # one of seven scripts which uses 'other' outside of collis
 	if member_index == -1: return
 	input = member["input"] #--- can change mid-level when a controller joins or leaves
 	if swing_recover > 0: swing_recover -= 1
+	open_locked_chest_with_carried_key()
 	#print('node position: ' + str(position))
 	#print('sprite position: ' + str(animated_sprite.position))
 	#print("final x vel: " + str(final_x_vel), " final y vel: " + str(final_y_vel))
@@ -1221,7 +1222,7 @@ func exit_level() -> void:
 				if (hold_item.sprite_index == "crystal_skull"): global.skulls += 1
 				else: global.idols += 1
 				Audio.play_sound(global.snd_coin)
-				gml.instance_create(position.x, position.y-8, "big_collect", self)
+				gml.instance_create(position.x, position.y-8, Objects.big_collect, self)
 				gml.instance_destroy(hold_item)
 				hold_item = null
 			
@@ -1442,7 +1443,7 @@ func bomb_rope_and_whipping_handling() -> void: #--- Also handles picking up ite
 				if (global.bombs > 0):
 				
 					hold_item = gml.instance_create(position.x, position.y, Objects.bomb, self)
-					if (global.has_sticky_bombs): hold_item.sticky = true
+					if (has_sticky_bombs()): hold_item.sticky = true
 					hold_item.held = true
 					global.bombs -= 1
 					whoa_timer = whoa_timer_max
@@ -1461,7 +1462,7 @@ func bomb_rope_and_whipping_handling() -> void: #--- Also handles picking up ite
 			if (global.bombs > 0):
 			
 				hold_item = gml.instance_create(position.x, position.y, Objects.bomb, self)
-				if (global.has_sticky_bombs): hold_item.sticky = true
+				if (has_sticky_bombs()): hold_item.sticky = true
 				hold_item.held = true
 				global.bombs -= 1
 				whoa_timer = whoa_timer_max
@@ -1569,7 +1570,7 @@ func bomb_rope_and_whipping_handling() -> void: #--- Also handles picking up ite
 	elif (in_game and k_bomb_pressed and global.bombs > 0 and not whipping):
 
 		var obj = gml.instance_create(position.x, position.y, Objects.bomb, self)
-		if (global.has_sticky_bombs): obj.sticky = true
+		if (has_sticky_bombs()): obj.sticky = true
 		obj.sprite_index = "bomb_armed"
 		obj.armed = true
 		obj.alarm_0_countdown.start(80)
@@ -1608,10 +1609,6 @@ func bomb_rope_and_whipping_handling() -> void: #--- Also handles picking up ite
 		if (k_attack_pressed and state != DUCKING and state != DUCKTOHANG and not whipping and
 			sprite_index != "p_exit" and sprite_index != "damsel_exit" and swing_recover > 0):
 			pass #--- still recovering from the last swing
-
-		elif (k_attack_pressed and state != DUCKING and state != DUCKTOHANG and not whipping and
-			sprite_index != "p_exit" and sprite_index != "damsel_exit" and try_cast_fireball()):
-			pass #--- the attack was a spell
 
 		elif (k_attack_pressed and state != DUCKING and state != DUCKTOHANG and not whipping and
 			sprite_index != "p_exit" and sprite_index != "damsel_exit"):
@@ -1672,7 +1669,7 @@ func bomb_rope_and_whipping_handling() -> void: #--- Also handles picking up ite
 						elif (global.level_type == 1):
 						
 							if (global.cemetary and not global.ghost_exists):
-								if (self.position.x > gml.room_width / 2): gml.instance_create(gml.view_xview+gml.view_wview+8, gml.view_yview+floor(gml.view_hview / 2), "ghost", self)
+								if (self.position.x > gml.room_width / 2): gml.instance_create(gml.view_xview+gml.view_wview+8, gml.view_yview+floor(gml.view_hview / 2), Objects.ghost, self)
 								else: gml.instance_create(gml.view_xview-32, gml.view_yview+floor(gml.view_hview / 2), Objects.ghost, self)
 								global.ghost_exists = true
 							
@@ -2193,7 +2190,7 @@ func handle_dead_or_stunned() -> void:
 
 		if (gml.instance_exists("parachute")):
 		
-			gml.instance_create(position.x-8, position.y-16-8, "para_used", self)
+			gml.instance_create(position.x-8, position.y-16-8, Objects.para_used, self)
 			var all_parachutes = gml.get_all_instances("parachute")
 			for parachute_instance in all_parachutes: gml.instance_destroy(parachute_instance)
 		
@@ -3127,7 +3124,7 @@ func handle_jumping() -> void:
 			y_acc_limit = 12
 			grav = 0.5
 		
-		elif (global.has_spring_shoes): y_acc *= 1.5
+		elif (has_spring_shoes()): y_acc *= 1.5
 		else:
 		
 			y_acc_limit = 6
