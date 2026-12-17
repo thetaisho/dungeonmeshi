@@ -169,9 +169,11 @@ func load_data(saved: Dictionary) -> void: #--- tolerant of older saves that hav
 
 #--- revival -------------------------------------------------------------------------------------
 #--- During a run the party can pay a revival team to bring back everyone who has fallen. The price is counted
-#--- per run for the whole party: half the gold for the first call, all of it for every call after that.
+#--- per run for the whole party: half the gold for the first call, all of it for the second, and after that the
+#--- team stops coming for the rest of the run.
 #--- When a run ends with the party wiped out, getting everyone back on their feet costs a fifth of the gold.
 const REVIVAL_OFFER_TICKS: int = 300 #--- the offer stays open for ten seconds after a death
+const MAX_REVIVAL_CALLS: int = 2
 const END_OF_RUN_FEE: float = 0.2
 var revival_calls_this_run: int = 0
 var revival_offer_ticks: int = 0
@@ -183,12 +185,24 @@ func revival_price() -> int:
 	return global.money
 
 
+func can_call_revival() -> bool:
+	if PortalLink.is_party(): return false #--- in a Portals Party round a fall counts
+	return revival_calls_this_run < MAX_REVIVAL_CALLS and global.money > 0
+
+
+func revival_offer_title() -> String: #--- the offer's first line, here and on the game-over screen
+	if revival_calls_this_run == MAX_REVIVAL_CALLS - 1: return "LAST REVIVAL: CALL THE TEAM?"
+	return "CALL THE REVIVAL TEAM?"
+
+
 func hero_fell(index: int) -> void: #--- called by a hero as it dies
-	if global.money > 0: revival_offer_ticks = REVIVAL_OFFER_TICKS
-	#--- a player whose hero is down takes over a companion who is still standing
+	PortalLink.note_fell(index)
+	if can_call_revival(): revival_offer_ticks = REVIVAL_OFFER_TICKS
+	#--- a player whose hero is down takes over a companion who is still standing (in a Portals Party round,
+	#--- only a spare one: a hero a party player or party CPU is on stays theirs)
 	if !members[index]["human"]: return
 	for other in members:
-		if other["human"] or !hero_alive(other["index"]): continue
+		if other["human"] or !hero_alive(other["index"]) or PortalLink.is_seated(other["index"]): continue
 		move_control(index, other["index"])
 		if !borrowed_from.has(members[other["index"]]["input"]): borrowed_from[members[other["index"]]["input"]] = index
 		return
@@ -216,22 +230,24 @@ func return_borrowed_heroes() -> void: #--- after a revival everyone goes back t
 func update_revival_offer() -> void:
 	if revival_offer_ticks <= 0: return
 	if !all_dead(): revival_offer_ticks -= 1 #--- a wiped-out party keeps the offer until the game-over screen is left
-	if !InLevel.is_level() or global.money <= 0 or fallen_heroes().is_empty():
+	if !InLevel.is_level() or !can_call_revival() or fallen_heroes().is_empty():
 		revival_offer_ticks = 0
 		return
-	global.message = "CALL THE REVIVAL TEAM?"
-	global.message2 = "PRESS " + pay_button_name() + ": " + str(revival_price()) + " GOLD"
+	global.message = revival_offer_title()
+	global.message2 = "PRESS " + revive_button_name() + ": " + str(revival_price()) + " GOLD"
 	global.message_timer = 2
 	for member in members:
-		if member["human"] and member["input"].check_pay_pressed():
-			member["input"].consume(&"pay")
+		if member["human"] and member["input"].check_revive_pressed():
+			member["input"].consume_revive()
 			call_revival()
 			return
 
 
-func pay_button_name() -> String:
-	if global.gamepad_on: return str(MiscScripts.scr_get_joy(global.joy_pay_val))
-	return str(MiscScripts.scr_get_key(global.key_pay_val))
+func revive_button_name() -> String: #--- both bumpers on a controller (HeroInput.REVIVE_CHORD), V on the keyboard (the "revive" action)
+	if global.gamepad_on: return "LB+RB"
+	for event: InputEvent in InputMap.action_get_events(&"revive"):
+		if event is InputEventKey: return ButtonNames.get_key_name(event.physical_keycode)
+	return "V"
 
 
 func fallen_heroes() -> Array:
@@ -243,7 +259,7 @@ func fallen_heroes() -> Array:
 
 func call_revival() -> void:
 	var fallen: Array = fallen_heroes()
-	if fallen.is_empty(): return
+	if fallen.is_empty() or !can_call_revival(): return
 	var wiped_out: bool = all_dead()
 	global.money -= revival_price()
 	revival_calls_this_run += 1
@@ -264,6 +280,7 @@ func call_revival() -> void:
 		Audio.start_music()
 	global.message = "THE REVIVAL TEAM ARRIVES!"
 	global.message2 = "GOLD LEFT: " + str(global.money)
+	if revival_calls_this_run >= MAX_REVIVAL_CALLS: global.message2 = "NO MORE REVIVALS THIS RUN"
 	global.message_timer = 120
 	Audio.play_sound(global.snd_teleport)
 
@@ -288,6 +305,7 @@ func reset_run() -> void: #--- a new run starts: everyone back to full health
 		var hero_class: Dictionary = HeroClasses.CLASSES[member["class_id"]]
 		member["max_hp"] = hero_class["max_hp"] + upgrades[&"smithy"]
 		member["hp"] = member["max_hp"]
+		member["carry"] = "" #--- a new run starts with each class's own tool
 
 
 func refill_resources() -> void: #--- start of a run and after every meal
@@ -359,7 +377,8 @@ func run_demo_input() -> void:
 		if demo_tick % 6 == 0: keyboard_input.ai_held[&"up"] = true
 		return
 	if "--demo-revive" in OS.get_cmdline_user_args() and InLevel.is_level():
-		#--- scripted check of the revival prices: one hero falls, call; everyone falls, call; everyone falls, give up
+		#--- scripted check of the revival prices: one hero falls, call (half); everyone falls, call (all, the last);
+		#--- gold is found again and everyone falls: no offer this time, so the run ends
 		keyboard_input.is_ai = true
 		keyboard_input.ai_held.clear()
 		if demo_tick == 60: global.money = 1000
@@ -367,10 +386,9 @@ func run_demo_input() -> void:
 		if demo_tick == 260: for member in members: member["hp"] = 0
 		if demo_tick == 400: global.money = 2000
 		if demo_tick == 420: for member in members: member["hp"] = 0
-		if demo_tick == 440: revival_offer_ticks = 0 #--- (pretend the player declined)
-		if demo_tick in [160, 330]: keyboard_input.ai_held[&"pay"] = true
-		if demo_tick in [99, 159, 162, 329, 332, 419, 425]:
-			print("[demo] tick=", demo_tick, " gold=", global.money, " hp=", members.map(func(m): return m["hp"]), " dead=", heroes.map(func(h): return is_instance_valid(h) and h.dead), " humans=", members.map(func(m): return m["human"]))
+		if demo_tick in [160, 330, 430]: keyboard_input.ai_held[&"revive"] = true #--- (the press at 430 must do nothing)
+		if demo_tick in [99, 159, 162, 329, 332, 419, 425, 435]:
+			print("[demo] tick=", demo_tick, " gold=", global.money, " calls=", revival_calls_this_run, " offer=", revival_offer_ticks, " hp=", members.map(func(m): return m["hp"]), " dead=", heroes.map(func(h): return is_instance_valid(h) and h.dead), " humans=", members.map(func(m): return m["human"]))
 		if demo_tick > 500 and demo_tick % 10 == 0: keyboard_input.ai_held[&"attack"] = true
 		if demo_tick % 50 == 0 and demo_tick > 500: print("[demo] tick=", demo_tick, " room=", gml.room_get_name(), " gold=", global.money)
 		return
@@ -388,6 +406,9 @@ func run_demo_input() -> void:
 	elif phase == 2: keys[&"left"] = true
 	if demo_tick % 45 < 8: keys[&"jump"] = true
 	if demo_tick % 20 == 0: keys[&"attack"] = true
+	if "--demo-switch" in args and demo_tick % 100 == 50: #--- change hero every few seconds
+		keys[&"switch_hero"] = true
+		print("[demo] tick=", demo_tick, " switch from=", members.map(func(m): return m["human"]))
 
 
 #--- "-- --demo --demo-soak": an unattended run through many floors to shake out errors. In each level the
@@ -410,6 +431,8 @@ func run_soak() -> void:
 		print("[soak] tick=", demo_tick, " room=", soak_room, " level=", global.curr_level, " floors=", soak_floors, " gold=", global.money)
 	soak_room_tick += 1
 	var hero = leader()
+	if soak_room_tick == 10 and InLevel.is_level(): #--- what each hero arrived holding (carried over from the last floor)
+		print("[soak] held on arrival: level=", global.curr_level, " ", heroes.map(func(h): return h.pickup_item_type if is_instance_valid(h) and h.hold_item != null else "-"))
 	if InLevel.is_room("title"):
 		if is_instance_valid(hero):
 			if hero.position.x > 394: keys[&"left"] = true
@@ -457,7 +480,15 @@ func run_soak() -> void:
 		if phase < 2: keys[&"right"] = true
 		elif phase == 2: keys[&"left"] = true
 		if soak_room_tick % 37 < 8: keys[&"jump"] = true
-		if soak_room_tick % 13 == 0: keys[&"attack"] = true
+		if soak_room_tick % 13 == 0 and soak_room_tick < wander_ticks - 40: keys[&"attack"] = true
+		if soak_room_tick == wander_ticks - 20 and soak_floors == 1 and "--soak-carry" in OS.get_cmdline_user_args():
+			for h in all_heroes(): #--- "--soak-carry": everyone swaps their tool for a shotgun, to check it comes along
+				if is_instance_valid(h.hold_item):
+					h.hold_item.held = false #--- a held item being destroyed empties "the player's" hands (item.destroy)
+					gml.instance_destroy(h.hold_item)
+				h.hold_item = gml.instance_create(h.position.x, h.position.y, Objects.shotgun, h)
+				h.hold_item.held = true
+				h.pickup_item_type = "shotgun"
 		if soak_room_tick % 157 == 0: keys[&"bomb"] = true
 		if soak_room_tick % 211 == 0: keys[&"rope"] = true
 		return
@@ -506,7 +537,8 @@ func step() -> void: #--- once per tick, before any object steps
 				rank += 1
 		member["input"].poll()
 	update_revival_offer()
-	if InLevel.is_room("title") or InLevel.is_room("town"): update_hero_select()
+	update_hero_select()
+	if tag_ticks > 0: tag_ticks -= 1
 	autosave_gold()
 
 
@@ -544,28 +576,66 @@ func update_camera() -> void:
 	View.target_zoom = clamp(wanted, MIN_ZOOM, 1.0)
 
 
-#--- hero select (in the hub and in town) ---------------------------------------------------------
+#--- hero select -------------------------------------------------------------------------------------
+#--- A player presses CHANGE HERO (R3 / Tab) to step to the next hero nobody else is playing: in the hub, in town
+#--- and during a run, where only heroes still standing can be picked. In the hub and town ITEM does it too, as it
+#--- always has. Name tags float over the heroes while choosing (see scenes/ui/party_tags.gd).
+const TAG_TICKS_ON_ARRIVAL: int = 120 #--- tags show this long when the party enters a room in the dungeon
+const TAG_TICKS_ON_SWITCH: int = 90 #--- and this long after anyone changes hero there
+var tag_ticks: int = 0
+
+
+func show_tags() -> bool:
+	return tag_ticks > 0 or InLevel.is_room("title") or InLevel.is_room("town")
+
+
 func update_hero_select() -> void:
-	#--- a player presses ITEM to step to the next hero nobody else is playing
+	var in_hub: bool = InLevel.is_room("title") or InLevel.is_room("town")
+	if !in_hub and !InLevel.is_level(): return
 	for member in members.duplicate():
-		if !member["human"] or !member["input"].check_item_pressed(): continue
-		member["input"].consume(&"item")
-		for step in range(1, MEMBER_COUNT):
-			var other: Dictionary = members[(member["index"] + step) % MEMBER_COUNT]
-			if other["human"]: continue
-			move_control(member["index"], other["index"])
-			var hero = heroes[other["index"]]
-			if is_instance_valid(hero): gml.instance_create(hero.position.x, hero.position.y, Objects.poof, hero)
-			global.message = "NOW PLAYING " + HeroClasses.CLASSES[other["class_id"]]["name"]
-			global.message2 = ""
-			global.message_timer = 60
-			Audio.play_sound(global.snd_pickup)
-			break
+		if !member["human"]: continue
+		var input: HeroInput = member["input"]
+		if !input.check_switch_hero_pressed() and !(in_hub and input.check_item_pressed()): continue
+		input.consume(&"switch_hero")
+		if in_hub: input.consume(&"item")
+		switch_to_next_hero(member["index"])
+
+
+func switch_to_next_hero(index: int) -> bool:
+	for step in range(1, MEMBER_COUNT):
+		var other: Dictionary = members[(index + step) % MEMBER_COUNT]
+		if other["human"] or PortalLink.is_seated(other["index"]): continue
+		var hero = heroes[other["index"]]
+		if !is_instance_valid(hero) or hero.is_queued_for_deletion() or hero.dead: continue
+		move_control(index, other["index"])
+		gml.instance_create(hero.position.x, hero.position.y, Objects.poof, hero)
+		global.message = "NOW PLAYING " + HeroClasses.CLASSES[other["class_id"]]["name"]
+		global.message2 = ""
+		global.message_timer = 60
+		tag_ticks = TAG_TICKS_ON_SWITCH
+		Audio.play_sound(global.snd_pickup)
+		return true
+	return false #--- everyone else is taken or down
+
+
+func switch_button_name() -> String:
+	if global.gamepad_on: return str(ButtonNames.get_button_name(GameSettings.controller_switch_hero))
+	return ButtonNames.get_key_name(GameSettings.keyboard_switch_hero)
 
 
 func hero_select_hint() -> String:
-	var button: String = str(MiscScripts.scr_get_joy(global.joy_item_val)) if global.gamepad_on else str(MiscScripts.scr_get_key(global.key_item_val))
-	return "CHANGE HERO: " + button
+	return "CHANGE HERO: " + switch_button_name()
+
+
+func player_number(index: int) -> int: #--- 1 for the keyboard player, then 2, 3, 4 for extra controllers in pad order
+	var input: HeroInput = members[index]["input"]
+	if !members[index]["human"]: return 0
+	if input == keyboard_input: return 1
+	var pads: Array = claimed_pads.keys()
+	pads.sort()
+	for n in pads.size():
+		if members[claimed_pads[pads[n]]]["input"] == input: return n + 2
+	return 0
 
 
 func update_controllers() -> void:
@@ -574,12 +644,15 @@ func update_controllers() -> void:
 	for pad in claimed_pads.keys():
 		if !connected.has(pad):
 			set_ai(claimed_pads[pad])
+			PortalLink.pad_lost(claimed_pads[pad]) #--- a Portals Party player gets it back with BACK
 			claimed_pads.erase(pad)
 	#--- the join button toggles a controller between "extra player" and "shared with player 1"
 	for pad in connected:
 		var down: bool = Input.is_joy_button_pressed(pad, JOIN_BUTTON)
 		if down and !join_button_was_down.get(pad, false):
-			if claimed_pads.has(pad):
+			if PortalLink.is_party():
+				PortalLink.claim_pad(pad) #--- in a Portals Party round BACK only hands a party player their controller
+			elif claimed_pads.has(pad):
 				set_ai(claimed_pads[pad])
 				claimed_pads.erase(pad)
 			else:
@@ -617,6 +690,7 @@ func register_hero(hero: GMObject) -> int:
 func spawn_companions(first_hero: GMObject) -> void:
 	if spawning_companions: return
 	spawning_companions = true
+	if InLevel.is_level(): tag_ticks = TAG_TICKS_ON_ARRIVAL #--- a new floor: remind everyone who is who
 	for i in MEMBER_COUNT:
 		if !is_instance_valid(heroes[i]) or heroes[i].is_queued_for_deletion():
 			var companion: GMObject = gml.instance_create(first_hero.position.x, first_hero.position.y, Objects.player1, first_hero)

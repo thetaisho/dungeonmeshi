@@ -73,7 +73,9 @@ func create():
 			gml.room_goto.call_deferred("town")
 			return
 		if "--cook" in user_args: #--- straight to the kitchen with a stocked pantry
-			for monster in [&"bat", &"bat", &"snake", &"spider", &"frog"]: Pantry.add_from_monster(monster)
+			if "--cook-empty" not in user_args: #--- "--cook-empty": arrive with nothing gathered, to see that notice
+				for monster in [&"bat", &"bat", &"snake", &"spider", &"frog"]: Pantry.add_from_monster(monster)
+				Pantry.add(Forage.FRUIT)
 			Party.members[0]["hp"] = 1
 			global.curr_level += 1
 			for arg in user_args: #--- "--cook-players=N" adds idle stand-in players, to see the rows for a full party

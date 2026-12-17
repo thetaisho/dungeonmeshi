@@ -33,3 +33,5 @@ func step():
 
 		position.x = player1.position.x-reach
 		position.y = player1.position.y + lift
+
+	if !is_queued_for_deletion(): Forage.harvest_in(self) #--- knock loose any fruit or berries it touches

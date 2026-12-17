@@ -178,6 +178,8 @@ static var controller_right: PackedInt32Array = [JOY_BUTTON_DPAD_RIGHT, 0]
 static var controller_up: PackedInt32Array = [JOY_BUTTON_DPAD_UP, 0]
 static var controller_down: PackedInt32Array = [JOY_BUTTON_DPAD_DOWN, 0]
 static var controller_start: PackedInt32Array = [JOY_BUTTON_START, 0]
+#--- change hero: a button nothing else uses (RB already enters doors). Fixed, not in the rebinding menu, so not saved.
+static var controller_switch_hero: PackedInt32Array = [JOY_BUTTON_RIGHT_STICK, 0]
 
 static var keyboard_attack: Key = KEY_X
 static var keyboard_run: Key = KEY_SHIFT
@@ -192,6 +194,7 @@ static var keyboard_right: Key = KEY_RIGHT
 static var keyboard_up: Key = KEY_UP
 static var keyboard_down: Key = KEY_DOWN
 static var keyboard_start: Key = KEY_ESCAPE
+static var keyboard_switch_hero: Key = KEY_TAB
 
 
 static func get_screen_shake_value() -> int:

@@ -122,9 +122,14 @@ var view_xview: int:
 	get:
 		return View.internal_position.x
 
-#var view_hview: int:
-	#set(value):
-		#view_node.offset.x = value
+#--- read-only view size, same values as view("wview") / view("hview").
+#--- the ghost spawn on idol pickup in the jungle cemetery reads these.
+var view_wview: int:
+	get:
+		return view("wview")
+var view_hview: int:
+	get:
+		return view("hview")
 
 func string_char_at(passed_string: String, index: int) -> String:
 	var length = passed_string.length()
@@ -529,6 +534,7 @@ func instance_deactivate_all(notme) -> void:
 	pass
 
 func game_end() -> void:
+	if PortalLink.leave(): return #--- a Portals Party round reports back to Portals first, then quits by itself
 	Screen.game_end()
 	get_tree().quit()
 

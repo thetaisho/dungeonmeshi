@@ -232,15 +232,38 @@ func setup_class_swing(hitbox: GMObject, back_swing: bool = false) -> void:
 const STARTING_GEAR: Dictionary = {"bow": Objects.bow, "mattock": Objects.mattock, "machete": Objects.machete} #--- a hero class's "starts_with" -> its object
 
 
+#--- what a hero can bring from one floor to the next in their hands (the same list scr_hold_item knows)
+const CARRYABLE: Dictionary = {
+	"rock": Objects.rock, "jar": Objects.jar, "skull": Objects.skull, "fish bone": Objects.fish_bone,
+	"arrow": Objects.arrow, "machete": Objects.machete, "mattock": Objects.mattock, "mattock head": Objects.mattock_head,
+	"pistol": Objects.pistol, "web cannon": Objects.web_cannon, "teleporter": Objects.teleporter,
+	"shotgun": Objects.shotgun, "bow": Objects.bow, "flare": Objects.flare, "sceptre": Objects.sceptre, "key": Objects.key,
+}
+var arriving_with: String = "" #--- read from the member as the hero is made, before anything can overwrite it
+var left_floor: bool = false #--- through the exit door: the item in hand has already been put away for the next floor
+var gear_given: bool = false #--- until then, step() must not record the empty hands of a hero still being set up
+
+
 func give_starting_gear() -> void:
 	if !InLevel.is_level(): return #--- not in town or on the title screen: a tool dropped there falls with no game object to move it
 	carries_key = hero_class.get("carries_key", false) #--- a fresh key every level, like the gear in hand
-	var gear: String = hero_class.get("starts_with", "")
-	if !STARTING_GEAR.has(gear) or hold_item != null: return
-	hold_item = gml.instance_create(position.x, position.y, STARTING_GEAR[gear], self)
+	gear_given = true
+	if hold_item != null: return
+	#--- whatever the hero was holding as they left the last floor comes with them; empty hands get the class tool
+	var gear: String = arriving_with if CARRYABLE.has(arriving_with) else hero_class.get("starts_with", "")
+	var scene = CARRYABLE.get(gear, STARTING_GEAR.get(gear))
+	if scene == null: return
+	hold_item = gml.instance_create(position.x, position.y, scene, self)
 	hold_item.held = true
 	hold_item.cost = 0
+	hold_item.new = false
 	pickup_item_type = gear
+
+
+func remember_held_item() -> void: #--- every tick in a level, so the item in hand when the floor ends is known
+	if !gear_given or left_floor or !InLevel.is_level(): return
+	var holding: bool = hold_item != null and is_instance_valid(hold_item) and hold_item.held and !dead
+	member["carry"] = hold_item.type if holding else ""
 
 
 #--- party membership: which of the four heroes this object is, and where its input comes from
@@ -261,6 +284,7 @@ func create():
 		gml.instance_destroy(self)
 		return
 	member = Party.members[member_index]
+	arriving_with = member.get("carry", "")
 	hero_class = HeroClasses.CLASSES[member["class_id"]]
 	input = member["input"]
 	animated_sprite_node.self_modulate = hero_class["tint"] #--- placeholder look until each hero has its own sprites
@@ -374,6 +398,7 @@ func step() -> void: # one of seven scripts which uses 'other' outside of collis
 	input = member["input"] #--- can change mid-level when a controller joins or leaves
 	if swing_recover > 0: swing_recover -= 1
 	open_locked_chest_with_carried_key()
+	remember_held_item()
 	#print('node position: ' + str(position))
 	#print('sprite position: ' + str(animated_sprite.position))
 	#print("final x vel: " + str(final_x_vel), " final y vel: " + str(final_y_vel))
@@ -1213,12 +1238,15 @@ func exit_level() -> void:
 
 		hold_arrow = 0
 		global.pickup_item = ""
+		left_floor = true
+		member["carry"] = ""
 		if (hold_item):
 		
 			if (hold_item.type == "gold idol"):
 			
 				if (InLevel.is_real_level()): global.idols_converted += 1
 				global.money += hold_item.value*(global.level_type+1)
+				PortalLink.note_gold_by(self, hold_item.value*(global.level_type+1)) #--- a Portals Party round credits the carrier
 				if (hold_item.sprite_index == "crystal_skull"): global.skulls += 1
 				else: global.idols += 1
 				Audio.play_sound(global.snd_coin)
@@ -1288,6 +1316,7 @@ func exit_level() -> void:
 			else:
 			
 				global.pickup_item = hold_item.type
+				member["carry"] = hold_item.type #--- this hero picks it up again on the next floor (see give_starting_gear)
 				hold_item.break_pieces = false
 				gml.instance_destroy(hold_item)
 				
@@ -4554,6 +4583,7 @@ func animation_end() -> void:
 				MiscScripts.scr_clear_globals()
 				gml.room_goto("level_editor")
 			
+			elif PortalLink.floor_done(): pass #--- the last floor of a Portals Party round: it ends here
 			else: gml.room_goto("cooking") #--- every floor ends with a meal now (this replaced the stats screens)
 		
 		elif (p_exit == x_start):

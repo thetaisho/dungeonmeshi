@@ -20,7 +20,11 @@ var cemetary
 var check_water
 var city_of_gold
 var clean_solids
-var collect: int
+var collect: int:
+	set(value):
+		#--- gold picked up in a Portals Party round counts for whoever picked it up (see PortalLink.note_gold)
+		if value > collect and has_node("/root/PortalLink"): get_node("/root/PortalLink").note_gold(value - collect)
+		collect = value
 var collect_counter: int
 var craps_point
 var curr_level: int:

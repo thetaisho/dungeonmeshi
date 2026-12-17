@@ -7,11 +7,15 @@ extends RefCounted
 #--- so the in-game rebinding menu keeps working for everyone.
 
 const ACTIONS: Array[StringName] = [&"left", &"right", &"up", &"down", &"jump", &"attack", &"bomb", &"rope",
-	&"item", &"flare", &"pay", &"run", &"start", &"enter_door"]
+	&"item", &"flare", &"pay", &"revive", &"run", &"start", &"enter_door", &"switch_hero"]
 #--- analogue stick directions count as the matching d-pad direction
 const STICK_ALIASES: Dictionary = {&"left": &"stick_left", &"right": &"stick_right", &"up": &"stick_up", &"down": &"stick_down"}
 #--- doors open with the "enter door" button, the stick pushed up (as the original input code allowed), or d-pad up
 const DOOR_ALIASES: Array[StringName] = [&"stick_up", &"up"]
+#--- on a controller the revival team is called with both bumpers held together. The bumpers keep their own actions
+#--- (LB cycles the held item, RB enters doors); when the chord completes, the second bumper's press is swallowed.
+const REVIVE_CHORD: Array[JoyButton] = [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]
+const REVIVE_CHORD_SWALLOWS: Array[StringName] = [&"item", &"flare", &"enter_door"]
 
 var use_keyboard: bool = false
 var pads: Array[int] = [] #--- joypad device ids this player owns
@@ -23,6 +27,8 @@ var pressed: Dictionary = {}
 var released: Dictionary = {}
 var latched: Dictionary = {} #--- action -> true when a press event arrived since the last poll (so a tap shorter than a tick still counts)
 var press_usec: Dictionary = {} #--- action -> Time.get_ticks_usec() of its latest press, for timing-sensitive things like the cooking rhythm game
+var chord_held: bool = false
+var chord_pressed: bool = false
 
 
 func _init() -> void:
@@ -43,6 +49,19 @@ func poll() -> void: #--- once per game tick
 		held[action] = now
 		latched[action] = false
 		if pressed[action] and !tapped: press_usec[action] = Time.get_ticks_usec()
+	var chord_now: bool = read_revive_chord()
+	chord_pressed = chord_now and !chord_held
+	chord_held = chord_now
+
+
+func read_revive_chord() -> bool: #--- every chord button held on one of this player's controllers
+	if is_ai: return false
+	for pad in pads:
+		var all_down: bool = true
+		for button in REVIVE_CHORD:
+			if !Input.is_joy_button_pressed(pad, button): all_down = false
+		if all_down: return true
+	return false
 
 
 #--- Party feeds every input event through here between ticks. Presses are latched so poll() still sees a tap
@@ -82,6 +101,8 @@ func clear() -> void:
 		pressed[action] = false
 		released[action] = false
 		latched[action] = false
+	chord_held = false
+	chord_pressed = false
 	ai_held.clear()
 
 
@@ -136,11 +157,20 @@ func check_left() -> bool: return held[&"left"]
 func check_left_pressed() -> bool: return pressed[&"left"]
 func check_left_released() -> bool: return released[&"left"]
 func check_pay_pressed() -> bool: return pressed[&"pay"]
+func check_revive_pressed() -> bool: return pressed[&"revive"] or chord_pressed #--- LB+RB / V: call the revival team
+
+
+func consume_revive() -> void:
+	consume(&"revive")
+	if chord_pressed:
+		for action in REVIVE_CHORD_SWALLOWS: consume(action)
+	chord_pressed = false
 func check_right() -> bool: return held[&"right"]
 func check_right_pressed() -> bool: return pressed[&"right"]
 func check_right_released() -> bool: return released[&"right"]
 func check_rope_pressed() -> bool: return pressed[&"rope"]
 func check_start_pressed() -> bool: return pressed[&"start"]
+func check_switch_hero_pressed() -> bool: return pressed[&"switch_hero"]
 func check_up() -> bool: return held[&"up"]
 func check_up_pressed() -> bool: return pressed[&"up"]
 func check_enter_door() -> bool: return held[&"enter_door"]

@@ -25,9 +25,9 @@ func draw_game_over_screen() -> void: #--- moved from game object draw function
 					#--- a wiped-out party can still pay to be brought back
 					gml.draw_set_font(global.my_font_small)
 					gml.draw_set_color(gml.c_white)
-					draw_text.draw_text(64, 144, "CALL THE REVIVAL TEAM?", "revival_offer")
+					draw_text.draw_text(64, 144, Party.revival_offer_title(), "revival_offer")
 					gml.draw_set_color(gml.c_yellow)
-					draw_text.draw_text(64, 156, "PRESS " + Party.pay_button_name() + ": " + str(Party.revival_price()) + " GOLD", "revival_price")
+					draw_text.draw_text(64, 156, "PRESS " + Party.revive_button_name() + ": " + str(Party.revival_price()) + " GOLD", "revival_price")
 				
 				if (game.draw_status > 1):
 				

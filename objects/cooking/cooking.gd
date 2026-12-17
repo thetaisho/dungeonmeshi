@@ -6,8 +6,9 @@ extends GMObject
 #--- pantry on the right and slide left along the rows toward the knife above the pot. Press the row's button
 #--- as an ingredient reaches the knife: it is chopped and drops into the pot. Too early and it is knocked off
 #--- to the right of the pot; too late and it slides past and falls off to the left. The better the timing
-#--- across all players, the better the dish and the more it heals. More ingredients make a bigger meal (and a
-#--- slightly longer song).
+#--- across all players, the better the dish and the more it heals. Every note is something the party gathered
+#--- in the dungeon (one per ingredient, up to MAX_NOTES), so a bigger haul makes a longer song and a bigger meal.
+#--- With nothing gathered there is nothing to cook: a short notice, and on to the next floor.
 #---
 #--- Timing is judged in real time from the moment each press really happened (HeroInput.press_usec), not
 #--- rounded to the 30-per-second game tick.
@@ -22,8 +23,10 @@ const GOOD_WINDOW: float = 0.14
 const EARLY_WINDOW: float = 0.32 #--- a press this early knocks the ingredient off instead of doing nothing
 const INPUT_OFFSET: float = 0.0 #--- added to the song time of every press, if hardware latency ever needs it
 const SPEED: float = 80.0 #--- pixels per second
-const BASE_NOTES: int = 8
-const MAX_EXTRA_NOTES: int = 12
+const MAX_NOTES: int = 48 #--- a bigger haul than this still makes a bigger meal, the song just stops growing
+#--- healing: a flat helping plus a little per piece of food (each kill or plant gives 5-15 pieces, see Pantry)
+const HEAL_PER_PIECE: float = 1.0 / 30.0
+const HEAL_PIECE_CAP: int = 90 #--- pieces beyond this add no more healing
 
 #--- layout, in the 320x240 interface
 const RING_X: float = 100.0 #--- the knife, right above the pot
@@ -39,14 +42,13 @@ const PANEL_X: float = 212.0
 const GRAVITY: float = 0.3 #--- pixels per tick per tick, for falling food
 
 const BUTTON_ACTIONS: Array[StringName] = [&"attack", &"jump"] #--- X, A
-const FILLERS: Array[String] = ["HERBS", "MUSHROOM", "ROOT"] #--- Senshi's own stock, when the haul is small
 const INGREDIENT_COLOURS: Dictionary = {
 	"BAT WING": Color(0.48, 0.36, 0.55), "SNAKE MEAT": Color(0.8, 0.46, 0.4), "SPIDER LEG": Color(0.45, 0.32, 0.26),
 	"GIANT SPIDER LEG": Color(0.55, 0.3, 0.2), "FROG LEG": Color(0.5, 0.78, 0.36), "SPICY FROG LEG": Color(0.96, 0.42, 0.2),
 	"MAN-EATING PLANT": Color(0.3, 0.7, 0.32), "FISH": Color(0.56, 0.72, 0.88), "BIG FISH": Color(0.4, 0.56, 0.82),
 	"SCARAB": Color(0.26, 0.58, 0.58), "YETI MEAT": Color(0.92, 0.88, 0.82), "MYSTERY MEAT": Color(0.72, 0.42, 0.82),
-	"TREE NUTS": Color(0.68, 0.47, 0.26), "HERBS": Color(0.36, 0.66, 0.3), "MUSHROOM": Color(0.88, 0.78, 0.62),
-	"ROOT": Color(0.82, 0.62, 0.36), "GRAVE MOSS": Color(0.4, 0.52, 0.3),
+	"TREE NUTS": Color(0.68, 0.47, 0.26), "GRAVE MOSS": Color(0.4, 0.52, 0.3),
+	"TREE FRUIT": Forage.FRUIT_COLOUR, "VINE BERRIES": Forage.BERRY_COLOUR,
 }
 const STEW_COLOUR: Color = Color(0.84, 0.58, 0.24)
 
@@ -89,20 +91,42 @@ func create():
 	global.message2 = ""
 	global.message_timer = 0
 	ingredient_count = Pantry.total()
+	build_ui()
+	if ingredient_count == 0:
+		nothing_to_cook()
+		return
 	build_song()
 	for member in Party.members:
 		if member["human"]: lanes.append({"member": member})
 	if lanes.is_empty(): lanes.append({"member": Party.members[0]})
-	build_ui()
 	build_rows()
 	build_pantry()
+
+
+func nothing_to_cook() -> void:
+	#--- an empty pantry: no song and no meal. Wait for a press, then go deeper as usual.
+	phase = RESULT
+	pot_stew.visible = false
+	for rect in steam: rect.visible = false
+	steam.clear()
+	status_label.text = "NOTHING TO COOK..."
+	var lines: Array[String] = ["THE PARTY GATHERED NO FOOD", "ON THIS FLOOR.", "",
+		"HUNT MONSTERS AND PICK FRUIT", "TO HAVE SOMETHING FOR THE POT.", ""]
+	for member in Party.members:
+		var hero_class: Dictionary = HeroClasses.CLASSES[member["class_id"]]
+		if member["hp"] > 0: lines.append(hero_class["name"] + "  " + str(member["hp"]) + "/" + str(member["max_hp"]))
+		else: lines.append(hero_class["name"] + "  DOWN")
+	lines.append("")
+	lines.append("PRESS ANY BUTTON TO GO DEEPER")
+	detail_label.text = "\n".join(lines)
+	SavingLoading.save_game() #--- the gold banked so far is kept even if the game is closed here
 
 
 func build_song() -> void:
 	#--- mostly on the beat, with a rest and a quick pair every so often so it is a rhythm rather than a metronome.
 	#--- The quick pairs always use both buttons, and every other bar swaps X and A.
 	const PATTERN: Array = [[0, 1.0], [0, 1.0], [1, 1.0], [0, 2.0], [1, 1.0], [0, 0.5], [1, 0.5], [0, 1.0]]
-	var count: int = BASE_NOTES + min(ingredient_count, MAX_EXTRA_NOTES)
+	var count: int = min(ingredient_count, MAX_NOTES)
 	var foods: Array[String] = pick_ingredients(count)
 	var at: float = LEAD_IN
 	for i in count:
@@ -115,24 +139,14 @@ func build_song() -> void:
 
 
 func pick_ingredients(count: int) -> Array[String]:
-	#--- the gathered food, taken round-robin so the kinds mix, spread evenly through Senshi's fillers
-	var gathered: Array[String] = []
-	var left: Dictionary = Pantry.contents.duplicate()
-	while gathered.size() < min(ingredient_count, MAX_EXTRA_NOTES):
-		for ingredient in left:
-			if left[ingredient] > 0 and gathered.size() < MAX_EXTRA_NOTES:
-				gathered.append(ingredient)
-				left[ingredient] -= 1
+	#--- the gathered food, one note each, taken round-robin so the kinds mix
 	var foods: Array[String] = []
-	var used: int = 0
-	var filler: int = 0
-	for i in count:
-		if gathered.size() > 0 and int(float(i + 1) * gathered.size() / count) > used:
-			foods.append(gathered[used])
-			used += 1
-		else:
-			foods.append(FILLERS[filler % FILLERS.size()])
-			filler += 1
+	var left: Dictionary = Pantry.contents.duplicate()
+	while foods.size() < count:
+		for ingredient in left:
+			if left[ingredient] > 0 and foods.size() < count:
+				foods.append(ingredient)
+				left[ingredient] -= 1
 	return foods
 
 
@@ -550,15 +564,10 @@ func finish_meal() -> void:
 		verdict = "TASTY!"
 		multiplier = 1.0
 
-	#--- a bigger haul makes a bigger meal; an empty pantry still gives one bite each
-	var base_heal: float = 1.0 + min(ingredient_count, 9) / 3.0
+	#--- a bigger haul makes a bigger meal (an empty pantry never gets here: see nothing_to_cook)
+	var base_heal: float = 1.0 + min(ingredient_count, HEAL_PIECE_CAP) * HEAL_PER_PIECE
 	heal_amount = max(1, int(round(base_heal * multiplier))) + Party.cooking_bonus
-	if ingredient_count == 0: heal_amount = 1
-
-	var dish: String = "THIN SOUP"
-	if ingredient_count > 0:
-		var main: String = Pantry.main_ingredient()
-		dish = main + (" HOTPOT" if Pantry.contents.size() > 1 else " STEW")
+	var dish: String = Pantry.main_ingredient() + (" HOTPOT" if Pantry.contents.size() > 1 else " STEW")
 
 	Party.eat(heal_amount)
 	Pantry.clear()

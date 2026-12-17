@@ -1,7 +1,7 @@
 class_name Pantry
 extends RefCounted
-#--- What the party has gathered on the current floor. Monsters add to it when they are killed; the cooking
-#--- room empties it at the end of the floor.
+#--- What the party has gathered on the current floor. Monsters add to it when they are killed, and plants
+#--- when their fruit is struck off (Forage); the cooking room empties it at the end of the floor.
 
 #--- which monster gives which ingredient. Monsters that are not listed leave nothing worth eating.
 const INGREDIENTS: Dictionary = {
@@ -31,10 +31,18 @@ static var newest: String = "" #--- for the HUD pop-up
 
 static func add_from_monster(monster_name: StringName) -> void:
 	if !INGREDIENTS.has(monster_name): return
-	var ingredient: String = INGREDIENTS[monster_name]
-	contents[ingredient] = contents.get(ingredient, 0) + 1
+	add(INGREDIENTS[monster_name])
+
+
+const PIECES_MIN: int = 5 #--- every kill or picked plant gives this many pieces...
+const PIECES_MAX: int = 15 #--- ...up to this many; each piece is one note in the cooking song (see cooking.gd)
+
+
+static func add(ingredient: String, pieces: int = -1) -> void: #--- monster parts and foraged plants (Forage) both land here
+	if pieces < 1: pieces = gml.rand(PIECES_MIN, PIECES_MAX)
+	contents[ingredient] = contents.get(ingredient, 0) + pieces
 	newest = ingredient
-	global.message = "GOT " + ingredient + "!"
+	global.message = "GOT " + str(pieces) + " " + ingredient + "!"
 	global.message2 = ""
 	global.message_timer = 60
 

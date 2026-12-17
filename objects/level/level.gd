@@ -46,7 +46,8 @@ func create():
 		
 		var player1 = gml.get_instance("player1") #---[FLAG] may have to change this for multiplayer
 	
-		CharacterScripts.scr_hold_item(global.pickup_item)
+		#--- each hero now brings back their own held item (player1.give_starting_gear); restoring
+		#--- global.pickup_item here as well would hand a second copy to whichever hero this resolves to
 		if player1.hold_item != null: #--- adding a check here because GML seems to not have issues setting "cost" when hold_item is 0
 			player1.hold_item.cost = 0
 		if (global.kali_punish >= 2):

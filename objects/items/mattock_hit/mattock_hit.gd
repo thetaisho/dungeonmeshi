@@ -101,3 +101,5 @@ func step():
 
 		position.x = character.position.x-16
 		position.y = character.position.y
+
+	if !is_queued_for_deletion(): Forage.harvest_in(self) #--- knock loose any fruit or berries it touches

@@ -57,6 +57,9 @@ func _ready() -> void:
 	var party_arrows: Node2D = Node2D.new()
 	party_arrows.set_script(load("res://scenes/ui/party_arrows.gd"))
 	add_child(party_arrows)
+	var party_tags: Node2D = Node2D.new()
+	party_tags.set_script(load("res://scenes/ui/party_tags.gd"))
+	add_child(party_tags)
 	if gml.room_get_name() == "title" and global.title_start == 0:
 		handle_title_hud()
 

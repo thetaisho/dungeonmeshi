@@ -19,6 +19,7 @@ func create():
 
 
 	sprite_set = false
+	if (not global.cemetary): Forage.sprout(self, Forage.FRUIT, Forage.FRUIT_CHANCE) #--- living leaves may carry fruit
 
 
 func destroy():

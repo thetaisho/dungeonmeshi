@@ -4,6 +4,10 @@ class_name SavingLoading
 
 static func save_game() -> void:
 	if Party.demo: return #--- self-playing test runs never touch the real save
+	#--- nor do Portals Party rounds (they start with an empty purse). Looked up by path: the first save can
+	#--- happen at boot, before the PortalLink autoload exists.
+	var portal_link: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("PortalLink")
+	if portal_link != null and portal_link.is_party(): return
 	var handle_stats = load("res://scripts/saving_loading/stats/handle_stats.gd").new()
 	var saved_data: Dictionary = handle_stats.generate_dictionary()
 	for highscore in global.highscore:
