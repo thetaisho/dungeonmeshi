@@ -39,7 +39,11 @@ var whoa_timer_max: int
 var dist_to_nearest_light_source: float
 var bubble_timer: int
 var bubble_timer_max: int
-var bet: int
+#--- the dice-house bet belongs to the whole party: the shopkeeper and the dice ask "the player" about it and get
+#--- whichever hero is nearest them, not necessarily the one who paid
+var bet: int:
+	get: return Party.dice_bet
+	set(value): Party.dice_bet = value
 var point: bool
 var climb_snd_toggle: bool
 var walk_snd_toggle: bool
@@ -327,7 +331,7 @@ func create():
 	bubble_timer_max = 20
 
 	# gambling
-	bet = 0
+	if !Party.spawning_companions: bet = 0 #--- a new room: an unrolled bet is lost (companions arriving don't clear it)
 	point = false
 
 	climb_snd_toggle = false

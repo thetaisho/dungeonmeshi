@@ -24,6 +24,7 @@ var current: GMObject = null
 var collider: GMObject = null
 var spawning_companions: bool = false
 var loose_hp: int = 4 #--- used when health is touched while no hero exists (menus, boot)
+var dice_bet: int = 0 #--- the party's stake at a dice house (player1.bet reads and writes this)
 
 
 func _ready() -> void:
